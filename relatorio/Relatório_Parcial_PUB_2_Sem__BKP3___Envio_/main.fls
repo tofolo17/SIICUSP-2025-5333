@@ -177,6 +177,9 @@ INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr17.t
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
 OUTPUT main.pdf
 INPUT C:\Users\Gustavo\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
+INPUT .\Seções\01. Contracapa.tex
+INPUT .\Seções\01. Contracapa.tex
+INPUT Seções\01. Contracapa.tex
 INPUT .\Seções\z01. Sumário.tex
 INPUT .\Seções\z01. Sumário.tex
 INPUT Seções\z01. Sumário.tex
