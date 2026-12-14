@@ -1,10 +1,12 @@
 \section{Desenvolvimento}\label{sec:desenvolvimento}
 
+\subsection{Versão Local}
+
 A aplicação inicia com uma área de visualização vazia, sobre a qual o usuário constrói e explora os modelos. A Figura~\ref{fig:visaogeral} apresenta uma configuração típica: uma nuvem de pontos e, ajustadas a ela, as curvas dos modelos ativos, cada uma com uma cor associada e identificada na legenda. Os ajustes são recalculados continuamente, de modo que qualquer alteração nos dados se reflete de imediato nas curvas.
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.62\textwidth]{Imagens/fig06.png}
+    \includegraphics[width=0.57\textwidth]{Imagens/fig06.png}
     \caption{Uma nuvem de pontos e as curvas dos modelos ativos, identificadas na legenda.}
     \label{fig:visaogeral}
 \end{figure}
@@ -13,7 +15,7 @@ A Figura~\ref{fig:temporeal} ilustra o efeito de modificar um único ponto. Em v
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.62\textwidth]{Imagens/fig07.png}
+    \includegraphics[width=0.57\textwidth]{Imagens/fig07.png}
     \caption{Reajuste em tempo real. A partir da configuração da Figura~\ref{fig:visaogeral}.}
     \label{fig:temporeal}
 \end{figure}
@@ -61,7 +63,7 @@ No modelo de B-splines, dois controles atuam sobre a base: o grau das funções 
     \label{fig:param_bspline}
 \end{figure}
 
-O modelo de P-splines acrescenta aos controles o peso da penalização $\alpha$ e a ordem da diferença $r$. A Figura~\ref{fig:param_pspline} reúne quatro configurações distintas. A ideia é empregar muitos nós e deixar $\alpha$ controlar a suavidade: com $\alpha = 0$ recupera-se o B-spline, que pode sobreajustar, e valores maiores de $\alpha$ suavizam progressivamente o ajuste. O controle de $\alpha$ usa uma escala discreta em potências de dez, pois seu efeito se dá em ordens de grandeza, e uma escala linear ocultaria a transição.
+O modelo de P-splines acrescenta aos controles o peso da penalização $\alpha$ (o $\lambda$ da Seção~\ref{sec:maest}) e a ordem da diferença $r$. A Figura~\ref{fig:param_pspline} reúne quatro configurações distintas. A ideia é empregar muitos nós e deixar $\alpha$ controlar a suavidade: com $\alpha = 0$ recupera-se o B-spline, que pode sobreajustar, e valores maiores de $\alpha$ suavizam mais o ajuste. O controle de $\alpha$ usa uma escala discreta em potências de dez, pois seu efeito se dá em ordens de grandeza, e uma escala linear ocultaria a transição.
 
 \begin{figure}[h!]
     \centering
@@ -87,17 +89,54 @@ Por fim, a correção das implementações foi verificada confrontando os ajuste
 
 \begin{table}[h!]
     \centering
-    \caption{Diferença máxima entre os modelos implementados e as referências consolidadas.}
+    \caption{Diferença máxima entre a versão local e as referências consolidadas.}
     \label{tab:validacao}
     \begin{tabular}{lll}
         \hline
-        Implementação & Referência & Diferença máxima \\ \hline
-        RLS & \texttt{numpy.polyfit} & $1{,}7 \times 10^{-16}$ \\
-        Polinomial & \texttt{numpy.polyfit} & $1{,}3 \times 10^{-13}$ \\
-        B-spline (base) & \texttt{scipy.interpolate.BSpline} & $2{,}2 \times 10^{-16}$ \\
+        Implementação     & Referência                                   & Diferença máxima        \\ \hline
+        RLS               & \texttt{numpy.polyfit}                       & $1{,}7 \times 10^{-16}$ \\
+        Polinomial        & \texttt{numpy.polyfit}                       & $1{,}3 \times 10^{-13}$ \\
+        B-spline (base)   & \texttt{scipy.interpolate.BSpline}           & $2{,}2 \times 10^{-16}$ \\
         B-spline (ajuste) & \texttt{scipy.interpolate.make\_lsq\_spline} & $6{,}8 \times 10^{-15}$ \\
-        P-spline (ajuste) & base do \texttt{scipy} com penalização & $5{,}6 \times 10^{-16}$ \\ \hline
+        P-spline (ajuste) & base do \texttt{scipy} com penalização       & $5{,}6 \times 10^{-16}$ \\ \hline
     \end{tabular}
 \end{table}
 
-Em conjunto, esses recursos fazem da ferramenta um ambiente interativo para explorar, de forma tangível, os modelos discutidos na fundamentação teórica, alinhado ao propósito pedagógico do projeto. A arquitetura modular, por sua vez, deixa em aberto caminhos naturais de extensão, discutidos na seção seguinte.
+\newpage
+
+\subsection{Versão Web}
+
+A versão web reproduz os mesmos modelos, controles e recursos de visualização descritos na versão local, inclusive a exibição das funções base e de suas contribuições. Por isso, as figuras anteriores também a representam, e esta subseção concentra-se no que muda entre as duas versões. A Figura~\ref{fig:web} mostra a aplicação em um computador e em um celular, carregada com os mesmos dados da Tabela~\ref{tab:csv}.
+
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{cc}
+        \includegraphics[height=6.5cm]{Imagens/fig13.png} & \includegraphics[height=6.5cm]{Imagens/fig14.png} \\
+        (a) Computador                                    & (b) Celular                                       \\
+    \end{tabular}
+    \caption{Versão web com os dados da Tabela~\ref{tab:csv}, em um computador e em um celular.}
+    \label{fig:web}
+\end{figure}
+
+Diferentemente da Figura~\ref{fig:csv}, em que os dados importados são reescalados para a tela, os pontos aparecem agora na sua escala original, sobre eixos e grade. No computador, o painel de controle ocupa a lateral da tela e, no exemplo, exibe os parâmetros do P-spline. No celular, o painel recolhe-se a um botão e, quando aberto, desliza a partir da parte inferior da tela, de modo que o gráfico ocupa a tela inteira durante a exploração. Em ambos, o coeficiente de determinação $R^2$ da reta aparece no canto superior esquerdo, acompanhado do indicador de qualidade.
+
+A interação foi adaptada às telas sensíveis ao toque: tocar em uma área vazia adiciona um ponto, arrastá-lo o reposiciona e um toque duplo o remove. Arrastar o fundo desloca a visualização, o movimento de pinça a aproxima ou afasta, e um botão reenquadra a vista sobre os dados. No computador, os mesmos comandos são feitos com o mouse, como na versão local. A interface pode ser alternada entre português e inglês por um botão no topo, e uma seção de ajuda descreve cada modelo e seus parâmetros.
+
+A versão web foi validada da mesma forma que a local, executando seus próprios módulos de cálculo sobre os mesmos dados de teste. A Tabela~\ref{tab:validacao_web} resume as diferenças máximas encontradas, novamente na ordem da precisão numérica de máquina, o que indica que as duas versões produzem os mesmos ajustes.
+
+\begin{table}[h!]
+    \centering
+    \caption{Diferença máxima entre a versão web e as referências consolidadas.}
+    \label{tab:validacao_web}
+    \begin{tabular}{lll}
+        \hline
+        Implementação     & Referência                                   & Diferença máxima        \\ \hline
+        RLS               & \texttt{numpy.polyfit}                       & $2{,}9 \times 10^{-16}$ \\
+        Polinomial        & \texttt{numpy.polyfit}                       & $1{,}4 \times 10^{-13}$ \\
+        B-spline (base)   & \texttt{scipy.interpolate.BSpline}           & $2{,}2 \times 10^{-16}$ \\
+        B-spline (ajuste) & \texttt{scipy.interpolate.make\_lsq\_spline} & $1{,}7 \times 10^{-15}$ \\
+        P-spline (ajuste) & base do \texttt{scipy} com penalização       & $1{,}0 \times 10^{-15}$ \\ \hline
+    \end{tabular}
+\end{table}
+
+% Em conjunto, esses recursos fazem da ferramenta, em suas duas versões, um ambiente interativo para explorar, de forma tangível, os modelos discutidos na fundamentação teórica, alinhado ao propósito pedagógico do projeto. A arquitetura modular, por sua vez, deixa em aberto caminhos naturais de extensão, discutidos na seção seguinte.

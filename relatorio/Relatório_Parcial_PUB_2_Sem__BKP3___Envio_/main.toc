@@ -19,3 +19,6 @@
 \contentsline {subsection}{\numberline {3.1}Versão Local}{21}{}%
 \contentsline {subsection}{\numberline {3.2}Versão Web}{22}{}%
 \contentsline {subsection}{\numberline {3.3}Orientação a objetos}{23}{}%
+\contentsline {section}{\numberline {4}Desenvolvimento}{24}{}%
+\contentsline {subsection}{\numberline {4.1}Versão Local}{24}{}%
+\contentsline {subsection}{\numberline {4.2}Versão Web}{30}{}%
