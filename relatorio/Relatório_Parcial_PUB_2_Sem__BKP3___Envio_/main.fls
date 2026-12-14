@@ -288,71 +288,10 @@ INPUT .\Imagens\fig05.png
 INPUT .\Imagens\fig05.png
 INPUT .\Imagens\fig05.png
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\tcrm1200.tfm
-INPUT .\Seções\z05. Metodologia.tex
-INPUT .\Seções\z05. Metodologia.tex
-INPUT Seções\z05. Metodologia.tex
-INPUT .\Seções\z06. Aplicação.tex
-INPUT .\Seções\z06. Aplicação.tex
-INPUT Seções\z06. Aplicação.tex
-INPUT .\Imagens\fig06.png
-INPUT .\Imagens\fig06.png
-INPUT .\Imagens\fig06.png
-INPUT .\Imagens\fig06.png
-INPUT .\Imagens\fig06.png
-INPUT .\Imagens\fig06.png
-INPUT .\Imagens\fig06.png
-INPUT .\Imagens\fig07.png
-INPUT .\Imagens\fig07.png
-INPUT .\Imagens\fig07.png
-INPUT .\Imagens\fig07.png
-INPUT .\Imagens\fig07.png
-INPUT .\Imagens\fig07.png
-INPUT .\Imagens\fig07.png
-INPUT .\Imagens\fig08.png
-INPUT .\Imagens\fig08.png
-INPUT .\Imagens\fig08.png
-INPUT .\Imagens\fig08.png
-INPUT .\Imagens\fig08.png
-INPUT .\Imagens\fig08.png
-INPUT .\Imagens\fig08.png
-INPUT .\Imagens\fig09.png
-INPUT .\Imagens\fig09.png
-INPUT .\Imagens\fig09.png
-INPUT .\Imagens\fig09.png
-INPUT .\Imagens\fig09.png
-INPUT .\Imagens\fig09.png
-INPUT .\Imagens\fig09.png
-INPUT .\Imagens\fig10.png
-INPUT .\Imagens\fig10.png
-INPUT .\Imagens\fig10.png
-INPUT .\Imagens\fig10.png
-INPUT .\Imagens\fig10.png
-INPUT .\Imagens\fig10.png
-INPUT .\Imagens\fig10.png
-INPUT .\Imagens\fig11.png
-INPUT .\Imagens\fig11.png
-INPUT .\Imagens\fig11.png
-INPUT .\Imagens\fig11.png
-INPUT .\Imagens\fig11.png
-INPUT .\Imagens\fig11.png
-INPUT .\Imagens\fig11.png
-INPUT .\Imagens\fig12.png
-INPUT .\Imagens\fig12.png
-INPUT .\Imagens\fig12.png
-INPUT .\Imagens\fig12.png
-INPUT .\Imagens\fig12.png
-INPUT .\Imagens\fig12.png
-INPUT .\Imagens\fig12.png
+INPUT .\Seções\13. Metodologia.tex
+INPUT .\Seções\13. Metodologia.tex
+INPUT Seções\13. Metodologia.tex
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmtt12.tfm
-INPUT .\Seções\z07. Cronograma.tex
-INPUT .\Seções\z07. Cronograma.tex
-INPUT Seções\z07. Cronograma.tex
-INPUT .\Seções\z08. Avaliação.tex
-INPUT .\Seções\z08. Avaliação.tex
-INPUT Seções\z08. Avaliação.tex
-INPUT .\Seções\z09. Referências.tex
-INPUT .\Seções\z09. Referências.tex
-INPUT Seções\z09. Referências.tex
 INPUT main.aux
 INPUT main.run.xml
 OUTPUT main.run.xml

@@ -16,6 +16,6 @@
 \contentsline {subsection}{\numberline {2.4}Splines Penalizados (P-splines)}{18}{}%
 \contentsline {subsection}{\numberline {2.5}Modelos Aditivos Estruturados}{20}{}%
 \contentsline {section}{\numberline {3}Metodologia}{21}{}%
-\contentsline {section}{\numberline {4}Desenvolvimento}{23}{}%
-\contentsline {section}{\numberline {5}Objetivos futuros e cronograma}{29}{}%
-\contentsline {section}{\numberline {6}Avaliação do Bolsista}{29}{}%
+\contentsline {subsection}{\numberline {3.1}Versão Local}{21}{}%
+\contentsline {subsection}{\numberline {3.2}Versão Web}{22}{}%
+\contentsline {subsection}{\numberline {3.3}Orientação a objetos}{23}{}%
