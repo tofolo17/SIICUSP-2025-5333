@@ -12,6 +12,10 @@
   const ctx = plot.ctx;
   const r2badge = document.getElementById("r2badge");
 
+  // Diagnóstico de Cook (pontos influentes + reta sem influentes) escondido
+  // temporariamente. O código segue intacto: troque para true para reexibir.
+  const SHOW_COOK = false;
+
   const state = {
     points: [],
     showGrid: true,
@@ -338,8 +342,10 @@
       for (const c of m.controls) body.appendChild(buildControl(m, c));
       if (m.id === "rls") {
         body.appendChild(diagToggle(tr("showR2"), state.showR2, (v) => { state.showR2 = v; updateR2Badge(); }));
-        body.appendChild(diagToggle(tr("detectCook"), state.cookOn, (v) => { state.cookOn = v; changeData(); }));
-        body.appendChild(diagToggle(tr("lineNoInfl"), state.cookExclude, (v) => { state.cookExclude = v; changeData(); }));
+        if (SHOW_COOK) {
+          body.appendChild(diagToggle(tr("detectCook"), state.cookOn, (v) => { state.cookOn = v; changeData(); }));
+          body.appendChild(diagToggle(tr("lineNoInfl"), state.cookExclude, (v) => { state.cookExclude = v; changeData(); }));
+        }
       }
       refresh(); panel.appendChild(card);
     }
@@ -435,11 +441,11 @@
          (ordinary least squares).</p>
          <ul>
            <li><b>R²</b>: share of the variance explained (0 to 1). The light is
-           green, yellow or red by quality.</li>
+           green, yellow or red by quality.</li>${SHOW_COOK ? `
            <li><b>Influential points (Cook's distance)</b>: points whose removal would
            most change the line are flagged in red (threshold 4/n).</li>
            <li><b>Line without influential points</b>: shows, dashed, the line refit after
-           dropping the red points, to compare.</li>
+           dropping the red points, to compare.</li>` : ""}
          </ul>` },
       { id: "poly", label: "Polynomial", html:
         `<h3>Polynomial</h3>
@@ -492,11 +498,11 @@
          (mínimos quadrados ordinários).</p>
          <ul>
            <li><b>R²</b>: fração da variância explicada (0 a 1). O farol fica verde,
-           amarelo ou vermelho conforme a qualidade.</li>
+           amarelo ou vermelho conforme a qualidade.</li>${SHOW_COOK ? `
            <li><b>Pontos influentes (distância de Cook)</b>: os pontos cuja remoção mais
            mudaria a reta ficam marcados em vermelho (limiar 4/n).</li>
            <li><b>Reta sem os pontos influentes</b>: mostra, tracejada, a reta reajustada
-           sem os pontos vermelhos, para comparar.</li>
+           sem os pontos vermelhos, para comparar.</li>` : ""}
          </ul>` },
       { id: "poly", label: "Polinomial", html:
         `<h3>Polinomial</h3>
