@@ -177,9 +177,9 @@ INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr17.t
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
 OUTPUT main.pdf
 INPUT C:\Users\Gustavo\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
-INPUT .\Seções\01. Sumário.tex
-INPUT .\Seções\01. Sumário.tex
-INPUT Seções\01. Sumário.tex
+INPUT .\Seções\z01. Sumário.tex
+INPUT .\Seções\z01. Sumário.tex
+INPUT Seções\z01. Sumário.tex
 INPUT .\main.toc
 INPUT .\main.toc
 INPUT main.toc
@@ -208,15 +208,15 @@ INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\s
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm7.tfm
 OUTPUT main.toc
-INPUT .\Seções\02. Introdução.tex
-INPUT .\Seções\02. Introdução.tex
-INPUT Seções\02. Introdução.tex
-INPUT .\Seções\03. Atividades.tex
-INPUT .\Seções\03. Atividades.tex
-INPUT Seções\03. Atividades.tex
-INPUT .\Seções\04. Fundamentação.tex
-INPUT .\Seções\04. Fundamentação.tex
-INPUT Seções\04. Fundamentação.tex
+INPUT .\Seções\z02. Introdução.tex
+INPUT .\Seções\z02. Introdução.tex
+INPUT Seções\z02. Introdução.tex
+INPUT .\Seções\z03. Atividades.tex
+INPUT .\Seções\z03. Atividades.tex
+INPUT Seções\z03. Atividades.tex
+INPUT .\Seções\z04. Fundamentação.tex
+INPUT .\Seções\z04. Fundamentação.tex
+INPUT Seções\z04. Fundamentação.tex
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
 INPUT .\Imagens\fig01.png
 INPUT .\Imagens\fig01.png
@@ -256,12 +256,12 @@ INPUT .\Imagens\fig05.png
 INPUT .\Imagens\fig05.png
 INPUT .\Imagens\fig05.png
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\tcrm1200.tfm
-INPUT .\Seções\05. Metodologia.tex
-INPUT .\Seções\05. Metodologia.tex
-INPUT Seções\05. Metodologia.tex
-INPUT .\Seções\06. Aplicação.tex
-INPUT .\Seções\06. Aplicação.tex
-INPUT Seções\06. Aplicação.tex
+INPUT .\Seções\z05. Metodologia.tex
+INPUT .\Seções\z05. Metodologia.tex
+INPUT Seções\z05. Metodologia.tex
+INPUT .\Seções\z06. Aplicação.tex
+INPUT .\Seções\z06. Aplicação.tex
+INPUT Seções\z06. Aplicação.tex
 INPUT .\Imagens\fig06.png
 INPUT .\Imagens\fig06.png
 INPUT .\Imagens\fig06.png
@@ -312,15 +312,15 @@ INPUT .\Imagens\fig12.png
 INPUT .\Imagens\fig12.png
 INPUT .\Imagens\fig12.png
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmtt12.tfm
-INPUT .\Seções\07. Cronograma.tex
-INPUT .\Seções\07. Cronograma.tex
-INPUT Seções\07. Cronograma.tex
-INPUT .\Seções\08. Avaliação.tex
-INPUT .\Seções\08. Avaliação.tex
-INPUT Seções\08. Avaliação.tex
-INPUT .\Seções\09. Referências.tex
-INPUT .\Seções\09. Referências.tex
-INPUT Seções\09. Referências.tex
+INPUT .\Seções\z07. Cronograma.tex
+INPUT .\Seções\z07. Cronograma.tex
+INPUT Seções\z07. Cronograma.tex
+INPUT .\Seções\z08. Avaliação.tex
+INPUT .\Seções\z08. Avaliação.tex
+INPUT Seções\z08. Avaliação.tex
+INPUT .\Seções\z09. Referências.tex
+INPUT .\Seções\z09. Referências.tex
+INPUT Seções\z09. Referências.tex
 INPUT main.aux
 INPUT main.run.xml
 OUTPUT main.run.xml
