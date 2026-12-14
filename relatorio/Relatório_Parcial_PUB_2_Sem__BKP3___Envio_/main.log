@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.9.29)  14 DEC 2026 16:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.9.29)  14 DEC 2026 17:03
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -612,89 +612,101 @@ Package biblatex Info: Reference segment=0 on input line 5.
 
 [5]) (Seções/07. Abstract.tex
 
-[6]) (Seções/z01. Sumário.tex (main.toc
-LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
+[6]) (Seções/08. Lista de Figuras.tex (main.lof
+LaTeX Font Info:    Trying to load font information for U+msa on input line 2.
  (C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 2.
  (C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ))
-\tf@toc=\write4
-\openout4 = `main.toc'.
+\tf@lof=\write4
+\openout4 = `main.lof'.
 
 
 
-[7]) (Seções/z02. Introdução.tex) (Seções/z03. Atividades.tex
+[7]) (Seções/09. Lista de Tabelas.tex (main.lot)
+\tf@lot=\write5
+\openout5 = `main.lot'.
 
-[8]) (Seções/z04. Fundamentação.tex
-<Imagens/fig01.png, id=38, 380.622pt x 319.79475pt>
+
+
+[8]) (Seções/10. Sumário.tex (main.toc)
+\tf@toc=\write6
+\openout6 = `main.toc'.
+
+
+
+[9]) (Seções/z02. Introdução.tex) (Seções/z03. Atividades.tex
+
+[10]) (Seções/z04. Fundamentação.tex
+<Imagens/fig01.png, id=47, 380.622pt x 319.79475pt>
 File: Imagens/fig01.png Graphic file (type png)
 <use Imagens/fig01.png>
 Package pdftex.def Info: Imagens/fig01.png  used on input line 24.
 (pdftex.def)             Requested size: 151.76854pt x 127.51549pt.
-<Imagens/fig02.png, id=40, 418.56375pt x 346.896pt>
+<Imagens/fig02.png, id=49, 418.56375pt x 346.896pt>
 File: Imagens/fig02.png Graphic file (type png)
 <use Imagens/fig02.png>
 Package pdftex.def Info: Imagens/fig02.png  used on input line 32.
 (pdftex.def)             Requested size: 151.76854pt x 125.7823pt.
 
 
-[9 <./Imagens/fig01.png> <./Imagens/fig02.png>]
-
-[10]
-
-[11]
+[11 <./Imagens/fig01.png> <./Imagens/fig02.png>]
 
 [12]
 
 [13]
-<Imagens/fig04.png, id=64, 860.013pt x 425.1885pt>
+
+[14]
+
+[15]
+<Imagens/fig04.png, id=70, 860.013pt x 425.1885pt>
 File: Imagens/fig04.png Graphic file (type png)
 <use Imagens/fig04.png>
 Package pdftex.def Info: Imagens/fig04.png  used on input line 310.
 (pdftex.def)             Requested size: 364.24141pt x 180.07663pt.
 
 
-[14 <./Imagens/fig04.png>]
-<Imagens/fig05.png, id=69, 1003.8303pt x 281.853pt>
+[16 <./Imagens/fig04.png>]
+<Imagens/fig05.png, id=75, 1003.8303pt x 281.853pt>
 File: Imagens/fig05.png Graphic file (type png)
 <use Imagens/fig05.png>
 Package pdftex.def Info: Imagens/fig05.png  used on input line 342.
 (pdftex.def)             Requested size: 505.89pt x 142.04434pt.
 
 
-[15 <./Imagens/fig05.png>]
+[17 <./Imagens/fig05.png>]
 
-[16]
-
-[17]
-
-[18]) (Seções/z05. Metodologia.tex
+[18]
 
 [19]
 
-[20]) (Seções/z06. Aplicação.tex
-<Imagens/fig06.png, id=92, 642.4pt x 481.8pt>
+[20]) (Seções/z05. Metodologia.tex
+
+[21]
+
+[22]) (Seções/z06. Aplicação.tex
+<Imagens/fig06.png, id=98, 642.4pt x 481.8pt>
 File: Imagens/fig06.png Graphic file (type png)
 <use Imagens/fig06.png>
 Package pdftex.def Info: Imagens/fig06.png  used on input line 7.
 (pdftex.def)             Requested size: 313.64932pt x 235.23862pt.
-<Imagens/fig07.png, id=93, 642.4pt x 481.8pt>
+<Imagens/fig07.png, id=99, 642.4pt x 481.8pt>
 File: Imagens/fig07.png Graphic file (type png)
 <use Imagens/fig07.png>
 Package pdftex.def Info: Imagens/fig07.png  used on input line 16.
 (pdftex.def)             Requested size: 313.64932pt x 235.23862pt.
 
 
-[21 <./Imagens/fig06.png (PNG copy)> <./Imagens/fig07.png (PNG copy)>]
-<Imagens/fig08.png, id=97, 642.4pt x 481.8pt>
+[23 <./Imagens/fig06.png (PNG copy)> <./Imagens/fig07.png (PNG copy)>]
+<Imagens/fig08.png, id=104, 642.4pt x 481.8pt>
 File: Imagens/fig08.png Graphic file (type png)
 <use Imagens/fig08.png>
 Package pdftex.def Info: Imagens/fig08.png  used on input line 37.
 (pdftex.def)             Requested size: 364.24141pt x 273.18791pt.
-<Imagens/fig09.png, id=98, 614.295pt x 867.24pt>
+<Imagens/fig09.png, id=105, 614.295pt x 867.24pt>
 File: Imagens/fig09.png Graphic file (type png)
 <use Imagens/fig09.png>
 Package pdftex.def Info: Imagens/fig09.png  used on input line 50.
@@ -705,8 +717,8 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-[22 <./Imagens/fig08.png (PNG copy)>]
-<Imagens/fig10.png, id=102, 614.295pt x 867.24pt>
+[24 <./Imagens/fig08.png (PNG copy)>]
+<Imagens/fig10.png, id=109, 614.295pt x 867.24pt>
 File: Imagens/fig10.png Graphic file (type png)
 <use Imagens/fig10.png>
 Package pdftex.def Info: Imagens/fig10.png  used on input line 59.
@@ -717,8 +729,8 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-[23 <./Imagens/fig09.png>]
-<Imagens/fig11.png, id=108, 614.295pt x 867.24pt>
+[25 <./Imagens/fig09.png>]
+<Imagens/fig11.png, id=114, 614.295pt x 867.24pt>
 File: Imagens/fig11.png Graphic file (type png)
 <use Imagens/fig11.png>
 Package pdftex.def Info: Imagens/fig11.png  used on input line 68.
@@ -729,19 +741,19 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-[24 <./Imagens/fig10.png>]
-<Imagens/fig12.png, id=113, 642.4pt x 481.8pt>
+[26 <./Imagens/fig10.png>]
+<Imagens/fig12.png, id=119, 642.4pt x 481.8pt>
 File: Imagens/fig12.png Graphic file (type png)
 <use Imagens/fig12.png>
 Package pdftex.def Info: Imagens/fig12.png  used on input line 79.
 (pdftex.def)             Requested size: 364.24141pt x 273.18791pt.
 
 
-[25 <./Imagens/fig11.png>]) (Seções/z07. Cronograma.tex
+[27 <./Imagens/fig11.png>]) (Seções/z07. Cronograma.tex
 
-[26 <./Imagens/fig12.png (PNG copy)>]) (Seções/z08. Avaliação.tex) (Seções/z09. Referências.tex)
+[28 <./Imagens/fig12.png (PNG copy)>]) (Seções/z08. Avaliação.tex) (Seções/z09. Referências.tex)
 
-[27] (main.aux)
+[29] (main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-08-13>
@@ -751,17 +763,17 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 13665 strings out of 468133
- 256775 string characters out of 5429744
+ 13685 strings out of 468133
+ 257786 string characters out of 5429744
  1118588 words of memory out of 5000000
- 42037 multiletter control sequences out of 15000+600000
+ 42051 multiletter control sequences out of 15000+600000
  636303 words of font info for 74 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 68i,11n,73p,1378b,1744s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 68i,11n,73p,1378b,1741s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Gustavo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (29 pages, 1285335 bytes).
+Output written on main.pdf (31 pages, 1287666 bytes).
 PDF statistics:
- 180 PDF objects out of 1000 (max. 8388607)
+ 187 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  56 words of extra memory for PDF output out of 10000 (max. 10000000)
 
