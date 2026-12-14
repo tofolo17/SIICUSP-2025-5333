@@ -1,9 +1,9 @@
 \babel@toc {brazil}{}\relax 
 \contentsline {section}{\numberline {1}Introdução}{10}{}%
-\contentsline {section}{\numberline {2}Fundamentação Teórica}{10}{}%
-\contentsline {subsection}{\numberline {2.1}Curvas de Regressão}{10}{}%
-\contentsline {subsection}{\numberline {2.2}Regressão Linear Simples}{11}{}%
-\contentsline {subsubsection}{\numberline {2.2.1}Introdução}{11}{}%
+\contentsline {section}{\numberline {2}Fundamentação Teórica}{11}{}%
+\contentsline {subsection}{\numberline {2.1}Curvas de Regressão}{11}{}%
+\contentsline {subsection}{\numberline {2.2}Regressão Linear Simples}{12}{}%
+\contentsline {subsubsection}{\numberline {2.2.1}Introdução}{12}{}%
 \contentsline {subsubsection}{\numberline {2.2.2}Suposições do modelo}{12}{}%
 \contentsline {subsubsection}{\numberline {2.2.3}Estimação de $\alpha $ e $\beta $}{13}{}%
 \contentsline {subsubsection}{\numberline {2.2.4}Estimação de $\sigma ^2$}{14}{}%

@@ -508,21 +508,20 @@ Os modelos apresentados até aqui podem ser interpretados como casos particulare
 
 Os modelos discutidos nas seções anteriores podem ser formalizados como casos particulares dos chamados modelos aditivos estruturados. Nesse contexto, a função de regressão é representada como
 \[
-    s(\boldsymbol{x}) = \beta_0 + \sum_{j=1}^{p} f_j(\boldsymbol{x}),
+    s(\boldsymbol{x}) = \sum_{j=1}^{p} f_j(\boldsymbol{x}),
 \]
 onde cada função $f_j$ descreve um componente associado às variáveis explicativas.
 
-No caso considerado até aqui, tem-se $\boldsymbol{x}\in\mathbb{R}$ e $p=1$, isto é, há apenas uma variável explicativa e um único componente funcional. Ainda assim, essa formulação fornece um ponto de partida conveniente para estender os modelos apresentados a situações mais gerais. Logo
+No caso considerado até aqui, tem-se $\boldsymbol{x}\in\mathbb{R}$ e $p=1$, isto é, há apenas uma variável explicativa e um único componente funcional. Portanto, tem-se simplesmente
 \[
-    s(x) = \beta_0 + f(x),
+    s(x) = f(x)
 \]
-onde a função $f$ descreve o efeito da variável explicativa sobre a variável resposta.
 
 Diversos modelos estudados anteriormente podem ser interpretados como casos particulares dessa formulação. Por exemplo:
 
 \begin{itemize}
-    \item efeitos lineares: $f(x)=\beta x$;
-    \item efeitos polinomiais: $f(x) = \gamma_1x+\cdots+\gamma_lx^l$, onde $l$ é o grau do polinômio;
+    \item efeitos lineares: $f(x)=\alpha + \beta x$;
+    \item efeitos polinomiais: $f(x) = \gamma_0 + \gamma_1x+\cdots+\gamma_lx^l$, onde $l$ é o grau do polinômio;
     \item efeitos não paramétricos suaves: $f(x) = \sum_j\gamma_j B_j(x)$.
 \end{itemize}
 
@@ -530,7 +529,7 @@ Para representar os diferentes tipos de efeito, resgata-se o conceito de base de
 \[
     f(x)=\sum_{j=1}^{d}\gamma_j\phi_j(x),
 \]
-onde $\phi_j$ são funções base e $\gamma_j$ são coeficientes desconhecidos.
+onde $\phi_j$ são funções base, $\gamma_j$ são coeficientes desconhecidos e $d$ a dimensão da base.
 
 Substituindo essa representação no modelo de regressão, obtém-se
 \[
