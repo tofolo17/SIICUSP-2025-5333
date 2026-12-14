@@ -1,0 +1,571 @@
+\section{Fundamentação Teórica}
+
+\subsection{Curvas de Regressão}
+
+Para cada valor fixo da variável explicativa $X = x$, a variável resposta $Y$ possui uma distribuição condicional, denotada por $f_{Y|X}(y \mid x)$.
+
+Considere, por exemplo,
+\[
+f_{Y|X}(y \mid x) = \frac{x + y}{4(2+x)}, 
+\qquad 0 \leq x \leq 4, 
+\qquad 0 \leq y \leq 4.
+\]
+
+Fixado $X = x_0$, a intersecção do plano $X = x_0$ com a superfície que representa $f_{Y|X}(y \mid x)$ define a função $f_{Y|X}(y \mid x_0)$. Se $x_0 = 2$, obtém-se
+\[
+f_{Y|X}(y \mid 2) = \frac{2 + y}{16}, 
+\qquad 0 \leq y \leq 4.
+\]
+
+Graficamente, tem-se:
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.30\textwidth]{Imagens/fig01.png}
+\caption{Superfície da distribuição condicional exemplo e sua intersecção com o plano $X = x_0$.}
+\end{figure}
+
+A partir dessas seções verticais, pode-se calcular, para cada $x_0$, o valor médio da variável resposta sob a densidade $f_{Y|X}(y \mid x_0)$. À medida que se refina a discretização de $y$, obtém-se o valor exato da esperança condicional.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.30\textwidth]{Imagens/fig02.png}
+\caption{Intersecções superfície-plano, valores médios de $\mathbb{E}[Y \mid X = x]$ e interpolação.}
+\end{figure}
+
+Motivados por essa construção intuitiva, definimos a esperança condicional de $Y$ dado $X = x$
+\[
+\mathbb{E}[Y \mid X = x] 
+= \int_{-\infty}^{+\infty} y f_{Y|X}(y \mid x)\, dy.
+\]
+
+A função
+\[
+s(x) = \mathbb{E}[Y \mid X = x]
+\]
+é denominada curva de regressão de $Y$ sobre $X$~\cite{bussab}.
+
+\subsection{Regressão Linear Simples}
+
+\subsubsection{Introdução}
+
+A curva de regressão $s(x) = \mathbb{E}[Y \mid X = x]$ é um objeto populacional determinado pela distribuição conjunta de $(X,Y)$. Na prática, entretanto, a forma funcional de $s(x)$ é desconhecida, sendo observada apenas uma amostra de tamanho $n$ de pares $(X_i, Y_i), i=1,...,n$. Torna-se, portanto, necessário especificar uma classe de funções para aproximar $s(x)$ a partir dos dados.
+
+A escolha mais simples consiste em assumir que a curva de regressão pertence à classe das funções lineares, isto é,
+\[
+s(x) = \alpha + \beta x.
+\]
+
+As observações individuais podem não coincidir exatamente com o comportamento médio descrito por $s(x)$, havendo uma componente aleatória associada ao fenômeno em estudo. De forma geral, pode-se decompor uma observação como
+\[
+\text{observação} = \text{parte sistemática} + \text{parte aleatória}.
+\]
+
+Para cada par $(X_i, Y_i)$, escreve-se então
+\begin{equation}
+Y_i = s(X_i) + \varepsilon_i 
+= \alpha + \beta X_i + \varepsilon_i,\quad i=1,...,n
+\label{eq:modelo_linear}
+\end{equation}
+onde $\varepsilon_i$ representa o desvio em torno da média condicional, chamado usualmente de erro aleatório.
+
+Obtém-se, dessa forma, o modelo de regressão linear simples, no qual a componente sistemática é descrita por uma reta, e a variabilidade remanescente é incorporada ao termo de erro.
+
+\subsubsection{Suposições do modelo}
+
+Para que os parâmetros $\alpha$ e $\beta$ possam ser estimados, torna-se necessário estabelecer hipóteses adicionais sobre o comportamento do termo de erro $\varepsilon_i$ e sobre a variável explicativa $X$.
+
+Assume-se, inicialmente, que a variável explicativa é observada sem erro e tratada como dada no processo de estimação.
+
+No que se refere ao termo de erro, supõe-se que este tenha média condicional nula, isto é,
+\[
+\mathbb{E}[\varepsilon_i \mid X_i] = 0, \quad i=1,...,n.
+\]
+
+Essa condição implica que
+\[
+\mathbb{E}[Y_i \mid X_i] = s(X_i),
+\]
+isto é, que a função $s(x)$ coincide com a média condicional da variável resposta.
+
+Adicionalmente, assume-se que
+\[
+\mathrm{Var}(\varepsilon_i \mid X_i) = \sigma^2,\quad i=1,...,n,
+\]
+isto é, que a variância do termo de erro seja constante ao longo dos valores de $X$.
+
+Assume-se, ainda, que os erros são independentes entre si.
+
+Tais hipóteses caracterizam o modelo linear clássico e serão adotadas ao longo desta seção. Extensões que relaxam essas condições, embora relevantes em diversos contextos, não serão consideradas no presente desenvolvimento.
+
+\newpage
+
+\subsubsection{Estimação de $\alpha$ e $\beta$}
+
+Considerando a amostra observada $(x_i, y_i)$, $i = 1, \dots, n$, o modelo \eqref{eq:modelo_linear} pode ser escrito como
+\[
+y_i = \alpha + \beta x_i + \varepsilon_i.
+\]
+
+De acordo com o princípio dos mínimos quadrados~\cite{gilberto}, estima-se $\alpha$ e $\beta$ minimizando a soma dos quadrados dos resíduos, definidos por
+\[
+\varepsilon_i^2 = [y_i - (\alpha + \beta x_i)]^2,
+\quad i = 1, \dots, n.
+\]
+
+Define-se, então, a função objetivo
+\[
+SQ(\alpha, \beta)
+= \sum_{i=1}^{n}\varepsilon_i^2 
+= \sum_{i=1}^{n}[y_i - (\alpha + \beta x_i)]^2.
+\]
+
+Denotamos por $(\hat{\alpha}, \hat{\beta})$ o par que minimiza $SQ(\alpha,\beta)$. Para encontrá-lo, resolve-se o sistema
+\[
+\begin{cases}
+\frac{\partial SQ(\alpha,\beta)}{\partial \alpha} = 0 \\
+\frac{\partial SQ(\alpha,\beta)}{\partial \beta} = 0.
+\end{cases}
+\]
+
+Calculando as derivadas parciais e reorganizando os termos, chega-se ao sistema
+\[
+\begin{cases}
+\sum_{i=1}^n y_i = n\alpha + \beta \sum_{i=1}^n x_i \\
+\sum_{i=1}^n x_i y_i = \alpha \sum_{i=1}^n x_i + \beta \sum_{i=1}^n x_i^2.
+\end{cases}
+\]
+
+Resolvendo-o, obtém-se
+\[
+\hat{\beta} =
+\frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
+{\sum_{i=1}^n (x_i - \bar{x})^2},
+\]
+\[
+\hat{\alpha} = \bar{y} - \hat{\beta}\bar{x},
+\]
+onde $\bar{x}$ e $\bar{y}$ denotam as médias amostrais de $x$ e $y$, respectivamente.
+
+A função ajustada
+\[
+\hat{s}(x) = \hat{\alpha} + \hat{\beta} x
+\]
+constitui o estimador da curva de regressão $s(x)$.
+
+Quanto à interpretação, o coeficiente angular $\hat{\beta}$ quantifica a variação média de $Y$ associada a um incremento unitário em $X$, enquanto o intercepto $\hat{\alpha}$ corresponde ao valor médio estimado de $Y$ quando $X = 0$, desde que tal ponto esteja no domínio observado.
+
+Sob as hipóteses do modelo linear clássico, os estimadores de mínimos quadrados satisfazem
+\[
+\mathbb{E}[\hat{\beta}] = \beta,
+\qquad
+\mathbb{E}[\hat{\alpha}] = \alpha.
+\]
+
+Além disso, possuem variâncias dadas por
+\[
+\mathrm{Var}(\hat{\beta}) =
+\frac{\sigma^2}{\sum_{i=1}^n (x_i - \bar{x})^2},
+\qquad
+\mathrm{Var}(\hat{\alpha}) =
+\sigma^2
+\left(
+\frac{1}{n}
++
+\frac{\bar{x}^2}{\sum_{i=1}^n (x_i - \bar{x})^2}
+\right).
+\]
+
+\newpage
+
+\subsubsection{Estimação de $\sigma^2$}
+
+Para cada observação, define-se o valor ajustado
+\[
+\hat{y}_i = \hat{\alpha} + \hat{\beta} x_i
+\]
+e o resíduo correspondente
+\[
+e_i = y_i - \hat{y}_i.
+\]
+
+A soma dos quadrados dos resíduos é dada por
+\[
+\text{SQRes} = \sum_{i=1}^{n} e_i^2.
+\]
+
+Um estimador não-viesado da variância do termo de erro $\sigma^2$ é então
+\[
+S_e^2 = \frac{\text{SQRes}}{n-2}.
+\]
+
+\subsubsection{Coeficiente de determinação}
+
+O $\text{SQRes}$ mensura as variações que permanecem nos dados após o ajuste do modelo, isto é, a parcela não explicada pela regressão. Define-se ainda
+\[
+\text{SQReg} = \sum_{i=1}^n (\hat{y}_i - \bar{y})^2,
+\]
+que representa a variação explicada pelo modelo. A soma das variações pode então ser escrita como
+\[
+\text{SQT} = \text{SQReg} + \text{SQRes}.
+\]
+
+Define-se o coeficiente de determinação por
+\[
+R^2 = \frac{\text{SQReg}}{\text{SQT}}
+= 1 - \frac{\text{SQRes}}{\text{SQT}},
+\]
+o qual mede a proporção da variabilidade total de $Y$ explicada pelo modelo ajustado.
+
+\newpage
+
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+
+\subsection{Splines Polinomiais}
+
+\subsubsection{Introdução}
+
+Recordando que o objeto de interesse é
+\[
+s(x) = \mathbb{E}[Y \mid X = x],
+\]
+observa-se que a regressão linear simples constitui apenas um caso particular das diversas suposições que podem ser feitas a respeito de $s(x)$, o que pode ser restritivo dependendo do fenômeno estudado. Essa motivação conduz ao estudo de modelos não paramétricos, nos quais se busca estimar $s(x)$ diretamente a partir dos dados, sem impor uma forma funcional específica, o que confere maior flexibilidade à modelagem.
+
+Mantém-se, entretanto, a mesma estrutura básica considerada anteriormente para o termo de erro, isto é, considera-se o modelo
+\[
+Y_i = s(X_i) + \varepsilon_i,
+\]
+diferindo apenas na forma assumida para a curva de regressão.
+
+Entre as diversas abordagens propostas na literatura para estimar essa função, destacam-se os métodos baseados em splines, que serão introduzidos a seguir~\cite{fahrmeir}.
+
+\subsubsection{Intuição do modelo}
+
+Considere inicialmente o modelo polinomial
+\[
+s(x) = \gamma_0 + \gamma_1 x + \cdots + \gamma_l x^l,
+\]
+no qual a curva de regressão é descrita por um polinômio de grau $l$. O aumento no número de parâmetros e a escolha do grau conferem maior flexibilidade quando comparado ao modelo linear simples. Ainda assim, polinômios globais frequentemente se mostram insuficientes para descrever relações mais complexas, podendo apresentar oscilações indesejáveis e dificuldade em capturar características locais da função, mesmo para graus elevados.
+
+Uma alternativa consiste em dividir o domínio da variável explicativa em $m$ intervalos e ajustar um polinômio em cada um deles por mínimos quadrados. Embora essa estratégia possa melhorar o ajuste, os polinômios obtidos em intervalos adjacentes não necessariamente coincidem nas extremidades, podendo gerar descontinuidades na função estimada.
+
+Para evitar esse problema, impõem-se condições de suavidade nos limites dos intervalos, exigindo que os polinômios coincidam nesses pontos e que a função resultante seja $(l-1)$ vezes continuamente diferenciável. Funções obtidas dessa forma são chamadas de \textit{splines polinomiais}.
+
+A estimação depende da escolha do grau do polinômio e dos pontos que delimitam os intervalos, chamados de nós. Enquanto o grau controla a suavidade global da função, o número e a posição dos nós determinam a diversidade de formas que o modelo pode assumir.
+
+Em termos de suavidade, é comum utilizar splines cúbicos. Quanto à disposição dos nós, uma escolha tradicional consiste em adotá-los igualmente espaçados. Se o domínio da variável explicativa for $[a,b]$, definem-se $m-1$ intervalos de largura
+\[
+h=\frac{b-a}{m-1},
+\]
+gerando nós
+\[
+k_j = a + (j-1)h, \quad j=1,\ldots,m.
+\]
+
+Alternativamente, os nós podem ser escolhidos a partir da inspeção do \textit{scatter plot} dos dados, posicionando-os em regiões onde se observem mudanças mais acentuadas de curvatura.
+
+Outro aspecto relevante é a quantidade de nós utilizada. Em geral, mais nós aumentam a flexibilidade da função estimada, enquanto menos nós impõem maior suavidade. Entretanto, um número excessivo de nós pode introduzir elevada variabilidade no ajuste e dificultar sua interpretação.
+
+\subsubsection{B-splines}\label{sec:bsplines}
+
+Uma forma conveniente de representar splines polinomiais, dado o grau e a configuração dos nós, é por meio de B-splines. Para isso, introduz-se inicialmente o conceito de base de funções.
+
+Uma base de funções consiste em um conjunto de funções previamente especificadas que permite representar outras funções por meio de combinações lineares. Assim, dada uma coleção $\phi_1(x),\ldots,\phi_d(x)$, escreve-se
+\[
+s(x)=\sum_{j=1}^{d}\gamma_j\phi_j(x),
+\]
+onde $\gamma_j$ são parâmetros a serem estimados.
+
+No caso das splines polinomiais, busca-se uma base que preserve a estrutura de polinômios por partes e garanta suavidade nas junções dos intervalos definidos pelos nós. As chamadas B-splines fornecem exatamente uma base com essas propriedades.
+
+Uma base de B-splines associada a $m$ nós e grau $l$ consiste em $d = (m+l-1)$ funções polinomiais por partes de grau $l$, $(l-1)$ vezes continuamente diferenciáveis. Cada função base possui suporte local, sendo positiva apenas no intervalo determinado por $(l+2)$ nós consecutivos.
+
+Define-se um B-spline de grau zero como
+\[
+B_j^{0}(x) = I(k_j \leq x < k_{j+1}), \quad j = 1, \ldots, d-1.
+\]
+
+A partir dessas funções base, B-splines de graus superiores são construídos de forma recursiva, combinando funções do grau imediatamente inferior para obter polinômios de maior grau enquanto se preserva a estrutura local da base.
+
+Formalmente, para $l \geq 1$, define-se
+\[
+B_j^{l}(x) =
+\frac{x - k_{j-l}}{k_j - k_{j-l}} B_{j-1}^{\,l-1}(x)
++
+\frac{k_{j+1} - x}{k_{j+1} - k_{j+1-l}} B_{j}^{\,l-1}(x).
+\]
+
+Para aplicar essa construção, é necessário estender a sequência de nós além do intervalo $[a,b]$, acrescentando $l$ nós adicionais em cada extremidade. No caso de nós igualmente espaçados, utiliza-se o mesmo espaçamento para definir esses novos pontos. Caso contrário, podem-se adotar extensões baseadas nas distâncias observadas entre os nós existentes.
+
+Veja a seguir um exemplo de base de B-splines para seis nós e graus $l=0,1,2,3$:
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{Imagens/fig04.png}
+\caption{Bases de B-splines para seis nós igualmente espaçados no intervalo $[0,1]$ e $l=0,1,2,3$.}
+\end{figure}
+
+\subsubsection{Estimação dos coeficientes}
+
+Uma vez definida a base de B-splines, a estimação da função de regressão reduz-se à estimação dos coeficientes da combinação linear dessas funções. Substituindo a representação
+\[
+s(x)=\sum_{j=1}^{d}\gamma_j B_j(x)
+\]
+no modelo de regressão, obtém-se
+\[
+Y_i=\sum_{j=1}^{d}\gamma_j B_j(X_i)+\varepsilon_i,
+\]
+o que corresponde a um modelo linear nas funções base.
+
+Dessa forma, dada a amostra, os coeficientes $\gamma_j$ podem ser estimados por mínimos quadrados. Em notação matricial, definindo a matriz $\mathbf{B}$ cujos elementos são $B_j(x_i)$, o estimador é dado por
+\[
+\hat{\boldsymbol{\gamma}}=(\mathbf{B}^\top \mathbf{B})^{-1}\mathbf{B}^\top\mathbf{y}.
+\]
+
+% Rever essa construção
+
+A função de regressão estimada é então
+\[
+\hat{s}(x)=\sum_{j=1}^{d}\hat{\gamma}_j B_j(x).
+\]
+
+A Figura abaixo ilustra essa decomposição. Na primeira linha apresentam-se as funções base de grau $3$, juntamente com os dados simulados. Na segunda linha são mostradas as contribuições individuais $\hat{\gamma}_j B_j(x)$ após a estimação dos coeficientes. Por fim, a terceira linha apresenta a função resultante $\hat{s}(x)=\sum_{j=1}^{d}\hat{\gamma}_j B_j(x)$ obtida pela combinação linear dessas contribuições.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=1\textwidth]{Imagens/fig05.png}
+\caption{Bases de B-splines, contribuição por termo e combinação linear no ajuste ilustrativo.}
+\label{fig:decomposicao}
+\end{figure}
+
+\newpage
+
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+
+\subsection{Splines Penalizados (P-splines)}
+
+Como discutido anteriormente, o número de nós é uma variável determinante para a qualidade do ajuste. Para reduzir a dependência dessa escolha, introduz-se um termo de penalização durante a estimação, que atua controlando oscilações excessivas que podem surgir quando se utiliza um número relativamente elevado de nós.
+
+Para tal, escolhe-se um número de nós próximo a 30 e realiza-se a estimação por mínimos quadrados penalizados. Uma forma bastante utilizada de penalização é baseada em diferenças finitas de ordem $r$ entre coeficientes consecutivos $\gamma_j$.
+
+Seja $\Delta^r$ o operador de diferença de ordem $r$. A diferença de primeira ordem é definida por
+\[
+\Delta^1\gamma_j = \gamma_j - \gamma_{j-1}.
+\]
+
+Diferenças de ordem superior são obtidas recursivamente a partir da relação
+\[
+\Delta^r\gamma_j =
+\Delta^{r-1}\gamma_j -
+\Delta^{r-1}\gamma_{j-1}.
+\]
+
+Por exemplo,
+\[
+\Delta^2\gamma_j =
+(\gamma_j - \gamma_{j-1}) -
+(\gamma_{j-1} - \gamma_{j-2}).
+\]
+
+A estimação é então obtida pela minimização da soma de quadrados penalizada
+\[
+\text{PLS}(\lambda)=
+\sum_{i=1}^{n}\left(y_i - \sum_{j=1}^{d}\gamma_j B_j(x_i)\right)^2
++
+\lambda \sum_{j=r+1}^{d} (\Delta^{r}\gamma_j)^2 .
+\]
+
+O primeiro termo mede o erro de ajuste aos dados, enquanto o segundo termo penaliza diferenças sucessivas entre coeficientes. O parâmetro $\lambda \ge 0$ controla o peso dessa penalização.
+
+A ordem das diferenças determina o tipo de comportamento favorecido pelo modelo. Com diferenças de primeira ordem, penalizam-se variações entre coeficientes consecutivos, favorecendo sequências aproximadamente constantes. Com diferenças de segunda ordem, penalizam-se mudanças nessas variações, de modo que coeficientes que evoluem de forma aproximadamente linear recebem pouca penalização.
+
+Quando $\lambda$ assume valores suficientemente grandes, a penalização domina o processo de estimação e as diferenças de ordem $r$ tendem a zero. Nessa situação, os coeficientes passam a se comportar aproximadamente como um polinômio de grau $r-1$, e a função ajustada se aproxima de um polinômio desse mesmo grau. No caso de diferenças de segunda ordem, por exemplo, o ajuste tende a uma função aproximadamente linear.
+
+Para realizar a estimação, é conveniente escrever a penalização em notação matricial. Seja
+\[
+\boldsymbol{\gamma} =
+\begin{bmatrix}
+\gamma_1 \\
+\gamma_2 \\
+\vdots \\
+\gamma_d
+\end{bmatrix}.
+\]
+
+Para as diferenças de primeira ordem, pode-se escrever $\mathbf{D}_1\boldsymbol{\gamma}$, onde
+\[
+\mathbf{D}_1 =
+\begin{bmatrix}
+-1 & 1 & 0 & \cdots & 0 \\
+0 & -1 & 1 & \cdots & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & \cdots & 0 & -1 & 1
+\end{bmatrix}.
+\]
+
+Para as diferenças de segunda ordem, tem-se
+\[
+\mathbf{D}_2 =
+\begin{bmatrix}
+1 & -2 & 1 & 0 & \cdots & 0 \\
+0 & 1 & -2 & 1 & \cdots & 0 \\
+0 & 0 & 1 & -2 & \ddots & 0 \\
+\vdots & \vdots & \vdots & \ddots & \ddots & 1
+\end{bmatrix}.
+\]
+
+Diferenças de ordem maior podem ser obtidas recursivamente através de
+\[
+\mathbf{D}_r = \mathbf{D}_1\mathbf{D}_{r-1}.
+\]
+
+O termo de penalização pode então ser escrito como
+\[
+\lambda \sum_{j=r+1}^{d} (\Delta^{r}\gamma_j)^2,
+\]
+ou, de forma equivalente,
+\[
+\lambda \|\mathbf{D}_r\boldsymbol{\gamma}\|^2
+=
+\lambda \boldsymbol{\gamma}^\top \mathbf{D}_r^\top \mathbf{D}_r \boldsymbol{\gamma}
+=
+\lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma},
+\]
+onde $\mathbf{K}_r = \mathbf{D}_r^\top \mathbf{D}_r$ é a matriz de penalização.
+
+Em geral, os mínimos quadrados penalizados são escritos como
+\[
+\text{PLS}(\lambda)
+=
+(\mathbf{y} - \mathbf{B}\boldsymbol{\gamma})^\top(\mathbf{y} - \mathbf{B}\boldsymbol{\gamma})
++
+\lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma},
+\]
+onde $\mathbf{y}$ é o vetor das respostas observadas e $\mathbf{B}$ é a matriz das funções base avaliada nos pontos $x_i$.
+
+Expandindo o primeiro termo, obtemos
+\[
+\text{PLS}(\lambda)
+=
+\mathbf{y}^\top\mathbf{y}
+-
+\mathbf{y}^\top\mathbf{B}\boldsymbol{\gamma}
+-
+\boldsymbol{\gamma}^\top\mathbf{B}^\top\mathbf{y}
++
+\boldsymbol{\gamma}^\top\mathbf{B}^\top\mathbf{B}\boldsymbol{\gamma}
++
+\lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma}.
+\]
+
+Derivando em relação a $\boldsymbol{\gamma}$ e igualando a zero, obtém-se
+\[
+-2\mathbf{B}^\top\mathbf{y}
++
+2(\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)\boldsymbol{\gamma}
+=0.
+\]
+
+Logo,
+\[
+(\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)\boldsymbol{\gamma}
+=
+\mathbf{B}^\top\mathbf{y}.
+\]
+
+Assim, o estimador de mínimos quadrados penalizados é dado por
+\[
+\hat{\boldsymbol{\gamma}}
+=
+(\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)^{-1}\mathbf{B}^\top\mathbf{y}.
+\]
+
+Os modelos apresentados até aqui podem ser interpretados como casos particulares de uma classe mais ampla de modelos de regressão flexível. Essa perspectiva permite organizar diferentes especificações sob um mesmo arcabouço teórico, o que é particularmente conveniente do ponto de vista computacional. A formulação geral desse tipo de modelo será apresentada na seção seguinte.
+
+\newpage
+
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+%----------------------------------------------------------------------
+
+\subsection{Modelos Aditivos Estruturados}\label{sec:maest}
+
+Os modelos discutidos nas seções anteriores podem ser formalizados como casos particulares dos chamados modelos aditivos estruturados. Nesse contexto, a função de regressão é representada como
+\[
+s(\boldsymbol{x}) = \beta_0 + \sum_{j=1}^{p} f_j(\boldsymbol{x}),
+\]
+onde cada função $f_j$ descreve um componente associado às variáveis explicativas.
+
+No caso considerado até aqui, tem-se $\boldsymbol{x}\in\mathbb{R}$ e $p=1$, isto é, há apenas uma variável explicativa e um único componente funcional. Ainda assim, essa formulação fornece um ponto de partida conveniente para estender os modelos apresentados a situações mais gerais. Logo
+\[
+s(x) = \beta_0 + f(x),
+\]
+onde a função $f$ descreve o efeito da variável explicativa sobre a variável resposta.
+
+Diversos modelos estudados anteriormente podem ser interpretados como casos particulares dessa formulação. Por exemplo:
+
+\begin{itemize}
+    \item efeitos lineares: $f(x)=\beta x$;
+    \item efeitos polinomiais: $f(x) = \gamma_1x+\cdots+\gamma_lx^l$, onde $l$ é o grau do polinômio;
+    \item efeitos não paramétricos suaves: $f(x) = \sum_j\gamma_j B_j(x)$.
+\end{itemize}
+
+Para representar os diferentes tipos de efeito, resgata-se o conceito de base de funções. Assim, cada componente pode ser expresso como uma combinação linear de funções previamente especificadas. No caso geral, escreve-se
+\[
+f(x)=\sum_{j=1}^{d}\gamma_j\phi_j(x),
+\]
+onde $\phi_j$ são funções base e $\gamma_j$ são coeficientes desconhecidos.
+
+Substituindo essa representação no modelo de regressão, obtém-se
+\[
+Y_i=\beta_0+\sum_{j=1}^{d}\gamma_j\phi_j(X_i)+\varepsilon_i,
+\]
+o que transforma o modelo em linear nos parâmetros.
+
+Em notação matricial, definindo a matriz $\mathbf{B}$ cujos elementos são $\phi_j(x_i)$, o modelo pode ser escrito como
+\[
+\mathbf{y}=\mathbf{B}\boldsymbol{\gamma}+\boldsymbol{\varepsilon}.
+\]
+
+A estimação dos coeficientes pode então ser realizada por mínimos quadrados penalizados. Nesse caso, minimiza-se
+\[
+(\mathbf{y}-\mathbf{B}\boldsymbol{\gamma})^\top
+(\mathbf{y}-\mathbf{B}\boldsymbol{\gamma})
++
+\lambda\boldsymbol{\gamma}^\top\mathbf{K}\boldsymbol{\gamma},
+\]
+onde $\mathbf{K}$ é a matriz de penalização associada ao tipo de efeito considerado. No caso em que nenhuma penalização é desejada, toma-se simplesmente $\mathbf{K}=\mathbf{0}$, recuperando-se o estimador clássico de mínimos quadrados.
+
+Derivando em relação a $\boldsymbol{\gamma}$ e igualando a zero, obtém-se
+\[
+(\mathbf{B}^\top\mathbf{B}+\lambda\mathbf{K})\boldsymbol{\gamma}
+=
+\mathbf{B}^\top\mathbf{y}.
+\]
+
+Assim, o estimador assume a forma
+\[
+\hat{\boldsymbol{\gamma}}
+=
+(\mathbf{B}^\top\mathbf{B}+\lambda\mathbf{K})^{-1}\mathbf{B}^\top\mathbf{y}.
+\]
+
+Observa-se que essa expressão coincide com a obtida anteriormente para o caso das splines penalizadas, diferindo apenas na forma específica das matrizes $\mathbf{B}$ e $\mathbf{K}$.
+
+\newpage

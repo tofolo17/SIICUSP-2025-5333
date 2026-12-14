@@ -1,0 +1,103 @@
+\section{Desenvolvimento}\label{sec:desenvolvimento}
+
+A aplicação inicia com uma área de visualização vazia, sobre a qual o usuário constrói e explora os modelos. A Figura~\ref{fig:visaogeral} apresenta uma configuração típica: uma nuvem de pontos e, ajustadas a ela, as curvas dos modelos ativos, cada uma com uma cor associada e identificada na legenda. Os ajustes são recalculados continuamente, de modo que qualquer alteração nos dados se reflete de imediato nas curvas.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.62\textwidth]{Imagens/fig06.png}
+    \caption{Uma nuvem de pontos e as curvas dos modelos ativos, identificadas na legenda.}
+    \label{fig:visaogeral}
+\end{figure}
+
+A Figura~\ref{fig:temporeal} ilustra o efeito de modificar um único ponto. Em vermelho, destaca-se o terceiro ponto, da esquerda para a direita, deslocado em relação à Figura~\ref{fig:visaogeral}. Ainda que a alteração seja pontual, a configuração dos splines muda de forma expressiva, assumindo um traçado bastante distinto do anterior.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.62\textwidth]{Imagens/fig07.png}
+    \caption{Reajuste em tempo real. A partir da configuração da Figura~\ref{fig:visaogeral}.}
+    \label{fig:temporeal}
+\end{figure}
+
+Vê-se que, ao arrastar as coordenadas e manipular deliberadamente o conjunto, o usuário acompanha esse movimento de forma contínua, o que confere à ferramenta um potencial lúdico, exploratório e de compreensão dos modelos.
+
+Quanto à inserção dos dados, um clique com o botão esquerdo em uma área vazia adiciona um ponto. Para reposicioná-lo, basta arrastá-lo, também com o botão esquerdo. Já um clique com o botão direito sobre um ponto o remove. Um botão dedicado limpa todos os pontos de uma vez, permitindo recomeçar com um novo conjunto. Há ainda um botão de importação, que abre um seletor de arquivo para carregar um CSV com duas colunas, correspondentes a $x$ e $y$. A Tabela~\ref{tab:csv} traz um exemplo (uma reta com um único ponto deslocado) e a Figura~\ref{fig:csv} mostra o resultado após a importação, já com os valores reescalados, conforme descrito na Seção~\ref{sec:metodologia}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Uma reta ($y = 2x + 1$) com um único ponto deslocado, em $x = 4$.}
+    \label{tab:csv}
+    \begin{tabular}{c|cccccccc}
+        $x$ & 0 & 1 & 2 & 3 & 4  & 5  & 6  & 7  \\ \hline
+        $y$ & 1 & 3 & 5 & 7 & 18 & 11 & 13 & 15 \\
+    \end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.72\textwidth]{Imagens/fig08.png}
+    \caption{Nuvem obtida após a importação do CSV da Tabela~\ref{tab:csv}.}
+    \label{fig:csv}
+\end{figure}
+
+Os parâmetros de cada modelo são ajustados por um painel de controle, acessível por um botão no canto da tela. O painel organiza-se em abas, uma por modelo, e cada aba reúne os controles do modelo correspondente. Os intervalos oferecidos para cada parâmetro foram definidos de modo a cobrir os casos de interesse pedagógico, podendo ser ampliados sem alteração da lógica subjacente. Nas figuras a seguir, o painel de controle, à esquerda, é apresentado ao lado do ajuste resultante.
+
+A regressão linear simples não possui parâmetros próprios de forma, de modo que seus únicos controles são os comuns a todos os modelos, a ativação e o recorte do domínio, não lhe correspondendo, portanto, uma figura de parâmetros.
+
+No modelo polinomial, um controle deslizante define o grau do polinômio. A Figura~\ref{fig:param_poli} ilustra o efeito: com grau 1 obtém-se uma reta e, à medida que o grau aumenta, a curva ganha flexibilidade, passando a acompanhar a curvatura dos dados. O grau é limitado a valores baixos, uma vez que polinômios globais de grau elevado tendem a oscilar de forma indesejada.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.83\textwidth]{Imagens/fig09.png}
+    \caption{Efeito do grau no modelo polinomial.}
+    \label{fig:param_poli}
+\end{figure}
+
+No modelo de B-splines, dois controles atuam sobre a base: o grau das funções e o número de nós. A Figura~\ref{fig:param_bspline} reúne quatro configurações. Grau e número de nós baixos produzem curvas mais rígidas, ao passo que valores altos aumentam a flexibilidade, a ponto de, com muitos nós, o ajuste acompanhar até o ruído dos dados. O grau é mantido até três, valor usual para splines, correspondente ao spline cúbico.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.83\textwidth]{Imagens/fig10.png}
+    \caption{Quatro configurações do B-spline, variando o grau e o número de nós.}
+    \label{fig:param_bspline}
+\end{figure}
+
+O modelo de P-splines acrescenta aos controles o peso da penalização $\alpha$ e a ordem da diferença $r$. A Figura~\ref{fig:param_pspline} reúne quatro configurações distintas. A ideia é empregar muitos nós e deixar $\alpha$ controlar a suavidade: com $\alpha = 0$ recupera-se o B-spline, que pode sobreajustar, e valores maiores de $\alpha$ suavizam progressivamente o ajuste. O controle de $\alpha$ usa uma escala discreta em potências de dez, pois seu efeito se dá em ordens de grandeza, e uma escala linear ocultaria a transição.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.83\textwidth]{Imagens/fig11.png}
+    \caption{Quatro configurações do P-spline, variando também a penalização $\alpha$ e a ordem $r$.}
+    \label{fig:param_pspline}
+\end{figure}
+
+Além de exibir o ajuste, é possível visualizar a própria construção dos modelos baseados em splines. A curva ajustada é uma combinação linear de funções base, $\hat{s}(x) = \sum_j \hat{\gamma}_j B_j(x)$, e duas opções tornam essa decomposição visível. A primeira exibe as próprias funções base $B_j$, e a segunda, as contribuições $\hat{\gamma}_j B_j$, isto é, cada base ponderada por seu coeficiente estimado, cuja soma reconstrói a curva final. Trata-se da mesma decomposição ilustrada na Figura~\ref{fig:decomposicao}, mas de forma interativa.
+
+A Figura~\ref{fig:bases} mostra as duas opções ativas simultaneamente.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.72\textwidth]{Imagens/fig12.png}
+    \caption{Visualização das funções base $B_j$ e das contribuições $\hat{\gamma}_j B_j$ de um B-spline.}
+    \label{fig:bases}
+\end{figure}
+
+A ferramenta também gera, por um botão de exportação, um relatório em PDF que documenta a simulação. Nele constam um gráfico da configuração e, para cada modelo, sua equação, seus parâmetros, os coeficientes estimados e o coeficiente de determinação $R^2$. Cabe uma ressalva sobre esse último: como modelos mais flexíveis tendem a apresentar $R^2$ mais alto, ainda que sobreajustem os dados, ele não deve ser tomado como critério de melhor modelo. Sua presença ilustra apenas o tipo de métrica que pode compor a saída, e outras medidas podem ser incorporadas com alterações simples no código.
+
+Por fim, a correção das implementações foi verificada confrontando os ajustes da ferramenta com os de bibliotecas consolidadas. A Tabela~\ref{tab:validacao} resume as diferenças máximas encontradas, todas na ordem da precisão numérica de máquina, o que indica que a construção a partir dos fundamentos reproduz fielmente os métodos de referência.
+
+\begin{table}[h!]
+    \centering
+    \caption{Diferença máxima entre os modelos implementados e as referências consolidadas.}
+    \label{tab:validacao}
+    \begin{tabular}{lll}
+        \hline
+        Implementação & Referência & Diferença máxima \\ \hline
+        RLS & \texttt{numpy.polyfit} & $1{,}7 \times 10^{-16}$ \\
+        Polinomial & \texttt{numpy.polyfit} & $1{,}3 \times 10^{-13}$ \\
+        B-spline (base) & \texttt{scipy.interpolate.BSpline} & $2{,}2 \times 10^{-16}$ \\
+        B-spline (ajuste) & \texttt{scipy.interpolate.make\_lsq\_spline} & $6{,}8 \times 10^{-15}$ \\
+        P-spline (ajuste) & base do \texttt{scipy} com penalização & $5{,}6 \times 10^{-16}$ \\ \hline
+    \end{tabular}
+\end{table}
+
+Em conjunto, esses recursos fazem da ferramenta um ambiente interativo para explorar, de forma tangível, os modelos discutidos na fundamentação teórica, alinhado ao propósito pedagógico do projeto. A arquitetura modular, por sua vez, deixa em aberto caminhos naturais de extensão, discutidos na seção seguinte.
