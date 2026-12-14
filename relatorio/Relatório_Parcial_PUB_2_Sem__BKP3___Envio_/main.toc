@@ -1,22 +1,22 @@
 \babel@toc {brazil}{}\relax 
-\contentsline {section}{\numberline {1}Introdução}{2}{}%
-\contentsline {section}{\numberline {2}Atividades Desenvolvidas}{2}{}%
-\contentsline {section}{\numberline {3}Fundamentação Teórica}{3}{}%
-\contentsline {subsection}{\numberline {3.1}Curvas de Regressão}{3}{}%
-\contentsline {subsection}{\numberline {3.2}Regressão Linear Simples}{4}{}%
-\contentsline {subsubsection}{\numberline {3.2.1}Introdução}{4}{}%
-\contentsline {subsubsection}{\numberline {3.2.2}Suposições do modelo}{4}{}%
-\contentsline {subsubsection}{\numberline {3.2.3}Estimação de $\alpha $ e $\beta $}{5}{}%
-\contentsline {subsubsection}{\numberline {3.2.4}Estimação de $\sigma ^2$}{6}{}%
-\contentsline {subsubsection}{\numberline {3.2.5}Coeficiente de determinação}{6}{}%
-\contentsline {subsection}{\numberline {3.3}Splines Polinomiais}{7}{}%
-\contentsline {subsubsection}{\numberline {3.3.1}Introdução}{7}{}%
-\contentsline {subsubsection}{\numberline {3.3.2}Intuição do modelo}{7}{}%
-\contentsline {subsubsection}{\numberline {3.3.3}B-splines}{8}{}%
-\contentsline {subsubsection}{\numberline {3.3.4}Estimação dos coeficientes}{9}{}%
-\contentsline {subsection}{\numberline {3.4}Splines Penalizados (P-splines)}{10}{}%
-\contentsline {subsection}{\numberline {3.5}Modelos Aditivos Estruturados}{12}{}%
-\contentsline {section}{\numberline {4}Metodologia}{13}{}%
-\contentsline {section}{\numberline {5}Desenvolvimento}{15}{}%
-\contentsline {section}{\numberline {6}Objetivos futuros e cronograma}{21}{}%
-\contentsline {section}{\numberline {7}Avaliação do Bolsista}{21}{}%
+\contentsline {section}{\numberline {1}Introdução}{8}{}%
+\contentsline {section}{\numberline {2}Atividades Desenvolvidas}{8}{}%
+\contentsline {section}{\numberline {3}Fundamentação Teórica}{9}{}%
+\contentsline {subsection}{\numberline {3.1}Curvas de Regressão}{9}{}%
+\contentsline {subsection}{\numberline {3.2}Regressão Linear Simples}{10}{}%
+\contentsline {subsubsection}{\numberline {3.2.1}Introdução}{10}{}%
+\contentsline {subsubsection}{\numberline {3.2.2}Suposições do modelo}{10}{}%
+\contentsline {subsubsection}{\numberline {3.2.3}Estimação de $\alpha $ e $\beta $}{11}{}%
+\contentsline {subsubsection}{\numberline {3.2.4}Estimação de $\sigma ^2$}{12}{}%
+\contentsline {subsubsection}{\numberline {3.2.5}Coeficiente de determinação}{12}{}%
+\contentsline {subsection}{\numberline {3.3}Splines Polinomiais}{13}{}%
+\contentsline {subsubsection}{\numberline {3.3.1}Introdução}{13}{}%
+\contentsline {subsubsection}{\numberline {3.3.2}Intuição do modelo}{13}{}%
+\contentsline {subsubsection}{\numberline {3.3.3}B-splines}{14}{}%
+\contentsline {subsubsection}{\numberline {3.3.4}Estimação dos coeficientes}{15}{}%
+\contentsline {subsection}{\numberline {3.4}Splines Penalizados (P-splines)}{16}{}%
+\contentsline {subsection}{\numberline {3.5}Modelos Aditivos Estruturados}{18}{}%
+\contentsline {section}{\numberline {4}Metodologia}{19}{}%
+\contentsline {section}{\numberline {5}Desenvolvimento}{21}{}%
+\contentsline {section}{\numberline {6}Objetivos futuros e cronograma}{27}{}%
+\contentsline {section}{\numberline {7}Avaliação do Bolsista}{27}{}%

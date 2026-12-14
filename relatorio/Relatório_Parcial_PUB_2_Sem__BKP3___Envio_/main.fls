@@ -180,6 +180,25 @@ INPUT C:\Users\Gustavo\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT .\Seções\01. Contracapa.tex
 INPUT .\Seções\01. Contracapa.tex
 INPUT Seções\01. Contracapa.tex
+INPUT .\Seções\02. Dedicatória.tex
+INPUT .\Seções\02. Dedicatória.tex
+INPUT Seções\02. Dedicatória.tex
+INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmti12.tfm
+INPUT .\Seções\03. Agradecimentos.tex
+INPUT .\Seções\03. Agradecimentos.tex
+INPUT Seções\03. Agradecimentos.tex
+INPUT .\Seções\04. IA.tex
+INPUT .\Seções\04. IA.tex
+INPUT Seções\04. IA.tex
+INPUT .\Seções\05. Epígrafe.tex
+INPUT .\Seções\05. Epígrafe.tex
+INPUT Seções\05. Epígrafe.tex
+INPUT .\Seções\06. Resumo.tex
+INPUT .\Seções\06. Resumo.tex
+INPUT Seções\06. Resumo.tex
+INPUT .\Seções\07. Abstract.tex
+INPUT .\Seções\07. Abstract.tex
+INPUT Seções\07. Abstract.tex
 INPUT .\Seções\z01. Sumário.tex
 INPUT .\Seções\z01. Sumário.tex
 INPUT Seções\z01. Sumário.tex
@@ -235,7 +254,6 @@ INPUT .\Imagens\fig02.png
 INPUT .\Imagens\fig02.png
 INPUT .\Imagens\fig02.png
 INPUT .\Imagens\fig02.png
-INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmti12.tfm
 INPUT .\Imagens\fig04.png
 INPUT .\Imagens\fig04.png
 INPUT .\Imagens\fig04.png
