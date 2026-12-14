@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.9.29)  14 DEC 2026 17:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.9.29)  14 DEC 2026 17:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -590,11 +590,12 @@ Package biblatex Info: Automatic encoding selection.
 \openout3 = `main.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
-Package biblatex Info: ... file 'main.bbl' found.
- (main.bbl)
+Package biblatex Info: ... file 'main.bbl' not found.
+
+No file main.bbl.
 Package biblatex Info: Reference section=0 on input line 5.
 Package biblatex Info: Reference segment=0 on input line 5.
- (Seções/00. Capa.tex
+(Seções/00. Capa.tex
 
 [1
 
@@ -612,15 +613,7 @@ Package biblatex Info: Reference segment=0 on input line 5.
 
 [5]) (Seções/07. Abstract.tex
 
-[6]) (Seções/08. Lista de Figuras.tex (main.lof
-LaTeX Font Info:    Trying to load font information for U+msa on input line 2.
- (C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 2.
- (C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-))
+[6]) (Seções/08. Lista de Figuras.tex (main.lof)
 \tf@lof=\write4
 \openout4 = `main.lof'.
 
@@ -638,28 +631,51 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 
 
-[9]) (Seções/z02. Introdução.tex) (Seções/z03. Atividades.tex
-
-[10]) (Seções/z04. Fundamentação.tex
-<Imagens/fig01.png, id=47, 380.622pt x 319.79475pt>
+[9]) (Seções/11. Introdução.tex) (Seções/12. Fundamentação.tex
+LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
+ (C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
+ (C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+<Imagens/fig01.png, id=39, 380.622pt x 319.79475pt>
 File: Imagens/fig01.png Graphic file (type png)
 <use Imagens/fig01.png>
 Package pdftex.def Info: Imagens/fig01.png  used on input line 24.
 (pdftex.def)             Requested size: 151.76854pt x 127.51549pt.
-<Imagens/fig02.png, id=49, 418.56375pt x 346.896pt>
+<Imagens/fig02.png, id=41, 418.56375pt x 346.896pt>
 File: Imagens/fig02.png Graphic file (type png)
 <use Imagens/fig02.png>
 Package pdftex.def Info: Imagens/fig02.png  used on input line 32.
 (pdftex.def)             Requested size: 151.76854pt x 125.7823pt.
 
 
-[11 <./Imagens/fig01.png> <./Imagens/fig02.png>]
+[10 <./Imagens/fig01.png>]
+
+LaTeX Warning: Citation 'bussab' on page 11 undefined on input line 46.
+
+
+
+[11 <./Imagens/fig02.png>]
 
 [12]
+
+LaTeX Warning: Reference `eq:modelo_linear' on page 13 undefined on input line 105.
+
+
+LaTeX Warning: Citation 'gilberto' on page 13 undefined on input line 110.
+
+
 
 [13]
 
 [14]
+
+LaTeX Warning: Citation 'fahrmeir' on page 15 undefined on input line 246.
+
+
 
 [15]
 <Imagens/fig04.png, id=70, 860.013pt x 425.1885pt>
@@ -685,35 +701,71 @@ Package pdftex.def Info: Imagens/fig05.png  used on input line 342.
 
 [20]) (Seções/z05. Metodologia.tex
 
+LaTeX Warning: Reference `sec:maest' on page 21 undefined on input line 15.
+
+
+LaTeX Warning: Reference `sec:bsplines' on page 21 undefined on input line 17.
+
+
+
 [21]
 
 [22]) (Seções/z06. Aplicação.tex
+
+LaTeX Warning: Reference `fig:visaogeral' on page 23 undefined on input line 3.
+
 <Imagens/fig06.png, id=98, 642.4pt x 481.8pt>
 File: Imagens/fig06.png Graphic file (type png)
 <use Imagens/fig06.png>
 Package pdftex.def Info: Imagens/fig06.png  used on input line 7.
 (pdftex.def)             Requested size: 313.64932pt x 235.23862pt.
+
+LaTeX Warning: Reference `fig:temporeal' on page 23 undefined on input line 12.
+
+
+LaTeX Warning: Reference `fig:visaogeral' on page 23 undefined on input line 12.
+
 <Imagens/fig07.png, id=99, 642.4pt x 481.8pt>
 File: Imagens/fig07.png Graphic file (type png)
 <use Imagens/fig07.png>
 Package pdftex.def Info: Imagens/fig07.png  used on input line 16.
 (pdftex.def)             Requested size: 313.64932pt x 235.23862pt.
 
+LaTeX Warning: Reference `fig:visaogeral' on page 23 undefined on input line 17.
+
+
 
 [23 <./Imagens/fig06.png (PNG copy)> <./Imagens/fig07.png (PNG copy)>]
+
+LaTeX Warning: Reference `tab:csv' on page 24 undefined on input line 23.
+
+
+LaTeX Warning: Reference `fig:csv' on page 24 undefined on input line 23.
+
+
+LaTeX Warning: Reference `sec:metodologia' on page 24 undefined on input line 23.
+
 <Imagens/fig08.png, id=104, 642.4pt x 481.8pt>
 File: Imagens/fig08.png Graphic file (type png)
 <use Imagens/fig08.png>
 Package pdftex.def Info: Imagens/fig08.png  used on input line 37.
 (pdftex.def)             Requested size: 364.24141pt x 273.18791pt.
+
+LaTeX Warning: Reference `tab:csv' on page 24 undefined on input line 38.
+
+
+LaTeX Warning: Reference `fig:param_poli' on page 24 undefined on input line 46.
+
 <Imagens/fig09.png, id=105, 614.295pt x 867.24pt>
 File: Imagens/fig09.png Graphic file (type png)
 <use Imagens/fig09.png>
 Package pdftex.def Info: Imagens/fig09.png  used on input line 50.
 (pdftex.def)             Requested size: 419.88962pt x 592.78546pt.
 
-
 LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: Reference `fig:param_bspline' on page 24 undefined on input line 55.
 
 
 
@@ -728,6 +780,9 @@ Package pdftex.def Info: Imagens/fig10.png  used on input line 59.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
+LaTeX Warning: Reference `fig:param_pspline' on page 25 undefined on input line 64.
+
+
 
 [25 <./Imagens/fig09.png>]
 <Imagens/fig11.png, id=114, 614.295pt x 867.24pt>
@@ -740,8 +795,14 @@ Package pdftex.def Info: Imagens/fig11.png  used on input line 68.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
+LaTeX Warning: Reference `fig:decomposicao' on page 26 undefined on input line 73.
+
+
 
 [26 <./Imagens/fig10.png>]
+
+LaTeX Warning: Reference `fig:bases' on page 27 undefined on input line 75.
+
 <Imagens/fig12.png, id=119, 642.4pt x 481.8pt>
 File: Imagens/fig12.png Graphic file (type png)
 <use Imagens/fig12.png>
@@ -749,31 +810,58 @@ Package pdftex.def Info: Imagens/fig12.png  used on input line 79.
 (pdftex.def)             Requested size: 364.24141pt x 273.18791pt.
 
 
-[27 <./Imagens/fig11.png>]) (Seções/z07. Cronograma.tex
+[27 <./Imagens/fig11.png>]
 
-[28 <./Imagens/fig12.png (PNG copy)>]) (Seções/z08. Avaliação.tex) (Seções/z09. Referências.tex)
+LaTeX Warning: Reference `tab:validacao' on page 28 undefined on input line 86.
+
+) (Seções/z07. Cronograma.tex
+
+LaTeX Warning: Citation 'fahrmeir' on page 28 undefined on input line 3.
+
+
+LaTeX Warning: Reference `tab:cronograma' on page 28 undefined on input line 3.
+
+
+
+[28 <./Imagens/fig12.png (PNG copy)>]) (Seções/z08. Avaliação.tex) (Seções/z09. Referências.tex
+
+LaTeX Warning: Empty bibliography on input line 1.
+
+)
 
 [29] (main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-08-13>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                main
+(biblatex)                and rerun LaTeX afterwards.
+
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 13685 strings out of 468133
- 257786 string characters out of 5429744
- 1118588 words of memory out of 5000000
- 42051 multiletter control sequences out of 15000+600000
+ 13634 strings out of 468133
+ 256310 string characters out of 5429744
+ 1118006 words of memory out of 5000000
+ 42011 multiletter control sequences out of 15000+600000
  636303 words of font info for 74 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 68i,11n,73p,1378b,1741s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 68i,11n,73p,1387b,1653s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Gustavo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb><C:/Users/Gustavo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (31 pages, 1287666 bytes).
+Output written on main.pdf (31 pages, 1281475 bytes).
 PDF statistics:
- 187 PDF objects out of 1000 (max. 8388607)
+ 186 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  56 words of extra memory for PDF output out of 10000 (max. 10000000)
 

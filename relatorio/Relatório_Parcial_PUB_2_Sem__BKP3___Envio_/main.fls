@@ -164,11 +164,6 @@ INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex\latex\biblatex\lbx\braz
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex\latex\biblatex\lbx\brazilian.lbx
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex\latex\biblatex\lbx\brazilian.lbx
 OUTPUT main.bcf
-INPUT main.bbl
-INPUT .\main.bbl
-INPUT .\main.bbl
-INPUT .\main.bbl
-INPUT main.bbl
 INPUT .\Seções\00. Capa.tex
 INPUT .\Seções\00. Capa.tex
 INPUT Seções\00. Capa.tex
@@ -205,6 +200,28 @@ INPUT Seções\08. Lista de Figuras.tex
 INPUT .\main.lof
 INPUT .\main.lof
 INPUT main.lof
+OUTPUT main.lof
+INPUT .\Seções\09. Lista de Tabelas.tex
+INPUT .\Seções\09. Lista de Tabelas.tex
+INPUT Seções\09. Lista de Tabelas.tex
+INPUT .\main.lot
+INPUT .\main.lot
+INPUT main.lot
+OUTPUT main.lot
+INPUT .\Seções\10. Sumário.tex
+INPUT .\Seções\10. Sumário.tex
+INPUT Seções\10. Sumário.tex
+INPUT .\main.toc
+INPUT .\main.toc
+INPUT main.toc
+OUTPUT main.toc
+INPUT .\Seções\11. Introdução.tex
+INPUT .\Seções\11. Introdução.tex
+INPUT Seções\11. Introdução.tex
+INPUT .\Seções\12. Fundamentação.tex
+INPUT .\Seções\12. Fundamentação.tex
+INPUT Seções\12. Fundamentação.tex
+INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr8.tfm
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr6.tfm
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmmi12.tfm
@@ -228,46 +245,21 @@ INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\tex\latex\amsfonts\umsb.fd
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm7.tfm
-OUTPUT main.lof
-INPUT .\Seções\09. Lista de Tabelas.tex
-INPUT .\Seções\09. Lista de Tabelas.tex
-INPUT Seções\09. Lista de Tabelas.tex
-INPUT .\main.lot
-INPUT .\main.lot
-INPUT main.lot
-OUTPUT main.lot
-INPUT .\Seções\10. Sumário.tex
-INPUT .\Seções\10. Sumário.tex
-INPUT Seções\10. Sumário.tex
-INPUT .\main.toc
-INPUT .\main.toc
-INPUT main.toc
+INPUT .\Imagens\fig01.png
+INPUT .\Imagens\fig01.png
+INPUT .\Imagens\fig01.png
+INPUT .\Imagens\fig01.png
+INPUT .\Imagens\fig01.png
+INPUT .\Imagens\fig01.png
+INPUT .\Imagens\fig01.png
+INPUT .\Imagens\fig02.png
+INPUT .\Imagens\fig02.png
+INPUT .\Imagens\fig02.png
+INPUT .\Imagens\fig02.png
+INPUT .\Imagens\fig02.png
+INPUT .\Imagens\fig02.png
+INPUT .\Imagens\fig02.png
 INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
-OUTPUT main.toc
-INPUT .\Seções\z02. Introdução.tex
-INPUT .\Seções\z02. Introdução.tex
-INPUT Seções\z02. Introdução.tex
-INPUT .\Seções\z03. Atividades.tex
-INPUT .\Seções\z03. Atividades.tex
-INPUT Seções\z03. Atividades.tex
-INPUT .\Seções\z04. Fundamentação.tex
-INPUT .\Seções\z04. Fundamentação.tex
-INPUT Seções\z04. Fundamentação.tex
-INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
-INPUT .\Imagens\fig01.png
-INPUT .\Imagens\fig01.png
-INPUT .\Imagens\fig01.png
-INPUT .\Imagens\fig01.png
-INPUT .\Imagens\fig01.png
-INPUT .\Imagens\fig01.png
-INPUT .\Imagens\fig01.png
-INPUT .\Imagens\fig02.png
-INPUT .\Imagens\fig02.png
-INPUT .\Imagens\fig02.png
-INPUT .\Imagens\fig02.png
-INPUT .\Imagens\fig02.png
-INPUT .\Imagens\fig02.png
-INPUT .\Imagens\fig02.png
 INPUT .\Imagens\fig04.png
 INPUT .\Imagens\fig04.png
 INPUT .\Imagens\fig04.png
@@ -357,7 +349,6 @@ INPUT .\Seções\z09. Referências.tex
 INPUT .\Seções\z09. Referências.tex
 INPUT Seções\z09. Referências.tex
 INPUT main.aux
-INPUT main.run.xml
 OUTPUT main.run.xml
 INPUT C:\Users\Gustavo\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tcrm1200.pk
 INPUT C:\Users\Gustavo\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tcrm1200.pk
