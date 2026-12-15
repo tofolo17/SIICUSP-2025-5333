@@ -18,9 +18,12 @@ PyGame fica em `../app`, o pôster em `../poster`, a apresentação em
 - Modelos: **Line (RLS)**, **Polynomial**, **B-spline** e **P-spline**, com os
   mesmos parâmetros do app local (grau, nós, penalização λ, ordem r) e a
   visualização de **bases** e **contribuições**. Importação de **CSV** (x, y).
-- Mais: **R²** com farol, detecção de **pontos influentes** (Cook), **exportação
-  de PDF**, **ajuda** embutida, **seletor de idioma PT/EN** e uma **caixa de
-  sugestões** (enviada por e-mail via Web3Forms).
+- Mais: **R²** com farol, **exportação de PDF**, **ajuda** embutida, **seletor
+  de idioma PT/EN** e uma **caixa de sugestões** (enviada por e-mail via
+  Web3Forms).
+- O diagnóstico de **pontos influentes** (distância de Cook) está implementado,
+  mas escondido temporariamente: para reexibir, troque `SHOW_COOK` para `true`
+  em `js/app.js`.
 - Mesma matemática do relatório (seção 3.5): estimador único
   `γ̂ = (BᵀB + λK)⁻¹Bᵀy`, implementado em JS (`js/linalg.js`, `js/models.js`).
 
@@ -48,16 +51,16 @@ URL publicada: **<https://tofolo17.github.io/SIICUSP-2025-5333/>**
 Para gerar o **QR code** apontando para essa URL, qualquer gerador serve (ou o
 pacote `qrcode` em Python).
 
-### Integrações opcionais
+### Integrações (ativas)
 
 - **Caixa de sugestões** (aba *Sugestões* da ajuda): envia por e-mail via
-  [Web3Forms](https://web3forms.com). Basta colar a *access key* na constante
-  `WEB3FORMS_KEY` em `js/app.js`. Sem a chave, o formulário avisa que ainda não
-  foi configurado.
-- **Contador de acessos**: há uma linha comentada do
-  [GoatCounter](https://www.goatcounter.com) no fim do `index.html`. Troque
-  `SEU-CODIGO` pelo código do seu site e descomente para ativar. O painel
-  (visitas, país, horário) é privado, acessível só com o seu login.
+  [Web3Forms](https://web3forms.com), com a *access key* na constante
+  `WEB3FORMS_KEY` em `js/app.js`. Sem a chave, o formulário avisa que não foi
+  configurado.
+- **Contador de acessos**: [GoatCounter](https://www.goatcounter.com), pela
+  linha no fim do `index.html`. O painel (visitas, país, dispositivo) é
+  privado, acessível só com o login do autor. Visitas de `localhost` não
+  contam.
 
 ## Estrutura
 
