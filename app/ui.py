@@ -9,7 +9,8 @@ import math
 import pygame
 
 from config import (
-    ACCENT, BUTTON_BG, BUTTON_BG_ACTIVE, PANEL_BORDER, PANEL_TEXT, UI_FONT_SIZE,
+    ACCENT, BUTTON_BG, BUTTON_BG_ACTIVE, PANEL_BORDER, PANEL_TEXT,
+    UI_FONT_SIZE,
 )
 
 _font_cache = {}
@@ -23,7 +24,10 @@ def get_font(size):
 
 
 class Button:
-    """Botão retangular com rótulo de texto OU ícone desenhado ('menu' | 'close')."""
+    """Botão retangular com rótulo de texto OU ícone desenhado.
+
+    Ícones: 'menu', 'close', 'trash', 'file' e 'export'.
+    """
 
     def __init__(self, rect, label="", icon=None):
         self.rect = pygame.Rect(rect)
@@ -93,22 +97,26 @@ class Button:
                          (left + w, top + fold), 1)
         for i in range(3):  # "linhas de texto" da página
             yy = top + 7 + i * 3
-            pygame.draw.line(surface, PANEL_TEXT, (left + 3, yy), (left + w - 3, yy), 1)
+            pygame.draw.line(surface, PANEL_TEXT,
+                             (left + 3, yy), (left + w - 3, yy), 1)
 
     def _draw_export(self, surface):
         cx, cy = self.rect.center
-        pygame.draw.line(surface, PANEL_TEXT, (cx, cy - 7), (cx, cy + 3), 2)        # haste
+        # Haste, ponta da seta e bandeja.
+        pygame.draw.line(surface, PANEL_TEXT, (cx, cy - 7), (cx, cy + 3), 2)
         pygame.draw.lines(surface, PANEL_TEXT, False,
-                          [(cx - 4, cy - 1), (cx, cy + 3), (cx + 4, cy - 1)], 2)    # ponta da seta
-        pygame.draw.line(surface, PANEL_TEXT, (cx - 7, cy + 6), (cx + 7, cy + 6), 2)  # bandeja
+                          [(cx - 4, cy - 1), (cx, cy + 3), (cx + 4, cy - 1)],
+                          2)
+        pygame.draw.line(surface, PANEL_TEXT,
+                         (cx - 7, cy + 6), (cx + 7, cy + 6), 2)
 
 
 class Control:
     """Base de um controle que ocupa uma linha do painel.
 
     `layout` recebe o retângulo da linha; `render`/`handle_event` operam sobre
-    o retângulo armazenado (coordenadas da janela principal — o painel é desenhado
-    nela mesma, então não há conversão de coordenadas).
+    o retângulo armazenado (coordenadas da janela principal: o painel é
+    desenhado nela mesma, então não há conversão de coordenadas).
     """
 
     def __init__(self, label):
@@ -205,7 +213,8 @@ class Slider(Control):
     def _value_to_x(self, x1, x2):
         s = self.spec
         if s.values:  # posição = índice da parada mais próxima
-            idx = min(range(len(s.values)), key=lambda i: abs(s.values[i] - self.value))
+            idx = min(range(len(s.values)),
+                      key=lambda i: abs(s.values[i] - self.value))
             frac = idx / (len(s.values) - 1)
         elif s.log:
             frac = (math.log(self.value) - math.log(s.vmin)) / \
@@ -220,7 +229,8 @@ class Slider(Control):
         if s.values:
             return s.values[round(frac * (len(s.values) - 1))]
         if s.log:
-            return math.exp(math.log(s.vmin) + frac * (math.log(s.vmax) - math.log(s.vmin)))
+            lo, hi = math.log(s.vmin), math.log(s.vmax)
+            return math.exp(lo + frac * (hi - lo))
         return s.vmin + frac * (s.vmax - s.vmin)
 
     def _value_text(self):
@@ -262,7 +272,8 @@ class Slider(Control):
             x1, x2, _ = self._track()
             self._set_value(self._x_to_value(event.pos[0], x1, x2))
             return True
-        if event.type == pygame.MOUSEBUTTONUP and event.button == 1 and self._dragging:
+        if (event.type == pygame.MOUSEBUTTONUP and event.button == 1
+                and self._dragging):
             self._dragging = False
             return True
         return False

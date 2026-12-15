@@ -1,4 +1,4 @@
-"""Ponto de entrada: tela preta + nuvem de pontos + modelos + painel de controle.
+"""Ponto de entrada: tela, nuvem de pontos, modelos e painel de controle.
 
 Controles do mouse na tela principal:
     - Botão esquerdo: adiciona um ponto (ou arrasta um existente).
@@ -11,15 +11,17 @@ import pygame
 
 import dataio
 from config import (
-    BACKGROUND, BASIS_BAND_BOTTOM, BASIS_BAND_HEIGHT, BASIS_COLOR, BASIS_WEIGHTED_COLOR,
-    BUTTON_RECT, CLEAR_BUTTON_RECT, CSV_BUTTON_RECT, CURVE_SEGMENTS, CURVE_Y_CLAMP, FPS,
-    LEGEND_DISABLED, LEGEND_MARGIN, LEGEND_ROW_H, LEGEND_SWATCH_W, LEGEND_X, MODEL_COLORS,
-    MODEL_WIDTH, OUTPUT_BUTTON_RECT, PANEL_TEXT, SCREEN_HEIGHT, SCREEN_SIZE, SCREEN_WIDTH,
+    BACKGROUND, BASIS_BAND_BOTTOM, BASIS_BAND_HEIGHT, BASIS_COLOR,
+    BASIS_WEIGHTED_COLOR, BUTTON_RECT, CLEAR_BUTTON_RECT, CSV_BUTTON_RECT,
+    CURVE_SEGMENTS, CURVE_Y_CLAMP, FPS, LEGEND_DISABLED, LEGEND_MARGIN,
+    LEGEND_ROW_H, LEGEND_SWATCH_W, LEGEND_X, MODEL_COLORS, MODEL_WIDTH,
+    OUTPUT_BUTTON_RECT, PANEL_TEXT, SCREEN_HEIGHT, SCREEN_SIZE, SCREEN_WIDTH,
     TITLE, UI_FONT_SIZE,
 )
 from dots import Dots
 from models import (
-    BSplineRegression, PolynomialRegression, PSplineRegression, SimpleLinearRegression,
+    BSplineRegression, PolynomialRegression, PSplineRegression,
+    SimpleLinearRegression,
 )
 from panel import ControlPanel
 from ui import Button, get_font
@@ -102,7 +104,7 @@ class App:
                 self.dots.drag(event.pos)
 
     def _load_csv(self):
-        """Abre um CSV (colunas x, y), normaliza para a tela e plota os pontos."""
+        """Abre um CSV (colunas x, y), normaliza para a tela e plota."""
         path = dataio.ask_open_csv()
         if not path:
             return
@@ -119,7 +121,8 @@ class App:
         if not path:
             return
         try:
-            import report  # import tardio: só carrega matplotlib quando preciso
+            # Import tardio: só carrega o matplotlib quando preciso.
+            import report
             report.generate_pdf(path, self.models, list(self.dots.coordinates))
             print(f"[PDF] relatório salvo em {path}")
         except Exception as exc:
@@ -140,18 +143,22 @@ class App:
                 continue
             color = MODEL_COLORS[i % len(MODEL_COLORS)]
 
-            # Bases cruas B_j: desenhadas numa faixa inferior (valores em [0, 1]).
+            # Bases cruas B_j: numa faixa inferior (valores em [0, 1]).
             if getattr(model, "show_bases", False):
-                for comp in model.basis_components(0, SCREEN_WIDTH, CURVE_SEGMENTS):
+                comps = model.basis_components(
+                    0, SCREEN_WIDTH, CURVE_SEGMENTS)
+                for comp in comps:
                     pts = [(px, BASIS_BAND_BOTTOM - v * BASIS_BAND_HEIGHT)
                            for px, v in comp]
                     if len(pts) >= 2:
                         pygame.draw.lines(
                             self.screen, BASIS_COLOR, False, pts, 1)
 
-            # Contribuições gamma_j * B_j: na escala da curva (somam à curva final).
+            # Contribuições gamma_j * B_j: na escala da curva (somam a ela).
             if getattr(model, "show_weighted", False):
-                for comp in model.weighted_components(0, SCREEN_WIDTH, CURVE_SEGMENTS):
+                comps = model.weighted_components(
+                    0, SCREEN_WIDTH, CURVE_SEGMENTS)
+                for comp in comps:
                     pts = [(px, _clamp(v, -CURVE_Y_CLAMP, CURVE_Y_CLAMP))
                            for px, v in comp]
                     if len(pts) >= 2:
@@ -194,8 +201,9 @@ class App:
             pygame.draw.line(self.screen, swatch, (LEGEND_X, cy),
                              (LEGEND_X + LEGEND_SWATCH_W, cy), 3)
             img = font.render(model.name, True, text)
-            self.screen.blit(
-                img, (LEGEND_X + LEGEND_SWATCH_W + 8, cy - img.get_height() // 2))
+            pos = (LEGEND_X + LEGEND_SWATCH_W + 8,
+                   cy - img.get_height() // 2)
+            self.screen.blit(img, pos)
 
 
 if __name__ == "__main__":

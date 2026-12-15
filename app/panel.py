@@ -60,7 +60,8 @@ class ControlPanel:
 
         # Cabeçalho (título + botão fechar)
         header_h = 24
-        self.close_btn.rect = pygame.Rect(r.right - pad - 20, r.y + pad, 20, 20)
+        self.close_btn.rect = pygame.Rect(
+            r.right - pad - 20, r.y + pad, 20, 20)
         y = r.y + pad + header_h
 
         # Abas (uma por modelo, dividindo a largura)
@@ -68,7 +69,8 @@ class ControlPanel:
         n = max(len(self.models), 1)
         tw = w // n
         self.tab_rects = [
-            pygame.Rect(x + i * tw, y, tw - 3, tab_h) for i in range(len(self.models))
+            pygame.Rect(x + i * tw, y, tw - 3, tab_h)
+            for i in range(len(self.models))
         ]
         y += tab_h + 8
 
@@ -134,7 +136,8 @@ class ControlPanel:
 
         for i, (tab, model) in enumerate(zip(self.tab_rects, self.models)):
             active = i == self.active_tab
-            pygame.draw.rect(surface, TAB_ACTIVE if active else TAB_INACTIVE, tab, border_radius=6)
+            color = TAB_ACTIVE if active else TAB_INACTIVE
+            pygame.draw.rect(surface, color, tab, border_radius=6)
             if active:
                 pygame.draw.rect(surface, ACCENT, tab, 1, border_radius=6)
             lbl = get_font(UI_FONT_SIZE).render(model.name, True, PANEL_TEXT)

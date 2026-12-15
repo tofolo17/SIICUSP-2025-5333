@@ -25,7 +25,7 @@ class Dots:
         return None
 
     def add_or_grab(self, pos):
-        """Clique esquerdo: pega um ponto existente para arrastar ou cria um novo."""
+        """Clique esquerdo: pega um ponto para arrastar ou cria um novo."""
         index = self._dot_at(pos)
         if index is None:
             self.coordinates.append(pos)

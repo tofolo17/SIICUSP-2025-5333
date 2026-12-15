@@ -33,7 +33,6 @@ versão desktop e acrescenta:
 
 - **plano cartesiano** com grid, **zoom** e **pan** (estilo GeoGebra) e um botão para **enquadrar aos dados**;
 - **R²** da RLS em tempo real, com farol (verde / amarelo / vermelho);
-- **detecção de pontos influentes** pela distância de Cook, e a RLS reajustada sem eles;
 - **exportação de PDF** e um botão de **ajuda** com explicações de cada modelo;
 - **dois idiomas**, português e inglês, com troca pelo seletor no topo;
 - uma **caixa de sugestões** que chega direto no e-mail do autor;
@@ -46,6 +45,7 @@ Publicada no **GitHub Pages**; cada push na `main` republica automaticamente (vi
 
 ```
 ├── Relatório Parcial 2°Sem - Entrega.pdf   # relatório: fundamentação teórica, metodologia e resultados
+├── relatorio/monografia/                   # monografia final do TCC (LaTeX + main.pdf)
 ├── app/              # versão desktop (PyGame)
     ├── main.py        # ponto de entrada (janela, eventos e desenho)
     ├── models.py      # modelos de regressão (classe-mãe + RLS, polinomial, B-spline, P-spline)
@@ -119,7 +119,6 @@ version and adds:
 
 - a **Cartesian plane** with grid, **zoom** and **pan** (GeoGebra-style) and a **fit-to-data** button;
 - **R²** for the line in real time, with a traffic light (green / yellow / red);
-- **influential-point detection** via Cook's distance, and the line refit without them;
 - **PDF export** and a **help** button explaining each model;
 - **two languages**, Portuguese and English, switchable from the top toolbar;
 - a **suggestion box** that reaches the author's inbox;
@@ -132,6 +131,7 @@ Deployed on **GitHub Pages**; every push to `main` redeploys automatically (via 
 
 ```
 ├── Relatório Parcial 2°Sem - Entrega.pdf   # report: theory, methodology and results
+├── relatorio/monografia/                   # final thesis (LaTeX + main.pdf, in Portuguese)
 ├── app/              # desktop version (PyGame)
     ├── main.py        # entry point (window, events and drawing)
     ├── models.py      # regression models (base class + RLS, polynomial, B-spline, P-spline)

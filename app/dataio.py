@@ -16,7 +16,10 @@ from config import CSV_MARGIN, SCREEN_HEIGHT, SCREEN_WIDTH
 
 
 def ask_open_csv():
-    """Abre um diálogo nativo para escolher um CSV. Retorna o caminho ou None."""
+    """Abre um diálogo nativo para escolher um CSV.
+
+    Retorna o caminho ou None.
+    """
     try:
         import tkinter as tk
         from tkinter import filedialog
@@ -54,7 +57,10 @@ def ask_save_pdf(default_name="relatorio.pdf"):
 
 
 def read_csv_xy(path):
-    """Lê duas colunas numéricas (x, y), ignorando cabeçalho e linhas inválidas."""
+    """Lê duas colunas numéricas (x, y).
+
+    Ignora cabeçalho e linhas inválidas.
+    """
     xs, ys = [], []
     with open(path, newline="", encoding="utf-8-sig") as f:
         for row in csv.reader(f):
@@ -69,7 +75,8 @@ def read_csv_xy(path):
             xs.append(x)
             ys.append(y)
     if len(xs) < 2:
-        raise ValueError("o CSV precisa de ao menos 2 linhas com (x, y) numéricos")
+        raise ValueError(
+            "o CSV precisa de ao menos 2 linhas com (x, y) numéricos")
     return np.array(xs), np.array(ys)
 
 
@@ -80,9 +87,13 @@ def _rescale(v, vmin, vmax, lo, hi):
 
 
 def load_csv_as_points(path):
-    """Lê o CSV e devolve pontos em pixels (lista de (x, y) int) ajustados à tela."""
+    """Lê o CSV e devolve pontos em pixels ajustados à tela.
+
+    Retorna uma lista de (x, y) inteiros.
+    """
     xs, ys = read_csv_xy(path)
     m = CSV_MARGIN
     sx = _rescale(xs, xs.min(), xs.max(), m, SCREEN_WIDTH - m)
-    sy = _rescale(ys, ys.min(), ys.max(), SCREEN_HEIGHT - m, m)  # inverte y (cartesiano)
+    # Inverte y (cartesiano -> tela).
+    sy = _rescale(ys, ys.min(), ys.max(), SCREEN_HEIGHT - m, m)
     return [(int(round(a)), int(round(b))) for a, b in zip(sx, sy)]

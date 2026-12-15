@@ -2,8 +2,9 @@
 
 O PDF é didático: traz um gráfico dos pontos e das curvas dos modelos visíveis,
 e páginas de texto com a equação, os parâmetros, os coeficientes e o R² de cada
-modelo, além da tabela de pontos utilizados. Tudo em coordenadas de tela (origem
-no canto superior esquerdo, y para baixo) — as mesmas em que o ajuste é feito.
+modelo, além da tabela de pontos utilizados. Tudo em coordenadas de tela
+(origem no canto superior esquerdo, y para baixo), as mesmas em que o ajuste
+é feito.
 """
 
 import textwrap
@@ -37,7 +38,7 @@ def generate_pdf(path, models, points):
     """Gera o relatório em `path`. `points` é a lista de (x, y) em pixels."""
     xs = [float(p[0]) for p in points]
     ys = [float(p[1]) for p in points]
-    for model in models:           # garante ajuste coerente com os pontos atuais
+    for model in models:  # garante ajuste coerente com os pontos atuais
         model.fit(xs, ys)
     with PdfPages(path) as pdf:
         _plot_page(pdf, models, xs, ys)
@@ -65,7 +66,8 @@ def _plot_page(pdf, models, xs, ys):
     ax.set_ylabel("y (pixels de tela; origem no topo)")
     ax.grid(True, alpha=0.2)
     ax.legend(loc="best", fontsize=8)
-    fig.suptitle("Relatório de Regressão Interativa", fontsize=15, fontweight="bold")
+    fig.suptitle("Relatório de Regressão Interativa",
+                 fontsize=15, fontweight="bold")
     pdf.savefig(fig)
     plt.close(fig)
 
@@ -74,10 +76,12 @@ def _model_lines(model, xs, ys):
     status = "VISÍVEL" if model.enabled else "oculto"
     out = [f"[{model.name}]  ({status})", f"  {model.DESCRIPTION}",
            f"  Equação: {model.equation_text()}"]
-    params = [("Ativado", model.enabled), ("Clipar domínio", model.clip_domain)]
+    params = [("Ativado", model.enabled),
+              ("Clipar domínio", model.clip_domain)]
     for spec in model.param_specs():
         params.append((spec.label, getattr(model, spec.attr)))
-    out.append("  Parâmetros: " + ", ".join(f"{lbl}={_fmt(v)}" for lbl, v in params))
+    joined = ", ".join(f"{lbl}={_fmt(v)}" for lbl, v in params)
+    out.append("  Parâmetros: " + joined)
     if model.is_fitted():
         r2 = model.r_squared(xs, ys)
         if r2 is not None:
@@ -91,7 +95,8 @@ def _model_lines(model, xs, ys):
 
 def _points_lines(points, per_row=4):
     items = [f"({x:.0f}, {y:.0f})" for x, y in points]
-    return ["  " + "   ".join(items[i:i + per_row]) for i in range(0, len(items), per_row)]
+    return ["  " + "   ".join(items[i:i + per_row])
+            for i in range(0, len(items), per_row)]
 
 
 def _text_pages(pdf, models, points, xs, ys):
@@ -99,8 +104,10 @@ def _text_pages(pdf, models, points, xs, ys):
         "RELATÓRIO DE REGRESSÃO INTERATIVA",
         datetime.now().strftime("Gerado em %d/%m/%Y %H:%M"),
         "",
-        "Coordenadas em pixels de tela (origem no canto superior esquerdo, y para baixo).",
-        "Ajuste por mínimos quadrados (penalizados):  gamma = (B^T B + K)^(-1) B^T y.",
+        "Coordenadas em pixels de tela (origem no canto superior "
+        "esquerdo, y para baixo).",
+        "Ajuste por mínimos quadrados (penalizados):  "
+        "gamma = (B^T B + K)^(-1) B^T y.",
         f"Pontos utilizados: {len(points)}"
         + (f"   |   x em [{min(xs):.0f}, {max(xs):.0f}]" if xs else ""),
         "",
@@ -123,7 +130,8 @@ def _emit(pdf, lines, per_page=50, width=92):
         if len(line) <= width:
             wrapped.append(line)
         else:
-            wrapped += textwrap.wrap(line, width, subsequent_indent="      ") or [""]
+            wrapped += (textwrap.wrap(line, width, subsequent_indent="      ")
+                        or [""])
     for i in range(0, len(wrapped), per_page):
         fig = plt.figure(figsize=_A4)
         fig.text(0.07, 0.96, "\n".join(wrapped[i:i + per_page]),

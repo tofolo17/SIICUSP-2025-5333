@@ -14,6 +14,22 @@ env/
 .DS_Store
 Thumbs.db
 
+# LaTeX: artefatos de compilação (o main.pdf continua versionado)
+*.aux
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
 # Pastas fora do repositório público (mantidas apenas localmente)
 .claude/
 poster/
