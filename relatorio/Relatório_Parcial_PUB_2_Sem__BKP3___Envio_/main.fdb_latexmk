@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1797303961.70916 "main.bcf" "main.bbl" "main" 1797303994.83214 0
-  "main.bcf" 1797303993 108353 f37437d4ed6f0f34ea5ca8edca3061a0 "pdflatex"
+["biber main"] 1797303961.70916 "main.bcf" "main.bbl" "main" 1797304534.25126 0
+  "main.bcf" 1797304533 108353 f37437d4ed6f0f34ea5ca8edca3061a0 "pdflatex"
   "ref.bib" 1797273119 484 561b7c289d30ec37a5fd1d54743faa70 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797303983.29016 "c:/Users/Gustavo/OneDrive/Documentos/Pessoal/z tcc-claude/relatorio/Relatório_Parcial_PUB_2_Sem__BKP3___Envio_/main.tex" "main.pdf" "main" 1797303994.84379 0
+["pdflatex"] 1797304529.28202 "c:/Users/Gustavo/OneDrive/Documentos/Pessoal/z tcc-claude/relatorio/Relatório_Parcial_PUB_2_Sem__BKP3___Envio_/main.tex" "main.pdf" "main" 1797304534.25281 0
   "C:/Users/Gustavo/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797274548 81088 29d6fa367ac022d1b69251d68c0742e6 ""
   "C:/Users/Gustavo/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk" 1797274548 14064 56c4e99c84fbcde10a302afc79a05d5a ""
   "C:/Users/Gustavo/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1790695889 13258311 6b085572539682ae32458fe961e6ea3e ""
@@ -136,27 +136,27 @@
   "Seções/03. Agradecimentos.tex" 1797277065 35 f7eaba6c01a9b0c35d222de9d82d3a4c ""
   "Seções/04. IA.tex" 1797277148 50 22d562902c7139cd5cf5377d627649c7 ""
   "Seções/05. Epígrafe.tex" 1797277189 28 5c69582aecd8b73610d06c4cc933897b ""
-  "Seções/06. Resumo.tex" 1797277251 27 820584b575c2bd45576b9dd1a14db12a ""
-  "Seções/07. Abstract.tex" 1797277305 29 a25532178ee8ef48b471e4de0b27fe88 ""
+  "Seções/06. Resumo.tex" 1797304183 1164 e6e117cd2dc40b10fce90cc184f0c0fa ""
+  "Seções/07. Abstract.tex" 1797304186 1089 aa6accbdee178297dc256ee28a7d2be8 ""
   "Seções/08. Lista de Figuras.tex" 1797278560 23 714861fb7715827b051d4d8c988b4812 ""
   "Seções/09. Lista de Tabelas.tex" 1797278560 22 91c91aedadbea7605bc3bbd803b97b4e ""
   "Seções/10. Sumário.tex" 1797273119 25 cc7547b926d80f5fba09fce8f9b6ee6e ""
   "Seções/11. Introdução.tex" 1797279902 1552 870542cf89e7f25f6d5819a865a669d8 ""
-  "Seções/12. Fundamentação.tex" 1797281236 24932 d67049ef461a3bcd1d2b2f332dd298b4 ""
+  "Seções/12. Fundamentação.tex" 1797304417 25097 b11b9c8bffc8d0029f8982df2791a43b ""
   "Seções/13. Metodologia.tex" 1797284159 8817 ecc5cc5cd94e46c6f3867c8011d6a5da ""
-  "Seções/14. Aplicação.tex" 1797285635 11828 a0afe43cb7f0e0f4aa56e6d7cbadf89d ""
+  "Seções/14. Aplicação.tex" 1797304432 12189 5b438c1a64792031e6413d24c4b4d019 ""
   "Seções/15. Conclusões.tex" 1797303926 3698 259ef6bed7413a8d382b54b832e2fc95 ""
   "Seções/16. Referências.tex" 1797302939 52 ffc48a540e8d9841e4183539dca0abce ""
   "Seções/17. Apêndice.tex" 1797302851 32 3ccce24fd2e7db4f3c7f7e281c047bb9 ""
   "c:/Users/Gustavo/OneDrive/Documentos/Pessoal/z tcc-claude/relatorio/Relatório_Parcial_PUB_2_Sem__BKP3___Envio_/main.tex" 1797302951 756 a0fa4ea9ed38a114e8a59df5026440bf ""
   "imports.tex" 1797273119 421 139c33ec10519af655b35ce2e47f4444 ""
-  "main.aux" 1797303993 7011 67ed70c046579993dd6e9ca8ad70739a "pdflatex"
+  "main.aux" 1797304533 6316 806d63c8ed0ccf2cda2ef40a67264a19 "pdflatex"
   "main.bbl" 1797303970 4726 79d3deb3fea80906d150fb4e3f251800 "biber main"
-  "main.lof" 1797303993 1769 68ce81bee1a4527a8d62bb19248cc79f "pdflatex"
-  "main.lot" 1797303993 423 6cec688e6395ad75338f9581ab324608 "pdflatex"
-  "main.run.xml" 1797303993 2403 60f41e3c2e51f6605ef5a6e699bb28d7 "pdflatex"
+  "main.lof" 1797304533 1189 5b0043465e36943d4e5e59c91e5b9622 "pdflatex"
+  "main.lot" 1797304533 310 337c62410765447e97c283699dc64068 "pdflatex"
+  "main.run.xml" 1797304533 2403 60f41e3c2e51f6605ef5a6e699bb28d7 "pdflatex"
   "main.tex" 1797302951 756 a0fa4ea9ed38a114e8a59df5026440bf ""
-  "main.toc" 1797303993 1781 0a713103ddbc1c5ed7581199cbc09707 "pdflatex"
+  "main.toc" 1797304533 1781 0a713103ddbc1c5ed7581199cbc09707 "pdflatex"
   (generated)
   "main.aux"
   "main.bcf"

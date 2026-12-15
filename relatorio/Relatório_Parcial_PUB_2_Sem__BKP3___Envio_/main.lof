@@ -1,13 +1,13 @@
 \babel@toc {brazil}{}\relax 
-\contentsline {figure}{\numberline {1}{\ignorespaces Superfície da distribuição condicional exemplo e sua intersecção com o plano $X = x_0$.}}{11}{}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Intersecções superfície-plano, valores médios de $\mathbb {E}[Y \mid X = x]$ e interpolação.}}{11}{}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Bases de B-splines para seis nós igualmente espaçados no intervalo $[0,1]$ e $l=0,1,2,3$.}}{16}{}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Bases de B-splines, contribuição por termo e combinação linear no ajuste ilustrativo.}}{17}{}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Uma nuvem de pontos e as curvas dos modelos ativos, identificadas na legenda.}}{24}{}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Reajuste em tempo real. A partir da configuração da Figura~\ref {fig:visaogeral}.}}{24}{}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Nuvem obtida após a importação do CSV da Tabela~\ref {tab:csv}.}}{25}{}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Efeito do grau no modelo polinomial.}}{26}{}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Quatro configurações do B-spline, variando o grau e o número de nós.}}{27}{}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Quatro configurações do P-spline, variando também a penalização $\alpha $ e a ordem $r$.}}{28}{}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Visualização das funções base $B_j$ e das contribuições $\hat {\gamma }_j B_j$ de um B-spline.}}{29}{}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Versão web com os dados da Tabela~\ref {tab:csv}, em um computador e em um celular.}}{30}{}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Distribuição condicional e sua secção em $X = x_0$}}{11}{}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Construção da curva de regressão}}{11}{}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Bases de B-splines por grau}}{16}{}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Decomposição de um ajuste por B-splines}}{17}{}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Visão geral da versão local}}{24}{}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Reajuste em tempo real}}{24}{}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Importação de dados em CSV}}{25}{}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Parâmetros do modelo polinomial}}{26}{}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Parâmetros do B-spline}}{27}{}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Parâmetros do P-spline}}{28}{}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Funções base e contribuições na versão local}}{29}{}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Versão web no computador e no celular}}{30}{}%

@@ -196,6 +196,7 @@ INPUT Seções\05. Epígrafe.tex
 INPUT .\Seções\06. Resumo.tex
 INPUT .\Seções\06. Resumo.tex
 INPUT Seções\06. Resumo.tex
+INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
 INPUT .\Seções\07. Abstract.tex
 INPUT .\Seções\07. Abstract.tex
 INPUT Seções\07. Abstract.tex
@@ -242,7 +243,6 @@ INPUT Seções\10. Sumário.tex
 INPUT .\main.toc
 INPUT .\main.toc
 INPUT main.toc
-INPUT C:\Users\Gustavo\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
 OUTPUT main.toc
 INPUT .\Seções\11. Introdução.tex
 INPUT .\Seções\11. Introdução.tex

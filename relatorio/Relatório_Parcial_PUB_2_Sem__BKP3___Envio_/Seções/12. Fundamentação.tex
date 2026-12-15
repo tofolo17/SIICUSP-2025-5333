@@ -22,7 +22,7 @@ Graficamente, tem-se:
 \begin{figure}[ht]
     \centering
     \includegraphics[width=0.30\textwidth]{Imagens/fig01.png}
-    \caption{Superfície da distribuição condicional exemplo e sua intersecção com o plano $X = x_0$.}
+    \caption[Distribuição condicional e sua secção em $X = x_0$]{Superfície da distribuição condicional exemplo e sua intersecção com o plano $X = x_0$.}
 \end{figure}
 
 A partir dessas seções verticais, pode-se calcular, para cada $x_0$, o valor médio da variável resposta sob a densidade $f_{Y|X}(y \mid x_0)$. À medida que se refina a discretização de $y$, obtém-se o valor exato da esperança condicional.
@@ -30,7 +30,7 @@ A partir dessas seções verticais, pode-se calcular, para cada $x_0$, o valor m
 \begin{figure}[ht]
     \centering
     \includegraphics[width=0.30\textwidth]{Imagens/fig02.png}
-    \caption{Intersecções superfície-plano, valores médios de $\mathbb{E}[Y \mid X = x]$ e interpolação.}
+    \caption[Construção da curva de regressão]{Intersecções superfície-plano, valores médios de $\mathbb{E}[Y \mid X = x]$ e interpolação.}
 \end{figure}
 
 Motivados por essa construção intuitiva, definimos a esperança condicional de $Y$ dado $X = x$
@@ -308,7 +308,7 @@ Veja a seguir um exemplo de base de B-splines para seis nós e graus $l=0,1,2,3$
 \begin{figure}[ht]
     \centering
     \includegraphics[width=0.72\textwidth]{Imagens/fig04.png}
-    \caption{Bases de B-splines para seis nós igualmente espaçados no intervalo $[0,1]$ e $l=0,1,2,3$.}
+    \caption[Bases de B-splines por grau]{Bases de B-splines para seis nós igualmente espaçados no intervalo $[0,1]$ e $l=0,1,2,3$.}
 \end{figure}
 
 \subsubsection{Estimação dos coeficientes}
@@ -340,7 +340,7 @@ A Figura abaixo ilustra essa decomposição. Na primeira linha apresentam-se as 
 \begin{figure}[ht]
     \centering
     \includegraphics[width=1\textwidth]{Imagens/fig05.png}
-    \caption{Bases de B-splines, contribuição por termo e combinação linear no ajuste ilustrativo.}
+    \caption[Decomposição de um ajuste por B-splines]{Bases de B-splines, contribuição por termo e combinação linear no ajuste ilustrativo.}
     \label{fig:decomposicao}
 \end{figure}
 

@@ -7,7 +7,7 @@ A aplicação inicia com uma área de visualização vazia, sobre a qual o usuá
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.57\textwidth]{Imagens/fig06.png}
-    \caption{Uma nuvem de pontos e as curvas dos modelos ativos, identificadas na legenda.}
+    \caption[Visão geral da versão local]{Uma nuvem de pontos e as curvas dos modelos ativos, identificadas na legenda.}
     \label{fig:visaogeral}
 \end{figure}
 
@@ -16,7 +16,7 @@ A Figura~\ref{fig:temporeal} ilustra o efeito de modificar um único ponto. Em v
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.57\textwidth]{Imagens/fig07.png}
-    \caption{Reajuste em tempo real. A partir da configuração da Figura~\ref{fig:visaogeral}.}
+    \caption[Reajuste em tempo real]{Reajuste em tempo real. A partir da configuração da Figura~\ref{fig:visaogeral}.}
     \label{fig:temporeal}
 \end{figure}
 
@@ -26,7 +26,7 @@ Quanto à inserção dos dados, um clique com o botão esquerdo em uma área vaz
 
 \begin{table}[h!]
     \centering
-    \caption{Uma reta ($y = 2x + 1$) com um único ponto deslocado, em $x = 4$.}
+    \caption[Dados de exemplo para importação em CSV]{Uma reta ($y = 2x + 1$) com um único ponto deslocado, em $x = 4$.}
     \label{tab:csv}
     \begin{tabular}{c|cccccccc}
         $x$ & 0 & 1 & 2 & 3 & 4  & 5  & 6  & 7  \\ \hline
@@ -37,7 +37,7 @@ Quanto à inserção dos dados, um clique com o botão esquerdo em uma área vaz
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.72\textwidth]{Imagens/fig08.png}
-    \caption{Nuvem obtida após a importação do CSV da Tabela~\ref{tab:csv}.}
+    \caption[Importação de dados em CSV]{Nuvem obtida após a importação do CSV da Tabela~\ref{tab:csv}.}
     \label{fig:csv}
 \end{figure}
 
@@ -50,7 +50,7 @@ No modelo polinomial, um controle deslizante define o grau do polinômio. A Figu
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.83\textwidth]{Imagens/fig09.png}
-    \caption{Efeito do grau no modelo polinomial.}
+    \caption[Parâmetros do modelo polinomial]{Efeito do grau no modelo polinomial.}
     \label{fig:param_poli}
 \end{figure}
 
@@ -59,7 +59,7 @@ No modelo de B-splines, dois controles atuam sobre a base: o grau das funções 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.83\textwidth]{Imagens/fig10.png}
-    \caption{Quatro configurações do B-spline, variando o grau e o número de nós.}
+    \caption[Parâmetros do B-spline]{Quatro configurações do B-spline, variando o grau e o número de nós.}
     \label{fig:param_bspline}
 \end{figure}
 
@@ -68,7 +68,7 @@ O modelo de P-splines acrescenta aos controles o peso da penalização $\alpha$ 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.83\textwidth]{Imagens/fig11.png}
-    \caption{Quatro configurações do P-spline, variando também a penalização $\alpha$ e a ordem $r$.}
+    \caption[Parâmetros do P-spline]{Quatro configurações do P-spline, variando também a penalização $\alpha$ e a ordem $r$.}
     \label{fig:param_pspline}
 \end{figure}
 
@@ -79,7 +79,7 @@ A Figura~\ref{fig:bases} mostra as duas opções ativas simultaneamente.
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.72\textwidth]{Imagens/fig12.png}
-    \caption{Visualização das funções base $B_j$ e das contribuições $\hat{\gamma}_j B_j$ de um B-spline.}
+    \caption[Funções base e contribuições na versão local]{Visualização das funções base $B_j$ e das contribuições $\hat{\gamma}_j B_j$ de um B-spline.}
     \label{fig:bases}
 \end{figure}
 
@@ -89,7 +89,7 @@ Por fim, a correção das implementações foi verificada confrontando os ajuste
 
 \begin{table}[h!]
     \centering
-    \caption{Diferença máxima entre a versão local e as referências consolidadas.}
+    \caption[Validação da versão local]{Diferença máxima entre a versão local e as referências consolidadas.}
     \label{tab:validacao}
     \begin{tabular}{lll}
         \hline
@@ -114,7 +114,7 @@ A versão web reproduz os mesmos modelos, controles e recursos de visualização
         \includegraphics[height=6.5cm]{Imagens/fig13.png} & \includegraphics[height=6.5cm]{Imagens/fig14.png} \\
         (a) Computador                                    & (b) Celular                                       \\
     \end{tabular}
-    \caption{Versão web com os dados da Tabela~\ref{tab:csv}, em um computador e em um celular.}
+    \caption[Versão web no computador e no celular]{Versão web com os dados da Tabela~\ref{tab:csv}, em um computador e em um celular.}
     \label{fig:web}
 \end{figure}
 
@@ -126,7 +126,7 @@ A versão web foi validada da mesma forma que a local, executando seus próprios
 
 \begin{table}[h!]
     \centering
-    \caption{Diferença máxima entre a versão web e as referências consolidadas.}
+    \caption[Validação da versão web]{Diferença máxima entre a versão web e as referências consolidadas.}
     \label{tab:validacao_web}
     \begin{tabular}{lll}
         \hline
