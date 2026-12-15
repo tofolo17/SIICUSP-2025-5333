@@ -358,6 +358,15 @@ INPUT .\Imagens\fig14.png
 INPUT .\Imagens\fig14.png
 INPUT .\Imagens\fig14.png
 INPUT .\Imagens\fig14.png
+INPUT .\Seções\15. Conclusões.tex
+INPUT .\Seções\15. Conclusões.tex
+INPUT Seções\15. Conclusões.tex
+INPUT .\Seções\16. Referências.tex
+INPUT .\Seções\16. Referências.tex
+INPUT Seções\16. Referências.tex
+INPUT .\Seções\17. Apêndice.tex
+INPUT .\Seções\17. Apêndice.tex
+INPUT Seções\17. Apêndice.tex
 INPUT main.aux
 INPUT main.run.xml
 OUTPUT main.run.xml

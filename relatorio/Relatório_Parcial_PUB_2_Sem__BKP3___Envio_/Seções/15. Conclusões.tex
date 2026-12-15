@@ -1,0 +1,17 @@
+\section{Conclusões}
+
+Este trabalho teve como objetivo desenvolver uma ferramenta computacional interativa para a visualização e a exploração de modelos de regressão, com ênfase em métodos baseados em splines e em seu uso pedagógico. Considera-se que esse objetivo foi atingido. Da regressão linear simples aos splines penalizados, a fundamentação teórica foi materializada em uma aplicação na qual o usuário insere e manipula observações, alterna entre modelos e ajusta seus parâmetros, observando em tempo real o efeito de cada escolha sobre a curva estimada.
+
+Um dos principais resultados está na unificação dos modelos sob a formulação de modelos aditivos estruturados (Seção~\ref{sec:maest}). Ao tratar a regressão linear simples, a regressão polinomial, os B-splines e os P-splines como casos de um mesmo estimador, que diferem apenas pela base $\mathbf{B}$ e pela penalização $\mathbf{K}$, a ferramenta torna visível uma relação que, nos textos, pode passar despercebida. Essa mesma escolha permitiu exibir as funções base e suas contribuições individuais $\hat{\gamma}_j B_j$, informação que ajustes pré-empacotados não expõem. A validação contra o NumPy e o SciPy, com diferenças na ordem da precisão de máquina nas duas versões, assegura que a construção a partir dos fundamentos não comprometeu a correção dos resultados.
+
+A versão web ampliou o alcance do trabalho. Executada inteiramente no navegador, sem instalação e sem servidor dedicado, a ferramenta está disponível gratuitamente a qualquer estudante com acesso à internet, em computadores, tabletes ou celulares. Desde sua apresentação no SIICUSP, em que recebeu menção honrosa na etapa internacional, a ferramenta já vem sendo utilizada por alguns estudantes, que têm enviado sugestões pela própria aplicação. Esse uso, no entanto, ainda ocorre em escala reduzida, com cerca de cinquenta acessos registrados até o momento.
+
+Cabe reconhecer, também, as limitações do trabalho. A ferramenta trata apenas de uma variável explicativa e de um único componente funcional, os nós dos splines são igualmente espaçados e o parâmetro de suavização $\lambda$ é escolhido manualmente, sem critérios automáticos de seleção. Além disso, o potencial pedagógico da ferramenta, embora seja sua principal motivação, ainda não foi avaliado de forma sistemática junto a estudantes.
+
+Essas limitações apontam para os próximos passos. Para 2027, planeja-se o uso da ferramenta em disciplinas da Universidade de São Paulo, principalmente em disciplinas introdutórias como MAE0116 (Noções de Estatística), oferecida na grade de diversos cursos da universidade. Além de ampliar a base de usuários, esse uso em sala de aula oferece a oportunidade de avaliar de forma mais estruturada a contribuição da ferramenta para o aprendizado.
+
+Quanto à extensão do projeto, a arquitetura adotada favorece a inclusão de novos modelos, bastando definir uma nova base e, caso exista, uma nova penalização. Também, é desejável aumentar o número $p$ de componentes funcionais e acrescentar uma dimensão ao domínio, com $\boldsymbol{x}\in\mathbb{R}^2$ e a visualização de superfícies de regressão. Somam-se a isso a seleção automática de $\lambda$ e melhorias na interface.
+
+Conclui-se, assim, que a visualização interativa é um caminho promissor para aproximar estudantes de métodos de regressão não paramétrica, cuja formulação costuma ser apresentada de modo predominantemente algébrico. A ferramenta desenvolvida constitui uma base funcional, validada e acessível, sobre a qual esse caminho pode continuar a ser explorado.
+
+\newpage
