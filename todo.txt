@@ -1,0 +1,37 @@
+Monografia
+- Revisão Pessoal
+- Revisão Francisco
+
+- Dedicatória
+- Agradecimentos
+- Epígrafe
+- Uso de IA
+- Apêndice
+
+- Envio
+
+--------------------------------------------
+
+Gravação de Vídeo
+- Roteiro
+- PowerPoint
+- Gravação
+- Envio
+
+--------------------------------------------
+
+Burocracia:
+- Marcar defesa
+
+--------------------------------------------
+
+Código:
+- Revisão Pessoal (python)
+
+--------------------------------------------
+
+Defesa:
+- Roteiro
+- PowerPoint
+- Revisão exaustiva da monografia e do código
+- Defender
