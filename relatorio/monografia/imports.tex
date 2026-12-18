@@ -41,3 +41,10 @@
     \markboth{\chaptername\ \thechapter. #1}{\chaptername\ \thechapter. #1}}
 \renewcommand{\sectionmark}[1]{\markright{Seção \thesection. #1}}
 \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}  % abertura de capítulo limpa
+
+% -------------------------------------------------------------------
+% -------------------------------------------------------------------
+% -------------------------------------------------------------------
+
+\usepackage{amsthm}
+\newtheorem{definicao}{Definição}[chapter]   % numera como "Definição 2.1"
