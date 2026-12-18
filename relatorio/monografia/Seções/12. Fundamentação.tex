@@ -185,7 +185,7 @@ Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deseru
 
 Observa-se que a regressão linear simples constitui apenas um caso particular das diversas suposições que podem ser feitas a respeito de $s(x)$, o que pode ser restritivo dependendo do fenômeno estudado. Essa motivação conduz ao estudo de modelos não paramétricos, nos quais se busca estimar $s(x)$ diretamente a partir dos dados, sem impor uma forma funcional específica, o que confere maior flexibilidade à modelagem.
 
-Mantém-se, entretanto, a mesma estrutura básica considerada anteriormente para o termo de erro, isto é, adota-se o modelo
+Mantém-se, entretanto, a mesma estrutura básica considerada anteriormente em~\eqref{eq:modelo_linear} para o termo de erro, isto é, adota-se o modelo
 \begin{equation}
     Y_i = s(X_i) + \varepsilon_i,\quad i = 1, \dots, n,
     \label{eq:modelo_np}
@@ -277,40 +277,42 @@ A Figura~\ref{fig:bases} apresenta um exemplo de base de B-splines para seis nó
     \label{fig:bases}
 \end{figure}
 
-% \subsubsection{Estimação dos coeficientes}
+\subsection{Estimação dos coeficientes}
 
-% Uma vez definida a base de B-splines, a estimação da função de regressão reduz-se à estimação dos coeficientes da combinação linear dessas funções. Substituindo a representação
-% \[
-%     s(x)=\sum_{j=1}^{d}\gamma_j B_j(x)
-% \]
-% no modelo de regressão, obtém-se
-% \[
-%     Y_i=\sum_{j=1}^{d}\gamma_j B_j(X_i)+\varepsilon_i,
-% \]
-% o que corresponde a um modelo linear nas funções base.
+Uma vez definida a base de B-splines, a estimação da função de regressão reduz-se à estimação dos coeficientes da combinação linear dessas funções.
 
-% Dessa forma, dada a amostra, os coeficientes $\gamma_j$ podem ser estimados por mínimos quadrados. Em notação matricial, definindo a matriz $\mathbf{B}$ cujos elementos são $B_j(x_i)$, o estimador é dado por
-% \[
-%     \hat{\boldsymbol{\gamma}}=(\mathbf{B}^\top \mathbf{B})^{-1}\mathbf{B}^\top\mathbf{y}.
-% \]
+\begin{definicao}\label{def:reg_bspline}
+    Seja $(X_i, Y_i)$, $i = 1, \dots, n$, uma amostra de pares de variáveis aleatórias. Fixados o grau $l$ e os nós $k_1 < \dots < k_m$, o modelo de regressão por B-splines é dado por
+    \begin{equation}
+        Y_i = s(X_i) + \varepsilon_i
+        = \sum_{j=1}^{d} \gamma_j B_j(X_i) + \varepsilon_i,
+        \quad i = 1, \dots, n,
+        \label{eq:modelo_bspline}
+    \end{equation}
+    em que $B_j = B_j^l$, $j = 1, \dots, d$, são as funções da base de B-splines definidas por~\eqref{eq:coxdeboor}, $d = m + l - 1$, $\gamma_1, \dots, \gamma_d$ são parâmetros desconhecidos, $s(x) = \sum_{j=1}^{d} \gamma_j B_j(x)$ é a curva de regressão e $\varepsilon_i$ é o termo de erro aleatório associado à observação $i$.
+\end{definicao}
 
-% % Rever essa construção
+Trata-se de um modelo linear nos parâmetros $\gamma_j$, de modo que, dada a amostra, esses coeficientes podem ser estimados por mínimos quadrados. Em notação matricial, define-se a matriz $\mathbf{B}$, de dimensão $n \times d$, cujo elemento na linha $i$ e coluna $j$ é $B_j(x_i)$, e o vetor de respostas $\mathbf{y} = (y_1, \dots, y_n)^\top$. O estimador de mínimos quadrados é então dado por
+\begin{equation}
+    \hat{\boldsymbol{\gamma}} = (\mathbf{B}^\top \mathbf{B})^{-1}\mathbf{B}^\top\mathbf{y},
+    \label{eq:gamma_hat}
+\end{equation}
+que está bem definido desde que $\mathbf{B}^\top \mathbf{B}$ seja inversível, isto é, desde que $\mathbf{B}$ tenha posto $d$. Na prática, isso exige que haja dados suficientes no suporte de cada função da base.
 
-% A função de regressão estimada é então
-% \[
-%     \hat{s}(x)=\sum_{j=1}^{d}\hat{\gamma}_j B_j(x).
-% \]
+A função de regressão estimada é então
+\[
+    \hat{s}(x)=\sum_{j=1}^{d}\hat{\gamma}_j B_j(x),
+\]
+com $\hat{\boldsymbol{\gamma}}$ dado por~\eqref{eq:gamma_hat}.
 
-% A Figura abaixo ilustra essa decomposição. Na primeira linha apresentam-se as funções base de grau $3$, juntamente com os dados simulados. Na segunda linha são mostradas as contribuições individuais $\hat{\gamma}_j B_j(x)$ após a estimação dos coeficientes. Por fim, a terceira linha apresenta a função resultante $\hat{s}(x)=\sum_{j=1}^{d}\hat{\gamma}_j B_j(x)$ obtida pela combinação linear dessas contribuições.
+A Figura~\ref{fig:decomposicao} ilustra essa decomposição. No painel à esquerda, apresentam-se as funções base de grau $3$, juntamente com os dados simulados. No painel central, são mostradas as contribuições individuais $\hat{\gamma}_j B_j(x)$ após a estimação dos coeficientes. Por fim, o painel à direita apresenta a função resultante $\hat{s}(x)=\sum_{j=1}^{d}\hat{\gamma}_j B_j(x)$ obtida pela combinação linear dessas contribuições.
 
-% \begin{figure}[ht]
-%     \centering
-%     \includegraphics[width=1\textwidth]{Imagens/fig05.png}
-%     \caption[Decomposição de um ajuste por B-splines]{Bases de B-splines, contribuição por termo e combinação linear no ajuste ilustrativo.}
-%     \label{fig:decomposicao}
-% \end{figure}
-
-% \newpage
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1\textwidth]{Imagens/fig05.png}
+    \caption[Decomposição de um ajuste por B-splines]{Bases de B-splines, contribuição por termo e combinação linear no ajuste ilustrativo.}
+    \label{fig:decomposicao}
+\end{figure}
 
 % %----------------------------------------------------------------------
 % %----------------------------------------------------------------------
@@ -320,147 +322,145 @@ A Figura~\ref{fig:bases} apresenta um exemplo de base de B-splines para seis nó
 % %----------------------------------------------------------------------
 % %----------------------------------------------------------------------
 
-% \subsection{Splines Penalizados (P-splines)}
+\section{Splines Penalizados (P-splines)}\label{sec:psplines}
 
-% Como discutido anteriormente, o número de nós é uma variável determinante para a qualidade do ajuste. Para reduzir a dependência dessa escolha, introduz-se um termo de penalização durante a estimação, que atua controlando oscilações excessivas que podem surgir quando se utiliza um número relativamente elevado de nós.
+Como discutido anteriormente, o número de nós é uma variável determinante para a qualidade do ajuste. Para reduzir a dependência dessa escolha, introduz-se um termo de penalização durante a estimação, que atua controlando oscilações excessivas que podem surgir quando se utiliza um número relativamente elevado de nós.
 
-% Para tal, escolhe-se um número de nós próximo a 30 e realiza-se a estimação por mínimos quadrados penalizados. Uma forma bastante utilizada de penalização é baseada em diferenças finitas de ordem $r$ entre coeficientes consecutivos $\gamma_j$.
+Para tal, escolhe-se um número de nós próximo a 30 e realiza-se a estimação por mínimos quadrados penalizados. Uma forma bastante utilizada de penalização é baseada em diferenças finitas de ordem $r$ entre coeficientes consecutivos $\gamma_j$.
 
-% Seja $\Delta^r$ o operador de diferença de ordem $r$. A diferença de primeira ordem é definida por
-% \[
-%     \Delta^1\gamma_j = \gamma_j - \gamma_{j-1}.
-% \]
+Seja $\Delta^r$ o operador de diferença de ordem $r$. A diferença de primeira ordem é definida por
+\[
+    \Delta^1\gamma_j = \gamma_j - \gamma_{j-1}.
+\]
 
-% Diferenças de ordem superior são obtidas recursivamente a partir da relação
-% \[
-%     \Delta^r\gamma_j =
-%     \Delta^{r-1}\gamma_j -
-%     \Delta^{r-1}\gamma_{j-1}.
-% \]
+Diferenças de ordem superior são obtidas recursivamente a partir da relação
+\[
+    \Delta^r\gamma_j =
+    \Delta^{r-1}\gamma_j -
+    \Delta^{r-1}\gamma_{j-1}.
+\]
 
-% Por exemplo,
-% \[
-%     \Delta^2\gamma_j =
-%     (\gamma_j - \gamma_{j-1}) -
-%     (\gamma_{j-1} - \gamma_{j-2}).
-% \]
+Por exemplo,
+\[
+    \Delta^2\gamma_j =
+    (\gamma_j - \gamma_{j-1}) -
+    (\gamma_{j-1} - \gamma_{j-2}).
+\]
 
-% A estimação é então obtida pela minimização da soma de quadrados penalizada
-% \[
-%     \text{PLS}(\lambda)=
-%     \sum_{i=1}^{n}\left(y_i - \sum_{j=1}^{d}\gamma_j B_j(x_i)\right)^2
-%     +
-%     \lambda \sum_{j=r+1}^{d} (\Delta^{r}\gamma_j)^2 .
-% \]
+A estimação é então obtida pela minimização da soma de quadrados penalizada
+\[
+    \text{PLS}(\lambda)=
+    \sum_{i=1}^{n}\left(y_i - \sum_{j=1}^{d}\gamma_j B_j(x_i)\right)^2
+    +
+    \lambda \sum_{j=r+1}^{d} (\Delta^{r}\gamma_j)^2 .
+\]
 
-% O primeiro termo mede o erro de ajuste aos dados, enquanto o segundo termo penaliza diferenças sucessivas entre coeficientes. O parâmetro $\lambda \ge 0$ controla o peso dessa penalização.
+O primeiro termo mede o erro de ajuste aos dados, enquanto o segundo termo penaliza diferenças sucessivas entre coeficientes. O parâmetro $\lambda \ge 0$ controla o peso dessa penalização.
 
-% A ordem das diferenças determina o tipo de comportamento favorecido pelo modelo. Com diferenças de primeira ordem, penalizam-se variações entre coeficientes consecutivos, favorecendo sequências aproximadamente constantes. Com diferenças de segunda ordem, penalizam-se mudanças nessas variações, de modo que coeficientes que evoluem de forma aproximadamente linear recebem pouca penalização.
+A ordem das diferenças determina o tipo de comportamento favorecido pelo modelo. Com diferenças de primeira ordem, penalizam-se variações entre coeficientes consecutivos, favorecendo sequências aproximadamente constantes. Com diferenças de segunda ordem, penalizam-se mudanças nessas variações, de modo que coeficientes que evoluem de forma aproximadamente linear recebem pouca penalização.
 
-% Quando $\lambda$ assume valores suficientemente grandes, a penalização domina o processo de estimação e as diferenças de ordem $r$ tendem a zero. Nessa situação, os coeficientes passam a se comportar aproximadamente como um polinômio de grau $r-1$, e a função ajustada se aproxima de um polinômio desse mesmo grau. No caso de diferenças de segunda ordem, por exemplo, o ajuste tende a uma função aproximadamente linear.
+Quando $\lambda$ assume valores suficientemente grandes, a penalização domina o processo de estimação e as diferenças de ordem $r$ tendem a zero. Nessa situação, os coeficientes passam a se comportar aproximadamente como um polinômio de grau $r-1$, e a função ajustada se aproxima de um polinômio desse mesmo grau. No caso de diferenças de segunda ordem, por exemplo, o ajuste tende a uma função aproximadamente linear.
 
-% Para realizar a estimação, é conveniente escrever a penalização em notação matricial. Seja
-% \[
-%     \boldsymbol{\gamma} =
-%     \begin{bmatrix}
-%         \gamma_1 \\
-%         \gamma_2 \\
-%         \vdots   \\
-%         \gamma_d
-%     \end{bmatrix}.
-% \]
+Para realizar a estimação, é conveniente escrever a penalização em notação matricial. Seja
+\[
+    \boldsymbol{\gamma} =
+    \begin{bmatrix}
+        \gamma_1 \\
+        \gamma_2 \\
+        \vdots   \\
+        \gamma_d
+    \end{bmatrix}.
+\]
 
-% Para as diferenças de primeira ordem, pode-se escrever $\mathbf{D}_1\boldsymbol{\gamma}$, onde
-% \[
-%     \mathbf{D}_1 =
-%     \begin{bmatrix}
-%         -1     & 1      & 0      & \cdots & 0      \\
-%         0      & -1     & 1      & \cdots & 0      \\
-%         \vdots & \vdots & \vdots & \ddots & \vdots \\
-%         0      & \cdots & 0      & -1     & 1
-%     \end{bmatrix}.
-% \]
+Para as diferenças de primeira ordem, pode-se escrever $\mathbf{D}_1\boldsymbol{\gamma}$, onde
+\[
+    \mathbf{D}_1 =
+    \begin{bmatrix}
+        -1     & 1      & 0      & \cdots & 0      \\
+        0      & -1     & 1      & \cdots & 0      \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        0      & \cdots & 0      & -1     & 1
+    \end{bmatrix}.
+\]
 
-% Para as diferenças de segunda ordem, tem-se
-% \[
-%     \mathbf{D}_2 =
-%     \begin{bmatrix}
-%         1      & -2     & 1      & 0      & \cdots & 0 \\
-%         0      & 1      & -2     & 1      & \cdots & 0 \\
-%         0      & 0      & 1      & -2     & \ddots & 0 \\
-%         \vdots & \vdots & \vdots & \ddots & \ddots & 1
-%     \end{bmatrix}.
-% \]
+Para as diferenças de segunda ordem, tem-se
+\[
+    \mathbf{D}_2 =
+    \begin{bmatrix}
+        1      & -2     & 1      & 0      & \cdots & 0 \\
+        0      & 1      & -2     & 1      & \cdots & 0 \\
+        0      & 0      & 1      & -2     & \ddots & 0 \\
+        \vdots & \vdots & \vdots & \ddots & \ddots & 1
+    \end{bmatrix}.
+\]
 
-% Diferenças de ordem maior podem ser obtidas recursivamente através de
-% \[
-%     \mathbf{D}_r = \mathbf{D}_1\mathbf{D}_{r-1}.
-% \]
+Diferenças de ordem maior podem ser obtidas recursivamente através de
+\[
+    \mathbf{D}_r = \mathbf{D}_1\mathbf{D}_{r-1}.
+\]
 
-% O termo de penalização pode então ser escrito como
-% \[
-%     \lambda \sum_{j=r+1}^{d} (\Delta^{r}\gamma_j)^2,
-% \]
-% ou, de forma equivalente,
-% \[
-%     \lambda \|\mathbf{D}_r\boldsymbol{\gamma}\|^2
-%     =
-%     \lambda \boldsymbol{\gamma}^\top \mathbf{D}_r^\top \mathbf{D}_r \boldsymbol{\gamma}
-%     =
-%     \lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma},
-% \]
-% onde $\mathbf{K}_r = \mathbf{D}_r^\top \mathbf{D}_r$ é a matriz de penalização.
+O termo de penalização pode então ser escrito como
+\[
+    \lambda \sum_{j=r+1}^{d} (\Delta^{r}\gamma_j)^2,
+\]
+ou, de forma equivalente,
+\[
+    \lambda \|\mathbf{D}_r\boldsymbol{\gamma}\|^2
+    =
+    \lambda \boldsymbol{\gamma}^\top \mathbf{D}_r^\top \mathbf{D}_r \boldsymbol{\gamma}
+    =
+    \lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma},
+\]
+onde $\mathbf{K}_r = \mathbf{D}_r^\top \mathbf{D}_r$ é a matriz de penalização.
 
-% Em geral, os mínimos quadrados penalizados são escritos como
-% \[
-%     \text{PLS}(\lambda)
-%     =
-%     (\mathbf{y} - \mathbf{B}\boldsymbol{\gamma})^\top(\mathbf{y} - \mathbf{B}\boldsymbol{\gamma})
-%     +
-%     \lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma},
-% \]
-% onde $\mathbf{y}$ é o vetor das respostas observadas e $\mathbf{B}$ é a matriz das funções base avaliada nos pontos $x_i$.
+Em geral, os mínimos quadrados penalizados são escritos como
+\[
+    \text{PLS}(\lambda)
+    =
+    (\mathbf{y} - \mathbf{B}\boldsymbol{\gamma})^\top(\mathbf{y} - \mathbf{B}\boldsymbol{\gamma})
+    +
+    \lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma},
+\]
+onde $\mathbf{y}$ é o vetor das respostas observadas e $\mathbf{B}$ é a matriz das funções base avaliada nos pontos $x_i$.
 
-% Expandindo o primeiro termo, obtemos
-% \[
-%     \text{PLS}(\lambda)
-%     =
-%     \mathbf{y}^\top\mathbf{y}
-%     -
-%     \mathbf{y}^\top\mathbf{B}\boldsymbol{\gamma}
-%     -
-%     \boldsymbol{\gamma}^\top\mathbf{B}^\top\mathbf{y}
-%     +
-%     \boldsymbol{\gamma}^\top\mathbf{B}^\top\mathbf{B}\boldsymbol{\gamma}
-%     +
-%     \lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma}.
-% \]
+Expandindo o primeiro termo, obtemos
+\[
+    \text{PLS}(\lambda)
+    =
+    \mathbf{y}^\top\mathbf{y}
+    -
+    \mathbf{y}^\top\mathbf{B}\boldsymbol{\gamma}
+    -
+    \boldsymbol{\gamma}^\top\mathbf{B}^\top\mathbf{y}
+    +
+    \boldsymbol{\gamma}^\top\mathbf{B}^\top\mathbf{B}\boldsymbol{\gamma}
+    +
+    \lambda \boldsymbol{\gamma}^\top \mathbf{K}_r \boldsymbol{\gamma}.
+\]
 
-% Derivando em relação a $\boldsymbol{\gamma}$ e igualando a zero, obtém-se
-% \[
-%     -2\mathbf{B}^\top\mathbf{y}
-%     +
-%     2(\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)\boldsymbol{\gamma}
-%     =0.
-% \]
+Derivando em relação a $\boldsymbol{\gamma}$ e igualando a zero, obtém-se
+\[
+    -2\mathbf{B}^\top\mathbf{y}
+    +
+    2(\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)\boldsymbol{\gamma}
+    =0.
+\]
 
-% Logo,
-% \[
-%     (\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)\boldsymbol{\gamma}
-%     =
-%     \mathbf{B}^\top\mathbf{y}.
-% \]
+Logo,
+\[
+    (\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)\boldsymbol{\gamma}
+    =
+    \mathbf{B}^\top\mathbf{y}.
+\]
 
-% Assim, o estimador de mínimos quadrados penalizados é dado por
-% \[
-%     \hat{\boldsymbol{\gamma}}
-%     =
-%     (\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)^{-1}\mathbf{B}^\top\mathbf{y}.
-% \]
+Assim, o estimador de mínimos quadrados penalizados é dado por
+\[
+    \hat{\boldsymbol{\gamma}}
+    =
+    (\mathbf{B}^\top\mathbf{B} + \lambda \mathbf{K}_r)^{-1}\mathbf{B}^\top\mathbf{y}.
+\]
 
-% Os modelos apresentados até aqui podem ser interpretados como casos particulares de uma classe mais ampla de modelos de regressão flexível. Essa perspectiva permite organizar diferentes especificações sob um mesmo arcabouço teórico, o que é particularmente conveniente do ponto de vista computacional. A formulação geral desse tipo de modelo será apresentada na seção seguinte.
-
-% \newpage
+Os modelos apresentados até aqui podem ser interpretados como casos particulares de uma classe mais ampla de modelos de regressão flexível. Essa perspectiva permite organizar diferentes especificações sob um mesmo arcabouço teórico, o que é particularmente conveniente do ponto de vista computacional. A formulação geral desse tipo de modelo será apresentada na seção seguinte.
 
 % %----------------------------------------------------------------------
 % %----------------------------------------------------------------------
