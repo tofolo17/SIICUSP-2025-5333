@@ -1,12 +1,14 @@
-\section{Desenvolvimento}\label{sec:desenvolvimento}
+\chapter{Desenvolvimento}\label{sec:desenvolvimento}
 
-\subsection{Versão Local}
+Este capítulo apresenta a ferramenta desenvolvida, em suas versões local e web, e os resultados da validação descrita na Seção~\ref{sec:validacao_metodo}.
 
-A aplicação inicia com uma área de visualização vazia, sobre a qual o usuário constrói e explora os modelos. A Figura~\ref{fig:visaogeral} apresenta uma configuração típica: uma nuvem de pontos e, ajustadas a ela, as curvas dos modelos ativos, cada uma com uma cor associada e identificada na legenda. Os ajustes são recalculados continuamente, de modo que qualquer alteração nos dados se reflete de imediato nas curvas.
+\section{Versão Local}\label{sec:versao_local}
+
+A aplicação inicia com uma área de visualização vazia, sobre a qual o usuário constrói e explora os modelos. A Figura~\ref{fig:visaogeral} apresenta uma configuração típica: uma nuvem de pontos e, ajustadas a ela, as curvas dos modelos, cada uma com uma cor identificada na legenda. Os ajustes são recalculados continuamente, de modo que qualquer alteração nos dados se reflete nas curvas.
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.57\textwidth]{Imagens/fig06.png}
+    \includegraphics[width=0.55\textwidth]{Imagens/fig06.png}
     \caption[Visão geral da versão local]{Uma nuvem de pontos e as curvas dos modelos ativos, identificadas na legenda.}
     \label{fig:visaogeral}
 \end{figure}
@@ -15,14 +17,14 @@ A Figura~\ref{fig:temporeal} ilustra o efeito de modificar um único ponto. Em v
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.57\textwidth]{Imagens/fig07.png}
+    \includegraphics[width=0.58\textwidth]{Imagens/fig07.png}
     \caption[Reajuste em tempo real]{Reajuste em tempo real. A partir da configuração da Figura~\ref{fig:visaogeral}.}
     \label{fig:temporeal}
 \end{figure}
 
 Vê-se que, ao arrastar as coordenadas e manipular deliberadamente o conjunto, o usuário acompanha esse movimento de forma contínua, o que confere à ferramenta um potencial lúdico, exploratório e de compreensão dos modelos.
 
-Quanto à inserção dos dados, um clique com o botão esquerdo em uma área vazia adiciona um ponto. Para reposicioná-lo, basta arrastá-lo, também com o botão esquerdo. Já um clique com o botão direito sobre um ponto o remove. Um botão dedicado limpa todos os pontos de uma vez, permitindo recomeçar com um novo conjunto. Há ainda um botão de importação, que abre um seletor de arquivo para carregar um CSV com duas colunas, correspondentes a $x$ e $y$. A Tabela~\ref{tab:csv} traz um exemplo (uma reta com um único ponto deslocado) e a Figura~\ref{fig:csv} mostra o resultado após a importação, já com os valores reescalados, conforme descrito na Seção~\ref{sec:metodologia}.
+Quanto à inserção dos dados, um clique com o botão esquerdo em uma área vazia adiciona um ponto. Para reposicioná-lo, basta arrastá-lo, também com o botão esquerdo. Já um clique com o botão direito sobre um ponto o remove. Um botão dedicado limpa todos os pontos de uma vez, permitindo recomeçar com um novo conjunto. Há ainda um botão de importação, que abre um seletor de arquivo para carregar um CSV com duas colunas, correspondentes a $x$ e $y$. A Tabela~\ref{tab:csv} traz um exemplo (uma reta com um único ponto deslocado) e a Figura~\ref{fig:csv} mostra o resultado após a importação, já com os valores reescalados, conforme descrito na Seção~\ref{sec:dados}.
 
 \begin{table}[h!]
     \centering
@@ -36,7 +38,7 @@ Quanto à inserção dos dados, um clique com o botão esquerdo em uma área vaz
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.72\textwidth]{Imagens/fig08.png}
+    \includegraphics[width=0.58\textwidth]{Imagens/fig08.png}
     \caption[Importação de dados em CSV]{Nuvem obtida após a importação do CSV da Tabela~\ref{tab:csv}.}
     \label{fig:csv}
 \end{figure}
@@ -74,37 +76,20 @@ O modelo de P-splines acrescenta aos controles o peso da penalização $\alpha$ 
 
 Além de exibir o ajuste, é possível visualizar a própria construção dos modelos baseados em splines. A curva ajustada é uma combinação linear de funções base, $\hat{s}(x) = \sum_j \hat{\gamma}_j B_j(x)$, e duas opções tornam essa decomposição visível. A primeira exibe as próprias funções base $B_j$, e a segunda, as contribuições $\hat{\gamma}_j B_j$, isto é, cada base ponderada por seu coeficiente estimado, cuja soma reconstrói a curva final. Trata-se da mesma decomposição ilustrada na Figura~\ref{fig:decomposicao}, mas de forma interativa.
 
-A Figura~\ref{fig:bases} mostra as duas opções ativas simultaneamente.
+A Figura~\ref{fig:bases_app} mostra as duas opções ativas simultaneamente.
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.72\textwidth]{Imagens/fig12.png}
     \caption[Funções base e contribuições na versão local]{Visualização das funções base $B_j$ e das contribuições $\hat{\gamma}_j B_j$ de um B-spline.}
-    \label{fig:bases}
+    \label{fig:bases_app}
 \end{figure}
 
 A ferramenta também gera, por um botão de exportação, um relatório em PDF que documenta a simulação. Nele constam um gráfico da configuração e, para cada modelo, sua equação, seus parâmetros, os coeficientes estimados e o coeficiente de determinação $R^2$. Cabe uma ressalva sobre esse último: como modelos mais flexíveis tendem a apresentar $R^2$ mais alto, ainda que sobreajustem os dados, ele não deve ser tomado como critério de melhor modelo. Sua presença ilustra apenas o tipo de métrica que pode compor a saída, e outras medidas podem ser incorporadas com alterações simples no código.
 
-Por fim, a correção das implementações foi verificada confrontando os ajustes da ferramenta com os de bibliotecas consolidadas. A Tabela~\ref{tab:validacao} resume as diferenças máximas encontradas, todas na ordem da precisão numérica de máquina, o que indica que a construção a partir dos fundamentos reproduz fielmente os métodos de referência.
+\clearpage
 
-\begin{table}[h!]
-    \centering
-    \caption[Validação da versão local]{Diferença máxima entre a versão local e as referências consolidadas.}
-    \label{tab:validacao}
-    \begin{tabular}{lll}
-        \hline
-        Implementação     & Referência                                   & Diferença máxima        \\ \hline
-        RLS               & \texttt{numpy.polyfit}                       & $1{,}7 \times 10^{-16}$ \\
-        Polinomial        & \texttt{numpy.polyfit}                       & $1{,}3 \times 10^{-13}$ \\
-        B-spline (base)   & \texttt{scipy.interpolate.BSpline}           & $2{,}2 \times 10^{-16}$ \\
-        B-spline (ajuste) & \texttt{scipy.interpolate.make\_lsq\_spline} & $6{,}8 \times 10^{-15}$ \\
-        P-spline (ajuste) & base do \texttt{scipy} com penalização       & $5{,}6 \times 10^{-16}$ \\ \hline
-    \end{tabular}
-\end{table}
-
-\newpage
-
-\subsection{Versão Web}
+\section{Versão Web}\label{sec:versao_web}
 
 A versão web reproduz os mesmos modelos, controles e recursos de visualização descritos na versão local, inclusive a exibição das funções base e de suas contribuições. Por isso, as figuras anteriores também a representam, e esta subseção concentra-se no que muda entre as duas versões. A Figura~\ref{fig:web} mostra a aplicação em um computador e em um celular, carregada com os mesmos dados da Tabela~\ref{tab:csv}.
 
@@ -122,21 +107,26 @@ Diferentemente da Figura~\ref{fig:csv}, em que os dados importados são reescala
 
 A interação foi adaptada às telas sensíveis ao toque: tocar em uma área vazia adiciona um ponto, arrastá-lo o reposiciona e um toque duplo o remove. Arrastar o fundo desloca a visualização, o movimento de pinça a aproxima ou afasta, e um botão reenquadra a vista sobre os dados. No computador, os mesmos comandos são feitos com o mouse, como na versão local. A interface pode ser alternada entre português e inglês por um botão no topo, e uma seção de ajuda descreve cada modelo e seus parâmetros.
 
-A versão web foi validada da mesma forma que a local, executando seus próprios módulos de cálculo sobre os mesmos dados de teste. A Tabela~\ref{tab:validacao_web} resume as diferenças máximas encontradas, novamente na ordem da precisão numérica de máquina, o que indica que as duas versões produzem os mesmos ajustes.
+Quanto à hospedagem, a aplicação é publicada pelo GitHub Pages, serviço gratuito de hospedagem de páginas estáticas, sob o endereço \texttt{tofolo17.github.io/SIICUSP-2025-5333}. A publicação é automatizada: a cada atualização do repositório, um fluxo do GitHub Actions disponibiliza a nova versão, sem etapas manuais. Para acompanhar o uso da ferramenta, foram incorporados dois serviços externos. O primeiro, Web3Forms, viabiliza uma caixa de sugestões cujas mensagens são encaminhadas por e-mail ao autor. O segundo, GoatCounter, registra os acessos de forma agregada, com informações como data, país de origem e tipo de dispositivo. Desde a apresentação na etapa internacional do SIICUSP, já foram registrados acessos à versão web e recebidos retornos construtivos de usuários.
+
+\section{Validação}\label{sec:validacao}
+
+Seguindo o procedimento descrito na Seção~\ref{sec:validacao_metodo}, os ajustes das duas versões foram confrontados com os de bibliotecas consolidadas. A Tabela~\ref{tab:validacao} resume as diferenças máximas encontradas. Todas situam-se na ordem da precisão numérica de máquina, inferiores a $10^{-12}$, o que indica que a construção a partir dos fundamentos reproduz fielmente os métodos de referência e que as duas versões produzem os mesmos ajustes.
 
 \begin{table}[h!]
     \centering
-    \caption[Validação da versão web]{Diferença máxima entre a versão web e as referências consolidadas.}
-    \label{tab:validacao_web}
-    \begin{tabular}{lll}
+    \caption[Validação das versões local e web]{Diferença máxima entre cada versão da ferramenta e as referências consolidadas.}
+    \label{tab:validacao}
+    \small
+    \begin{tabular}{llll}
         \hline
-        Implementação     & Referência                                   & Diferença máxima        \\ \hline
-        RLS               & \texttt{numpy.polyfit}                       & $2{,}9 \times 10^{-16}$ \\
-        Polinomial        & \texttt{numpy.polyfit}                       & $1{,}4 \times 10^{-13}$ \\
-        B-spline (base)   & \texttt{scipy.interpolate.BSpline}           & $2{,}2 \times 10^{-16}$ \\
-        B-spline (ajuste) & \texttt{scipy.interpolate.make\_lsq\_spline} & $1{,}7 \times 10^{-15}$ \\
-        P-spline (ajuste) & base do \texttt{scipy} com penalização       & $1{,}0 \times 10^{-15}$ \\ \hline
+        Implementação     & Referência                                   & Local                   & Web                     \\ \hline
+        RLS               & \texttt{numpy.polyfit}                       & $1{,}7 \times 10^{-16}$ & $2{,}9 \times 10^{-16}$ \\
+        Polinomial        & \texttt{numpy.polyfit}                       & $1{,}3 \times 10^{-13}$ & $1{,}4 \times 10^{-13}$ \\
+        B-spline (base)   & \texttt{scipy.interpolate.BSpline}           & $2{,}2 \times 10^{-16}$ & $2{,}2 \times 10^{-16}$ \\
+        B-spline (ajuste) & \texttt{scipy.interpolate.make\_lsq\_spline} & $6{,}8 \times 10^{-15}$ & $1{,}7 \times 10^{-15}$ \\
+        P-spline (ajuste) & base do \texttt{scipy} com penalização       & $5{,}6 \times 10^{-16}$ & $1{,}0 \times 10^{-15}$ \\ \hline
     \end{tabular}
 \end{table}
 
-% Em conjunto, esses recursos fazem da ferramenta, em suas duas versões, um ambiente interativo para explorar, de forma tangível, os modelos discutidos na fundamentação teórica, alinhado ao propósito pedagógico do projeto. A arquitetura modular, por sua vez, deixa em aberto caminhos naturais de extensão, discutidos na seção seguinte.
+Em conjunto, esses recursos fazem da ferramenta, em suas duas versões, um ambiente interativo para explorar, de forma tangível, os modelos discutidos na fundamentação teórica, alinhado ao propósito pedagógico do projeto. A arquitetura modular, por sua vez, deixa em aberto caminhos naturais de extensão, discutidos na seção seguinte.
