@@ -11,7 +11,7 @@ A escolha mais simples consiste em assumir que a curva de regressão pertence à
     s(x) = \alpha + \beta x.
 \]
 
-As observações individuais podem não coincidir exatamente com o comportamento médio descrito por $s(x)$, havendo uma componente aleatória associada ao fenômeno em estudo. De forma geral, conforme Bussab e Morettin (2009)~\cite[cap.~15]{bussab}, pode-se decompor uma observação como
+As observações individuais podem não coincidir exatamente com o comportamento médio descrito por $s(x)$, havendo um componente aleatório associado ao fenômeno em estudo. De forma geral, conforme Bussab e Morettin (2009)~\cite[cap.~15]{bussab}, pode-se decompor uma observação como
 \[
     \text{observação} = \text{parte sistemática} + \text{parte aleatória}.
 \]
@@ -28,7 +28,7 @@ Define-se então o modelo de regressão linear simples.
     em que $\alpha$ e $\beta$ são parâmetros desconhecidos, $s(x) = \alpha + \beta x$ é a curva de regressão e $\varepsilon_i$ é o termo de erro aleatório associado à observação $i$.
 \end{definicao}
 
-Vê-se, portanto, que a componente sistemática é descrita por uma reta, e a variabilidade remanescente é incorporada ao termo de erro.
+Vê-se, portanto, que o componente sistemático é descrito por uma reta, e a variabilidade remanescente é incorporada ao termo de erro.
 
 \subsection{Suposições do modelo}
 
@@ -72,7 +72,7 @@ Denota-se por $(\hat{\alpha}, \hat{\beta})$ o par que minimiza~\eqref{eq:sq}. Pa
 Calculando as derivadas parciais e reorganizando os termos, chega-se ao sistema
 \[
     \begin{cases}
-        \sum_{i=1}^n y_i = n\alpha + \beta \sum_{i=1}^n x_i \\
+        \sum_{i=1}^n y_i = n\alpha + \beta \sum_{i=1}^n x_i, \\
         \sum_{i=1}^n x_i y_i = \alpha \sum_{i=1}^n x_i + \beta \sum_{i=1}^n x_i^2.
     \end{cases}
 \]
@@ -277,7 +277,7 @@ A Figura~\ref{fig:bases} apresenta um exemplo de base de B-splines para seis nó
     \label{fig:bases}
 \end{figure}
 
-\subsection{Estimação}
+\subsection{Estimação}\label{sec:bspline_estimacao}
 
 Uma vez definida a base de B-splines, a estimação da função de regressão reduz-se à estimação dos coeficientes da combinação linear dessas funções.
 
@@ -476,7 +476,7 @@ Os modelos discutidos nas seções anteriores podem ser formalizados como casos 
     em que cada componente $f_k$, $k = 1, \dots, p$, é representado em uma base de funções, na forma~\eqref{eq:base}, e tem seus coeficientes estimados por mínimos quadrados penalizados, com uma matriz de penalização $\mathbf{K}_k$ associada ao tipo de efeito.
 \end{definicao}
 
-No caso considerado até aqui, há apenas uma variável explicativa e um único componente funcional, isto é, $p = 1$ e $s(x) = f(x)$. Esse componente é representado em uma base de funções $\phi_1, \dots, \phi_d$, como em~\eqref{eq:base}, de modo que, sendo $\mathbf{B}$ a matriz da base avaliada nas observações, como na Seção~\ref{sec:bsplines}, o modelo pode ser escrito como
+No caso considerado até aqui, há apenas uma variável explicativa e um único componente funcional, isto é, $p = 1$ e $s(x) = f(x)$. Esse componente é representado em uma base de funções $\phi_1, \dots, \phi_d$, como em~\eqref{eq:base}, de modo que, sendo $\mathbf{B}$ a matriz da base avaliada nas observações, como na Seção~\ref{sec:bspline_estimacao}, o modelo pode ser escrito como
 \[
     \mathbf{y} = \mathbf{B}\boldsymbol{\gamma} + \boldsymbol{\varepsilon},
 \]
