@@ -392,7 +392,7 @@ em que $\mathbf{D}_1^{(k)}$ denota a matriz de diferenças de primeira ordem de 
 \end{equation}
 em que $\mathbf{K}_r = \mathbf{D}_r^\top \mathbf{D}_r$ é a matriz de penalização.
 
-\subsection{Estimação}
+\subsection{Estimação}\label{sec:pspline_estimacao}
 
 O modelo permanece~\eqref{eq:modelo_bspline}, alterando-se apenas o critério de estimação dos coeficientes. Estes passam a ser obtidos pela minimização da soma de quadrados penalizada
 \begin{equation}
@@ -461,65 +461,48 @@ Os modelos apresentados até aqui podem ser interpretados como casos particulare
 %----------------------------------------------------------------------
 %----------------------------------------------------------------------
 
-% \subsection{Modelos Aditivos Estruturados}\label{sec:maest}
+\section{Modelos Aditivos Estruturados}\label{sec:maest}
 
-% Os modelos discutidos nas seções anteriores podem ser formalizados como casos particulares dos chamados modelos aditivos estruturados. Nesse contexto, a função de regressão é representada como
-% \[
-%     s(\boldsymbol{x}) = \sum_{j=1}^{p} f_j(\boldsymbol{x}),
-% \]
-% onde cada função $f_j$ descreve um componente associado às variáveis explicativas.
+Os modelos discutidos nas seções anteriores podem ser formalizados como casos particulares dos chamados modelos aditivos estruturados, conforme Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}.
 
-% No caso considerado até aqui, tem-se $\boldsymbol{x}\in\mathbb{R}$ e $p=1$, isto é, há apenas uma variável explicativa e um único componente funcional. Portanto, tem-se simplesmente
-% \[
-%     s(x) = f(x)
-% \]
+\begin{definicao}\label{def:mae}
+    Seja $(\boldsymbol{X}_i, Y_i)$, $i = 1, \dots, n$, uma amostra, em que $\boldsymbol{X}_i$ reúne as variáveis explicativas. O modelo aditivo estruturado é dado por
+    \begin{equation}
+        Y_i = s(\boldsymbol{X}_i) + \varepsilon_i
+        = f_1(\boldsymbol{X}_i) + \cdots + f_p(\boldsymbol{X}_i) + \varepsilon_i,
+        \quad i = 1, \dots, n,
+        \label{eq:mae}
+    \end{equation}
+    em que cada componente $f_k$, $k = 1, \dots, p$, é representado em uma base de funções, na forma~\eqref{eq:base}, e tem seus coeficientes estimados por mínimos quadrados penalizados, com uma matriz de penalização $\mathbf{K}_k$ associada ao tipo de efeito.
+\end{definicao}
 
-% Diversos modelos estudados anteriormente podem ser interpretados como casos particulares dessa formulação. Por exemplo:
+No caso considerado até aqui, há apenas uma variável explicativa e um único componente funcional, isto é, $p = 1$ e $s(x) = f(x)$. Esse componente é representado em uma base de funções $\phi_1, \dots, \phi_d$, como em~\eqref{eq:base}, de modo que, sendo $\mathbf{B}$ a matriz da base avaliada nas observações, como na Seção~\ref{sec:bsplines}, o modelo pode ser escrito como
+\[
+    \mathbf{y} = \mathbf{B}\boldsymbol{\gamma} + \boldsymbol{\varepsilon},
+\]
+em que $\boldsymbol{\varepsilon} = (\varepsilon_1, \dots, \varepsilon_n)^\top$. A estimação dos coeficientes é realizada por mínimos quadrados penalizados, minimizando-se
+\[
+    (\mathbf{y}-\mathbf{B}\boldsymbol{\gamma})^\top
+    (\mathbf{y}-\mathbf{B}\boldsymbol{\gamma})
+    +
+    \lambda\boldsymbol{\gamma}^\top\mathbf{K}\boldsymbol{\gamma},
+\]
+em que $\mathbf{K}$ é a matriz de penalização associada ao tipo de efeito considerado. Procedendo como na Seção~\ref{sec:pspline_estimacao}, obtém-se o estimador
+\begin{equation}
+    \hat{\boldsymbol{\gamma}}
+    =
+    (\mathbf{B}^\top\mathbf{B}+\lambda\mathbf{K})^{-1}\mathbf{B}^\top\mathbf{y}.
+    \label{eq:gamma_hat_geral}
+\end{equation}
 
-% \begin{itemize}
-%     \item efeitos lineares: $f(x)=\alpha + \beta x$;
-%     \item efeitos polinomiais: $f(x) = \gamma_0 + \gamma_1x+\cdots+\gamma_lx^l$, onde $l$ é o grau do polinômio;
-%     \item efeitos não paramétricos suaves: $f(x) = \sum_j\gamma_j B_j(x)$.
-% \end{itemize}
+\newpage
 
-% Para representar os diferentes tipos de efeito, resgata-se o conceito de base de funções. Assim, cada componente pode ser expresso como uma combinação linear de funções previamente especificadas. No caso geral, escreve-se
-% \[
-%     f(x)=\sum_{j=1}^{d}\gamma_j\phi_j(x),
-% \]
-% onde $\phi_j$ são funções base, $\gamma_j$ são coeficientes desconhecidos e $d$ a dimensão da base.
+Todos os modelos estudados neste capítulo são casos particulares de~\eqref{eq:gamma_hat_geral}, diferindo apenas na escolha da base e da matriz de penalização:
+\begin{itemize}
+    \item regressão linear simples: base $\{1, x\}$ e $\mathbf{K} = \mathbf{0}$;
+    \item regressão polinomial: base $\{1, x, \dots, x^l\}$ e $\mathbf{K} = \mathbf{0}$;
+    \item regressão por B-splines: base $\{B_1, \dots, B_d\}$ e $\mathbf{K} = \mathbf{0}$;
+    \item splines penalizados: base $\{B_1, \dots, B_d\}$ e $\mathbf{K} = \mathbf{K}_r$.
+\end{itemize}
 
-% Substituindo essa representação no modelo de regressão, obtém-se
-% \[
-%     Y_i=\beta_0+\sum_{j=1}^{d}\gamma_j\phi_j(X_i)+\varepsilon_i,
-% \]
-% o que transforma o modelo em linear nos parâmetros.
-
-% Em notação matricial, definindo a matriz $\mathbf{B}$ cujos elementos são $\phi_j(x_i)$, o modelo pode ser escrito como
-% \[
-%     \mathbf{y}=\mathbf{B}\boldsymbol{\gamma}+\boldsymbol{\varepsilon}.
-% \]
-
-% A estimação dos coeficientes pode então ser realizada por mínimos quadrados penalizados. Nesse caso, minimiza-se
-% \[
-%     (\mathbf{y}-\mathbf{B}\boldsymbol{\gamma})^\top
-%     (\mathbf{y}-\mathbf{B}\boldsymbol{\gamma})
-%     +
-%     \lambda\boldsymbol{\gamma}^\top\mathbf{K}\boldsymbol{\gamma},
-% \]
-% onde $\mathbf{K}$ é a matriz de penalização associada ao tipo de efeito considerado. No caso em que nenhuma penalização é desejada, toma-se simplesmente $\mathbf{K}=\mathbf{0}$, recuperando-se o estimador clássico de mínimos quadrados.
-
-% Derivando em relação a $\boldsymbol{\gamma}$ e igualando a zero, obtém-se
-% \[
-%     (\mathbf{B}^\top\mathbf{B}+\lambda\mathbf{K})\boldsymbol{\gamma}
-%     =
-%     \mathbf{B}^\top\mathbf{y}.
-% \]
-
-% Assim, o estimador assume a forma
-% \[
-%     \hat{\boldsymbol{\gamma}}
-%     =
-%     (\mathbf{B}^\top\mathbf{B}+\lambda\mathbf{K})^{-1}\mathbf{B}^\top\mathbf{y}.
-% \]
-
-% Observa-se que essa expressão coincide com a obtida anteriormente para o caso das splines penalizadas, diferindo apenas na forma específica das matrizes $\mathbf{B}$ e $\mathbf{K}$.
+Quando $\mathbf{K} = \mathbf{0}$, recupera-se o estimador clássico de mínimos quadrados~\eqref{eq:gamma_hat}. É essa formulação unificada que se adota na implementação da ferramenta, descrita no Capítulo~\ref{sec:desenvolvimento}.
