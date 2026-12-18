@@ -1,6 +1,6 @@
 \chapter{Modelos de Regressão Semiparamétricos}
 
-Neste capítulo, será feita uma revisão bibliográfica de modelos de regressão fundamentais. A Seção~\ref{sec:rls} inicia esse estudo com a regressão linear simples, conforme Bussab e Morettin (2009)~\cite[cap.~15 e 16]{bussab}, que servirá de referência para a introdução de modelos mais complexos. Nessa seção, abordam-se também, brevemente, conceitos de diagnóstico, com base em Paula (2023)~\cite[cap.~1]{gilberto}. Nas Seções~\ref{sec:splines} e~\ref{sec:psplines}, confere-se mais flexibilidade ao modelo por meio de regressões não paramétricas baseadas em splines. Por fim, na Seção~\ref{sec:maest}, apresentam-se os modelos aditivos estruturados, que generalizam os modelos estudados anteriormente. As Seções~\ref{sec:splines} a~\ref{sec:maest} seguem Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}.
+Neste capítulo, será feita uma revisão bibliográfica de modelos de regressão fundamentais. A Seção~\ref{sec:rls} inicia esse estudo com a regressão linear simples, conforme Bussab e Morettin (2009)~\cite[cap.~15 e 16]{bussab}, que servirá de referência para a introdução de modelos mais complexos. Nessa seção, abordam-se também, brevemente, conceitos de diagnóstico, com base em Paula (2025)~\cite[cap.~1]{gilberto}. Nas Seções~\ref{sec:splines} e~\ref{sec:psplines}, confere-se mais flexibilidade ao modelo por meio de regressões não paramétricas baseadas em splines. Por fim, na Seção~\ref{sec:maest}, apresentam-se os modelos aditivos estruturados, que generalizam os modelos estudados anteriormente. As Seções~\ref{sec:splines} a~\ref{sec:maest} seguem Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}.
 
 \section{Regressão Linear Simples}\label{sec:rls}
 
@@ -32,6 +32,7 @@ Vê-se, portanto, que o componente sistemático é descrito por uma reta, e a va
 
 \subsection{Suposições do modelo}
 
+% TODO: saber responder quais propriedades e porque.
 Para que os estimadores de $\alpha$ e $\beta$ tenham boas propriedades estatísticas, torna-se necessário estabelecer hipóteses adicionais sobre o comportamento do termo de erro $\varepsilon_i$ e sobre a variável explicativa $X$. Assume-se, inicialmente, que a variável explicativa é tratada como dada no processo de estimação. No que se refere ao termo de erro, seguindo Bussab e Morettin (2009)~\cite[cap.~16]{bussab}, supõe-se que:
 \begin{enumerate}
     \item[(S1)] \emph{Média nula}: $\mathbb{E}[\varepsilon_i \mid X_i] = 0$, $i = 1, \dots, n$;
@@ -166,7 +167,7 @@ o qual mede a proporção da variabilidade total de $Y$ explicada pelo modelo aj
 
 \subsection{Diagnóstico}\label{sec:diagnostico}
 
-% TODO: escrever a subseção de diagnóstico, com base em Paula (2023), cap. 1
+% TODO: escrever a subseção de diagnóstico, com base em Paula (2025), cap. 1
 % (promessa feita na introdução do capítulo).
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -208,7 +209,7 @@ Seguindo a construção de Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}, consi
     em que $\gamma_0, \dots, \gamma_l$ são parâmetros desconhecidos, $s(x) = \gamma_0 + \gamma_1 x + \cdots + \gamma_l x^l$ é a curva de regressão e $\varepsilon_i$ é o termo de erro aleatório associado à observação $i$.
 \end{definicao}
 
-Para $l = 1$, recupera-se o modelo~\eqref{eq:modelo_linear}. O aumento no número de parâmetros e a escolha do grau conferem maior flexibilidade em relação ao modelo linear simples. Ainda assim, polinômios globais frequentemente se mostram insuficientes para descrever relações mais complexas, podendo apresentar oscilações indesejáveis e dificuldade em capturar características locais da função, mesmo para graus elevados.
+Para $l = 1$, recupera-se o modelo~\eqref{eq:modelo_linear}. O aumento no número de parâmetros confere maior flexibilidade em relação ao modelo linear simples. Ainda assim, polinômios globais frequentemente se mostram insuficientes para descrever relações mais complexas, podendo apresentar oscilações indesejáveis e dificuldade em capturar características locais da função, mesmo para graus elevados.
 
 Uma alternativa consiste em dividir o domínio da variável explicativa em $m-1$ intervalos e ajustar um polinômio em cada um deles por mínimos quadrados. Embora essa estratégia possa melhorar o ajuste, os polinômios obtidos em intervalos adjacentes não necessariamente coincidem nas extremidades, podendo gerar descontinuidades na função estimada.
 
