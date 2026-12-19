@@ -42,6 +42,10 @@ body{
 .lg{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--ink);
   background:rgba(255,255,255,.82); border:1px solid var(--line); border-radius:999px; padding:3px 10px}
 .lg i{width:16px; height:3px; border-radius:2px; display:inline-block}
+.lg .aic{margin-left:4px; padding-left:8px; border-left:1px solid var(--line); font-variant-numeric:tabular-nums; color:var(--muted, #5B6475)}
+.lg .aic small{margin-left:6px; font-size:11px; opacity:.8}
+.lg .aic.best{color:var(--accent); font-weight:600}
+.lg .aic.best::before{content:"★ "}
 
 /* dica */
 #hint{position:fixed; left:50%; bottom:12px; transform:translateX(-50%); z-index:4;

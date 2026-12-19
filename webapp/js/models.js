@@ -62,6 +62,7 @@
   // ---------- classe mãe ----------
   function fit(model, points) {
     model.fitted = false; model.gamma = null;
+    model.gl = null; model.sqres = null; model.aic = null;
     const n = points.length;
     if (n < 2) return;
     const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
@@ -71,12 +72,50 @@
     const d = model._d;
     const B = new Array(n);
     for (let i = 0; i < n; i++) B[i] = model._basisRow(xs[i]);
-    const A = BtB(B, d);
+    const BB = BtB(B, d);
+    const A = BB.map((r) => Float64Array.from(r));
     const K = model._penalty(d);
     if (K) for (let i = 0; i < d; i++) for (let j = 0; j < d; j++) A[i][j] += K[i][j];
     const g = solve(A, Bty(B, ys, d));
     if (!g) return; // guard de posto
     model.gamma = g; model.fitted = true;
+    criteria(model, A, BB, B, ys, K);
+  }
+
+  // Graus de liberdade efetivos gl = tr(H), com H = B(BᵀB + λK)⁻¹Bᵀ, e AIC
+  // (eq. 2.23 da monografia): AIC = n log(SQRes/n) + 2 gl, sob erros normais.
+  // Pela invariância cíclica do traço, tr(H) = tr((BᵀB + λK)⁻¹ BᵀB): basta
+  // resolver A x = (coluna j de BᵀB) e somar a j-ésima entrada de cada solução.
+  // Sem penalização, gl = d (número de colunas de B).
+  function criteria(model, A, BB, B, ys, K) {
+    const n = ys.length, d = model._d;
+    let gl = d;
+    if (K) {
+      gl = 0;
+      for (let j = 0; j < d; j++) {
+        const col = new Float64Array(d);
+        for (let i = 0; i < d; i++) col[i] = BB[i][j];
+        const x = solve(A, col);
+        if (!x) { gl = NaN; break; }
+        gl += x[j];
+      }
+    }
+    let sqres = 0, mean = 0;
+    for (const v of ys) mean += v;
+    mean /= n;
+    let sqt = 0;
+    for (let i = 0; i < n; i++) {
+      let yhat = 0; const row = B[i];
+      for (let k = 0; k < d; k++) yhat += model.gamma[k] * row[k];
+      sqres += (ys[i] - yhat) * (ys[i] - yhat);
+      sqt += (ys[i] - mean) * (ys[i] - mean);
+    }
+    model.gl = gl; model.sqres = sqres;
+    // AIC indefinido se o ajuste é (quase) perfeito (log → −∞) ou se
+    // não sobram graus de liberdade (n ≤ gl).
+    const perfect = !(sqres > 1e-12 * (sqt || 1));
+    model.aic = (isFinite(gl) && n > gl + 1e-9 && !perfect)
+      ? n * Math.log(sqres / n) + 2 * gl : null;
   }
 
   function predict(model, x) {
@@ -200,7 +239,7 @@
         { attr: "degree", label: "Degree", min: 0, max: 3, step: 1, type: "int" },
         { attr: "nKnots", label: "Knots", min: 2, max: 30, step: 1, type: "int" },
         { attr: "alpha", label: "Penalty λ", type: "values",
-          values: [0, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1] },
+          values: [0, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1, 10, 100, 1e3, 1e4] },
         { attr: "r", label: "Difference order r", min: 1, max: 3, step: 1, type: "int" },
       ],
       _prepare(xs) {
