@@ -6,9 +6,9 @@
 
 ## O que você encontrará neste repositório?
 
-Aplicação interativa desenvolvida no projeto de iniciação científica de **Gustavo Valencio Tofolo**, orientado pelo
+Aplicação interativa desenvolvida no Trabalho de Conclusão de Curso (Bacharelado em Matemática Aplicada e Computacional, IME-USP) de **Gustavo Valencio Tofolo**, orientado pelo
 **Prof. Dr. Francisco Felipe de Queiroz** (Departamento de Matemática Aplicada, IME-USP), com bolsa do Programa
-Unificado de Bolsas (PUB). Esta versão acompanha o relatório parcial de **2026**.
+Unificado de Bolsas (PUB). Esta versão acompanha a **monografia final** (2026), em `relatorio/monografia/`.
 
 A ideia é tornar tangíveis os modelos de regressão estudados: você clica na tela para criar uma nuvem de pontos e vê,
 em tempo real, como cada modelo se ajusta a ela e como seus parâmetros mudam a curva.
@@ -19,10 +19,10 @@ Modelos implementados a partir dos fundamentos, todos como casos particulares de
 - **Polinomial** — grau de 1 a 4;
 - **B-spline** — grau e número de nós ajustáveis, com opção de ver as funções base $B_j$ e as contribuições
   $\hat\gamma_j B_j$;
-- **P-spline** — B-spline com penalização por diferenças (α e ordem $r$ ajustáveis).
+- **P-spline** — B-spline com penalização por diferenças (peso λ, chamado α na versão desktop, e ordem $r$ ajustáveis).
 
 As implementações foram validadas contra `numpy.polyfit` e `scipy.interpolate`, com diferenças da ordem da precisão de
-máquina (detalhes no relatório).
+máquina. Na versão web, o AIC e os graus de liberdade efetivos foram conferidos contra a matriz chapéu calculada com NumPy (detalhes na monografia).
 
 ### Versão web (sem instalar)
 
@@ -33,6 +33,7 @@ versão desktop e acrescenta:
 
 - **plano cartesiano** com grid, **zoom** e **pan** (estilo GeoGebra) e um botão para **enquadrar aos dados**;
 - **R²** da RLS em tempo real, com farol (verde / amarelo / vermelho);
+- **AIC** e graus de liberdade efetivos de cada modelo na legenda, com destaque para o menor AIC (também no PDF);
 - **exportação de PDF** e um botão de **ajuda** com explicações de cada modelo;
 - **dois idiomas**, português e inglês, com troca pelo seletor no topo;
 - uma **caixa de sugestões** que chega direto no e-mail do autor;
@@ -44,8 +45,9 @@ Publicada no **GitHub Pages**; cada push na `main` republica automaticamente (vi
 ### Estrutura
 
 ```
-├── Relatório Parcial 2°Sem - Entrega.pdf   # relatório: fundamentação teórica, metodologia e resultados
-├── relatorio/monografia/                   # monografia final do TCC (LaTeX + main.pdf)
+├── relatorio/monografia/   # monografia final do TCC (LaTeX + main.pdf)
+├── relatorio/Relatório Parcial 2°Sem - Entrega.pdf
+├── dados/              # dados da aplicação (desnutrição infantil na Zâmbia, de Fahrmeir et al.) e scripts da busca do AIC
 ├── app/              # versão desktop (PyGame)
     ├── main.py        # ponto de entrada (janela, eventos e desenho)
     ├── models.py      # modelos de regressão (classe-mãe + RLS, polinomial, B-spline, P-spline)
@@ -63,7 +65,7 @@ Publicada no **GitHub Pages**; cada push na `main` republica automaticamente (vi
 
 ### Ferramentas
 
-Python 3, NumPy, PyGame e Matplotlib (só para o PDF de saída). SciPy foi usado apenas na validação.
+Versão desktop: Python 3, NumPy, PyGame e Matplotlib (só para o PDF de saída). Versão web: JavaScript puro e jsPDF. SciPy foi usado apenas na validação.
 
 ### Como usar
 
@@ -85,16 +87,16 @@ O CSV deve ter duas colunas numéricas (x, y); os dados são reescalados para ca
 
 ### Licença
 
-Ainda sem licença definida; a intenção, descrita no relatório, é disponibilizar a ferramenta como software livre sob a
+Ainda sem licença definida; a intenção, descrita na monografia, é disponibilizar a ferramenta como software livre sob a
 licença MIT.
 
 ---
 
 ## What will you find in this repository?
 
-An interactive application built in the undergraduate research project of **Gustavo Valencio Tofolo**, advised by
+An interactive application built in the undergraduate thesis (TCC, B.Sc. in Applied and Computational Mathematics, IME-USP) of **Gustavo Valencio Tofolo**, advised by
 **Prof. Dr. Francisco Felipe de Queiroz** (Department of Applied Mathematics, IME-USP), funded by USP's Programa
-Unificado de Bolsas (PUB). This version goes with the **2026** partial report (in Portuguese).
+Unificado de Bolsas (PUB). This version goes with the **final thesis** (2026, in Portuguese), in `relatorio/monografia/`.
 
 The goal is to make the studied regression models tangible: you click on the screen to build a point cloud and watch,
 in real time, how each model fits it and how its parameters change the curve.
@@ -105,10 +107,10 @@ Models implemented from first principles, all as special cases of a **structured
 - **Polynomial** — degree 1 to 4;
 - **B-spline** — adjustable degree and number of knots, with the option to show the basis functions $B_j$ and the
   contributions $\hat\gamma_j B_j$;
-- **P-spline** — B-spline with a difference penalty (adjustable α and order $r$).
+- **P-spline** — B-spline with a difference penalty (adjustable weight λ, called α in the desktop version, and order $r$).
 
 The implementations were validated against `numpy.polyfit` and `scipy.interpolate`, with differences on the order of
-machine precision (details in the report).
+machine precision. In the web version, the AIC and the effective degrees of freedom were checked against the hat matrix computed with NumPy (details in the thesis).
 
 ### Web version (no install)
 
@@ -119,6 +121,7 @@ version and adds:
 
 - a **Cartesian plane** with grid, **zoom** and **pan** (GeoGebra-style) and a **fit-to-data** button;
 - **R²** for the line in real time, with a traffic light (green / yellow / red);
+- **AIC** and effective degrees of freedom of each model in the legend, highlighting the lowest AIC (also in the PDF);
 - **PDF export** and a **help** button explaining each model;
 - **two languages**, Portuguese and English, switchable from the top toolbar;
 - a **suggestion box** that reaches the author's inbox;
@@ -130,8 +133,9 @@ Deployed on **GitHub Pages**; every push to `main` redeploys automatically (via 
 ### Structure
 
 ```
-├── Relatório Parcial 2°Sem - Entrega.pdf   # report: theory, methodology and results
-├── relatorio/monografia/                   # final thesis (LaTeX + main.pdf, in Portuguese)
+├── relatorio/monografia/   # final thesis (LaTeX + main.pdf, in Portuguese)
+├── relatorio/Relatório Parcial 2°Sem - Entrega.pdf
+├── dados/              # application data (child malnutrition in Zambia, from Fahrmeir et al.) and AIC search scripts
 ├── app/              # desktop version (PyGame)
     ├── main.py        # entry point (window, events and drawing)
     ├── models.py      # regression models (base class + RLS, polynomial, B-spline, P-spline)
@@ -149,7 +153,7 @@ Deployed on **GitHub Pages**; every push to `main` redeploys automatically (via 
 
 ### Tools
 
-Python 3, NumPy, PyGame and Matplotlib (only for the output PDF). SciPy was used only for validation.
+Desktop version: Python 3, NumPy, PyGame and Matplotlib (only for the output PDF). Web version: plain JavaScript and jsPDF. SciPy was used only for validation.
 
 ### How to use
 
@@ -171,5 +175,5 @@ The CSV must have two numeric columns (x, y); the data is rescaled to fit the sc
 
 ### License
 
-No license defined yet; as stated in the report, the plan is to release the tool as free software under the MIT
+No license defined yet; as stated in the thesis, the plan is to release the tool as free software under the MIT
 license.

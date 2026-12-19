@@ -1,8 +1,8 @@
 # app — ferramenta visual de regressão
 
 Aplicação em PyGame para inserir/manipular pontos e visualizar, em tempo real,
-o ajuste de modelos de regressão. Materializa a fundamentação do Relatório
-Parcial (em especial a formulação de Modelos Aditivos Estruturados, seção 3.5).
+o ajuste de modelos de regressão. Materializa a fundamentação da monografia
+(em especial a formulação de Modelos Aditivos Estruturados, Seção 2.4).
 
 ## Como rodar
 
@@ -63,7 +63,7 @@ pontos.
   RLS é o caso `K = 0` com base `[1, x]`; o Polinomial, `K = 0` com base de
   Vandermonde `[1, x, …, xˡ]`; o B-spline, `K = 0` com base de Cox–de Boor
   (`d = m + l − 1` funções de suporte local); o P-spline é o B-spline com
-  `K = α·DᵣᵀDᵣ` (penalização por diferenças). É a tradução direta da seção 3.5.
+  `K = α·DᵣᵀDᵣ` (penalização por diferenças). É a tradução direta da Seção 2.4 da monografia.
 - **Controles declarativos.** O modelo expõe seus parâmetros via `param_specs()`
   (lista de `ParamSpec`, sem conhecer o pygame) e o painel constrói o widget
   (`Slider`/`Toggle`). Os toggles genéricos (ligar/desligar, clipar domínio)
@@ -79,5 +79,3 @@ pontos.
 - **Painel embutido, não janela do SO.** O pygame mainline instalado não expõe
   o caminho limpo para uma segunda janela com a API de `Surface`; o painel é
   desenhado sobre a janela principal e fechá-lo não encerra a aplicação.
-- **Controles específicos por modelo** virão de `model.param_specs()`
-  (UI-agnóstico). Hoje a RLS só tem o on/off genérico (linha 0).
