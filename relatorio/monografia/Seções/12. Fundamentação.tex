@@ -543,6 +543,8 @@ Como a última parcela é constante para modelos ajustados aos mesmos dados, ela
     \text{AIC} = n\log\frac{\text{SQRes}}{n} + 2\,\text{gl}.
     \label{eq:aic}
 \end{equation}
+% TODO: retomar a discussão sobre contar ou não \sigma^2 no gl (Fahrmeir usa
+% 2(gl+1)). Não altera a comparação, mas desloca o AIC de todos os modelos em 2.
 
 Ressalta-se que $\text{gl}$ não corresponde, em geral, ao número de parâmetros do modelo. Nos modelos sem penalização, os dois coincidem com o número de colunas de $\mathbf{B}$, isto é, $2$ na regressão linear simples, $l+1$ na regressão polinomial e $d$ nos B-splines. Nos P-splines, entretanto, a penalização restringe os coeficientes, e contar todos os $d$ coeficientes superestimaria a complexidade do ajuste. Para tratar todos os casos de forma unificada, observa-se que, por~\eqref{eq:gamma_hat_geral}, os valores ajustados podem ser escritos como $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$, em que
 \begin{equation}

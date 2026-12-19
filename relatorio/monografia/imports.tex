@@ -1,6 +1,6 @@
 \usepackage[a4paper, total={7in, 10in}, headheight=15pt]{geometry}
 \usepackage[utf8]{inputenc}
-\usepackage[brazil]{babel}
+\usepackage[brazilian]{babel}
 \usepackage{indentfirst}
 \usepackage{graphicx}
 
@@ -16,6 +16,7 @@
 \DeclareFieldFormat[article]{date}{#1}     % ano dos artigos sem negrito
 \DeclareFieldFormat[article]{volume}{#1}   % volume dos artigos sem itálico
 \renewcommand*{\labelnamepunct}{\addperiod\space}       % ponto entre autor e título
+\DeclareFieldFormat[online]{title}{#1\addperiod}   % ponto entre título e URL
 \setcounter{biburlnumpenalty}{9000}                    % permite quebrar URLs longas
 \setcounter{biburllcpenalty}{9000}
 \setcounter{biburlucpenalty}{9000}

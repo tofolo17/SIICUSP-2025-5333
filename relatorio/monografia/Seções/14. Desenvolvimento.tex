@@ -65,7 +65,7 @@ No modelo de B-splines, dois controles atuam sobre a base: o grau das funções 
     \label{fig:param_bspline}
 \end{figure}
 
-O modelo de P-splines acrescenta aos controles o peso da penalização $\alpha$ (o $\lambda$ da Seção~\ref{sec:maest}) e a ordem da diferença $r$. A Figura~\ref{fig:param_pspline} reúne quatro configurações distintas. A ideia é empregar muitos nós e deixar $\alpha$ controlar a suavidade: com $\alpha = 0$ recupera-se o B-spline, que pode sobreajustar, e valores maiores de $\alpha$ suavizam mais o ajuste. O controle de $\alpha$ usa uma escala discreta em potências de dez, pois seu efeito se dá em ordens de grandeza, e uma escala linear ocultaria a transição.
+O modelo de P-splines acrescenta aos controles o peso da penalização $\alpha$ (o $\lambda$ de~\eqref{eq:sqp}) e a ordem da diferença $r$. A Figura~\ref{fig:param_pspline} reúne quatro configurações distintas. A ideia é empregar muitos nós e deixar $\alpha$ controlar a suavidade: com $\alpha = 0$ recupera-se o B-spline, que pode sobreajustar, e valores maiores de $\alpha$ suavizam mais o ajuste. O controle de $\alpha$ usa uma escala discreta em potências de dez, pois seu efeito se dá em ordens de grandeza, e uma escala linear ocultaria a transição.
 
 \begin{figure}[h!]
     \centering
@@ -85,7 +85,7 @@ A Figura~\ref{fig:bases_app} mostra as duas opções ativas simultaneamente.
     \label{fig:bases_app}
 \end{figure}
 
-A ferramenta também gera, por um botão de exportação, um relatório em PDF que documenta a simulação. Nele constam um gráfico da configuração e, para cada modelo, sua equação, seus parâmetros, os coeficientes estimados e o coeficiente de determinação $R^2$. Cabe uma ressalva sobre esse último: como modelos mais flexíveis tendem a apresentar $R^2$ mais alto, ainda que sobreajustem os dados, ele não deve ser tomado como critério de melhor modelo. Sua presença ilustra apenas o tipo de métrica que pode compor a saída, e outras medidas podem ser incorporadas com alterações simples no código, como o critério de informação de Akaike, incorporado à versão web (Seção~\ref{sec:versao_web}).
+A ferramenta também gera, por um botão de exportação, um relatório em PDF que documenta a simulação. Nele constam um gráfico da configuração e, para cada modelo, sua equação, seus parâmetros, os coeficientes estimados e o coeficiente de determinação $R^2$. Cabe uma ressalva sobre esse último: como modelos mais flexíveis tendem a apresentar $R^2$ mais alto, ainda que sobreajustem os dados, ele não deve ser tomado como critério de melhor modelo. Sua presença ilustra apenas o tipo de métrica que pode compor a saída, e outras medidas podem ser incorporadas com alterações simples no código, como o critério de informação de Akaike, já presente na versão web (Seção~\ref{sec:versao_web}).
 
 \clearpage
 
@@ -123,7 +123,7 @@ Seguindo o procedimento descrito na Seção~\ref{sec:validacao_metodo}, os ajust
     \begin{tabular}{llll}
         \hline
         Implementação     & Referência                                   & Local                   & Web                     \\ \hline
-        RLS               & \texttt{numpy.polyfit}                       & $1{,}7 \times 10^{-16}$ & $2{,}9 \times 10^{-16}$ \\
+        Reta               & \texttt{numpy.polyfit}                       & $1{,}7 \times 10^{-16}$ & $2{,}9 \times 10^{-16}$ \\
         Polinomial        & \texttt{numpy.polyfit}                       & $1{,}3 \times 10^{-13}$ & $1{,}4 \times 10^{-13}$ \\
         B-spline (base)   & \texttt{scipy.interpolate.BSpline}           & $2{,}2 \times 10^{-16}$ & $2{,}2 \times 10^{-16}$ \\
         B-spline (ajuste) & \texttt{scipy.interpolate.make\_lsq\_spline} & $6{,}8 \times 10^{-15}$ & $1{,}7 \times 10^{-15}$ \\
