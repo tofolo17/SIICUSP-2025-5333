@@ -85,7 +85,7 @@ A Figura~\ref{fig:bases_app} mostra as duas opções ativas simultaneamente.
     \label{fig:bases_app}
 \end{figure}
 
-A ferramenta também gera, por um botão de exportação, um relatório em PDF que documenta a simulação. Nele constam um gráfico da configuração e, para cada modelo, sua equação, seus parâmetros, os coeficientes estimados e o coeficiente de determinação $R^2$. Cabe uma ressalva sobre esse último: como modelos mais flexíveis tendem a apresentar $R^2$ mais alto, ainda que sobreajustem os dados, ele não deve ser tomado como critério de melhor modelo. Sua presença ilustra apenas o tipo de métrica que pode compor a saída, e outras medidas podem ser incorporadas com alterações simples no código.
+A ferramenta também gera, por um botão de exportação, um relatório em PDF que documenta a simulação. Nele constam um gráfico da configuração e, para cada modelo, sua equação, seus parâmetros, os coeficientes estimados e o coeficiente de determinação $R^2$. Cabe uma ressalva sobre esse último: como modelos mais flexíveis tendem a apresentar $R^2$ mais alto, ainda que sobreajustem os dados, ele não deve ser tomado como critério de melhor modelo. Sua presença ilustra apenas o tipo de métrica que pode compor a saída, e outras medidas podem ser incorporadas com alterações simples no código, como o critério de informação de Akaike, incorporado à versão web (Seção~\ref{sec:versao_web}).
 
 \clearpage
 
@@ -107,11 +107,13 @@ Diferentemente da Figura~\ref{fig:csv}, em que os dados importados são reescala
 
 A interação foi adaptada às telas sensíveis ao toque: tocar em uma área vazia adiciona um ponto, arrastá-lo o reposiciona e um toque duplo o remove. Arrastar o fundo desloca a visualização, o movimento de pinça a aproxima ou afasta, e um botão reenquadra a vista sobre os dados. No computador, os mesmos comandos são feitos com o mouse, como na versão local. A interface pode ser alternada entre português e inglês por um botão no topo, e uma seção de ajuda descreve cada modelo e seus parâmetros.
 
+A versão web acrescenta, ainda, um recurso de comparação entre modelos baseado no critério de informação de Akaike (Seção~\ref{sec:avaliacao}). Um marcador no topo do painel de controle, desligado por padrão, exibe na legenda, ao lado de cada modelo ativo, o valor do AIC, calculado por~\eqref{eq:aic}, e o número efetivo de graus de liberdade, $\text{gl} = \text{tr}(\mathbf{H})$. O modelo de menor AIC é destacado, e esses valores são atualizados a cada alteração dos pontos ou dos parâmetros. Os mesmos valores passam a constar do relatório em PDF. Ressalta-se que o destaque indica apenas o melhor modelo entre as configurações ativas naquele momento. Como o AIC depende dos parâmetros escolhidos, como o grau, o número de nós e a penalização, é necessário explorar os controles do painel para encontrar modelos ainda mais adequados segundo esse critério.
+
 Quanto à hospedagem, a aplicação é publicada pelo GitHub Pages, serviço gratuito de hospedagem de páginas estáticas, sob o endereço \texttt{tofolo17.github.io/SIICUSP-2025-5333}. A publicação é automatizada: a cada atualização do repositório, um fluxo do GitHub Actions disponibiliza a nova versão, sem etapas manuais. Para acompanhar o uso da ferramenta, foram incorporados dois serviços externos. O primeiro, Web3Forms, viabiliza uma caixa de sugestões cujas mensagens são encaminhadas por e-mail ao autor. O segundo, GoatCounter, registra os acessos de forma agregada, com informações como data, país de origem e tipo de dispositivo. Desde a apresentação na etapa internacional do SIICUSP, já foram registrados acessos à versão web e recebidos retornos construtivos de usuários.
 
 \section{Validação}\label{sec:validacao}
 
-Seguindo o procedimento descrito na Seção~\ref{sec:validacao_metodo}, os ajustes das duas versões foram confrontados com os de bibliotecas consolidadas. A Tabela~\ref{tab:validacao} resume as diferenças máximas encontradas. Todas situam-se na ordem da precisão numérica de máquina, inferiores a $10^{-12}$, o que indica que a construção a partir dos fundamentos reproduz fielmente os métodos de referência e que as duas versões produzem os mesmos ajustes.
+Seguindo o procedimento descrito na Seção~\ref{sec:validacao_metodo}, os ajustes das duas versões foram confrontados com os de bibliotecas consolidadas. A Tabela~\ref{tab:validacao} resume as diferenças máximas encontradas. Todas situam-se na ordem da precisão numérica de máquina. As dos ajustes são inferiores a $10^{-12}$, e as dos graus de liberdade e do AIC, este com valores da ordem de centenas, inferiores a $10^{-10}$. Isso indica que a construção a partir dos fundamentos reproduz fielmente os métodos de referência e que as duas versões produzem os mesmos ajustes.
 
 \begin{table}[h!]
     \centering
@@ -125,7 +127,8 @@ Seguindo o procedimento descrito na Seção~\ref{sec:validacao_metodo}, os ajust
         Polinomial        & \texttt{numpy.polyfit}                       & $1{,}3 \times 10^{-13}$ & $1{,}4 \times 10^{-13}$ \\
         B-spline (base)   & \texttt{scipy.interpolate.BSpline}           & $2{,}2 \times 10^{-16}$ & $2{,}2 \times 10^{-16}$ \\
         B-spline (ajuste) & \texttt{scipy.interpolate.make\_lsq\_spline} & $6{,}8 \times 10^{-15}$ & $1{,}7 \times 10^{-15}$ \\
-        P-spline (ajuste) & base do \texttt{scipy} com penalização       & $5{,}6 \times 10^{-16}$ & $1{,}0 \times 10^{-15}$ \\ \hline
+        P-spline (ajuste) & base do \texttt{scipy} com penalização       & $5{,}6 \times 10^{-16}$ & $1{,}0 \times 10^{-15}$ \\
+        gl e AIC          & matriz chapéu explícita (\texttt{numpy})     & ---                     & $4{,}0 \times 10^{-11}$ \\ \hline
     \end{tabular}
 \end{table}
 

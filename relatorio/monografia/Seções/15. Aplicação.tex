@@ -1,3 +1,46 @@
 \chapter{Aplicação}\label{cap:aplicacao}
 
+Neste capítulo, a ferramenta é aplicada a um conjunto de dados reais, com o objetivo de ilustrar o seu uso na comparação de modelos por meio do critério de informação de Akaike, apresentado na Seção~\ref{sec:avaliacao}.
+
+\section{Dados}\label{sec:aplicacao_dados}
+
+Os dados referem-se à desnutrição infantil na Zâmbia e são disponibilizados por Fahrmeir et al. (2013)~\cite{fahrmeir}. Como variável resposta, considera-se um escore padronizado (Z-score) de desnutrição crônica, que compara a altura de cada criança com a de uma população de referência, de modo que valores mais baixos indicam maior desnutrição. Como covariável, considera-se a idade da criança, em meses, entre 0 e 59. A análise restringe-se a um único distrito, identificado pelo código 89, com $n = 121$ crianças, o que torna a apresentação gráfica mais clara.
+
+\section{Procedimento}\label{sec:aplicacao_procedimento}
+
+Os dados foram organizados em um arquivo CSV com duas colunas, a idade e o Z-score, e importados na versão web da ferramenta (Seção~\ref{sec:versao_web}). Os quatro modelos foram ativados simultaneamente, assim como o marcador de AIC, e os parâmetros de cada modelo foram então explorados nos painéis de controle, em busca da configuração de menor AIC. Nos modelos baseados em splines, fixou-se o grau 3, correspondente aos splines cúbicos. No modelo polinomial, consideraram-se os graus de 1 a 4. No B-spline, variou-se o número de nós de 2 a 20. No P-spline, fixaram-se 20 nós e variaram-se a penalização $\lambda$ e a ordem $r$ da diferença. Para garantir que nenhuma configuração fosse omitida, os mesmos cálculos foram repetidos, com os próprios módulos da versão web, para todas essas combinações de parâmetros.
+
+\section{Resultados}\label{sec:aplicacao_resultados}
+
+A Tabela~\ref{tab:aplicacao} reúne, para cada modelo, a configuração de menor AIC, com o respectivo número efetivo de graus de liberdade. A Figura~\ref{fig:aplicacao} mostra os quatro ajustes na ferramenta, com os valores do critério exibidos na legenda.
+
+\begin{table}[h!]
+    \centering
+    \caption[Comparação dos modelos pelo AIC]{Configuração de menor AIC de cada modelo, para o distrito 89 ($n = 121$).}
+    \label{tab:aplicacao}
+    \begin{tabular}{llcc}
+        \hline
+        Modelo     & Configuração                              & gl    & AIC      \\ \hline
+        Reta       & ---                                       & $2{,}0$ & $40{,}4$ \\
+        Polinomial & grau 2                                    & $3{,}0$ & $34{,}9$ \\
+        B-spline   & grau 3, 5 nós                             & $7{,}0$ & $30{,}1$ \\
+        P-spline   & grau 3, 20 nós, $\lambda = 10$, $r = 3$   & $7{,}3$ & $30{,}3$ \\ \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Imagens/fig15.png}
+    \caption[Aplicação aos dados de desnutrição infantil]{Z-score em função da idade com os ajustes da Tabela~\ref{tab:aplicacao} e os valores de AIC.}
+    \label{fig:aplicacao}
+\end{figure}
+
+\section{Discussão}\label{sec:aplicacao_discussao}
+
+Os dois modelos paramétricos apresentam os maiores valores de AIC. A reta descreve apenas uma tendência geral de queda do escore com a idade, e o polinômio de grau 2, embora a melhore, também não acompanha o padrão sugerido pelos dados, que consiste em uma queda acentuada aproximadamente entre os 5 e os 20 meses, seguida de estabilização. O aumento do grau não resolve essa limitação.
+
+Os modelos baseados em splines capturam esse padrão e apresentam valores de AIC bem inferiores aos dos modelos paramétricos. Entre eles, os resultados praticamente coincidem: os valores de AIC diferem em apenas $0{,}2$, os números efetivos de graus de liberdade são próximos e as curvas se sobrepõem em quase todo o domínio. A diferença está no modo como cada modelo chega a esse ajuste. No B-spline, a suavidade depende da escolha do número de nós, e o critério é sensível a ela, passando de $30{,}1$ com 5 nós para $31{,}1$ com 4 nós e $32{,}6$ com 8 nós. No P-spline, emprega-se um número elevado de nós, e é a penalização que controla a suavidade, de modo que um ajuste equivalente é obtido sem a necessidade de escolher cuidadosamente os nós, conforme discutido na Seção~\ref{sec:psplines}.
+
+Ressalta-se que o AIC compara apenas as configurações efetivamente exploradas, e uma diferença tão pequena quanto a observada entre os dois splines não permite preferir um deles. O critério constitui, portanto, um apoio à escolha do modelo.
+
 \cleardoublepage
