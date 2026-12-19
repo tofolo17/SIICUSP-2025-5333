@@ -14,15 +14,15 @@ Tem-se então que a arquitetura traduz diretamente a afirmação de que os model
 
 \subsection{Versão local}
 
-Adotou-se a linguagem Python para o desenvolvimento local, pela ampla adoção em ciência de dados e análise estatística, pela sintaxe acessível e pela familiaridade prévia com a linguagem. As operações numéricas, em especial a álgebra linear envolvida na estimação dos coeficientes, foram apoiadas pela biblioteca NumPy, enquanto a biblioteca SciPy foi empregada como referência na validação das implementações.
+Adotou-se a linguagem Python~\cite{python} para o desenvolvimento local, pela ampla adoção em ciência de dados e análise estatística, pela sintaxe acessível e pela familiaridade prévia com a linguagem. As operações numéricas, em especial a álgebra linear envolvida na estimação dos coeficientes, foram apoiadas pela biblioteca NumPy~\cite{numpy}, enquanto a biblioteca SciPy~\cite{scipy} foi empregada como referência na validação das implementações.
 
-A interface interativa foi construída com a biblioteca PyGame, um motor gráfico leve e de código aberto que oferece controle direto sobre o desenho em tela e sobre o ciclo de eventos. Diferentemente de bibliotecas de plotagem estática, que produzem gráficos não interativos, o PyGame mostrou-se adequado à construção de um painel dinâmico que responde em tempo real às ações do usuário.
+A interface interativa foi construída com a biblioteca PyGame~\cite{pygame}, um motor gráfico leve e de código aberto que oferece controle direto sobre o desenho em tela e sobre o ciclo de eventos. Diferentemente de bibliotecas de plotagem estática, que produzem gráficos não interativos, o PyGame mostrou-se adequado à construção de um painel dinâmico que responde em tempo real às ações do usuário.
 
-Para a geração de relatórios descritivos em PDF, utilizou-se a biblioteca matplotlib, e os diálogos de seleção de arquivos (importação de dados e salvamento de relatórios) foram providos pelo módulo tkinter, ambos de uso corrente no ecossistema Python.
+Para a geração de relatórios descritivos em PDF, utilizou-se a biblioteca matplotlib~\cite{matplotlib}, e os diálogos de seleção de arquivos (importação de dados e salvamento de relatórios) foram providos pelo módulo tkinter, da biblioteca padrão do Python, ambos de uso corrente nesse ecossistema.
 
 \subsection{Versão web}
 
-Para a versão web, adotou-se a linguagem JavaScript, nativa dos navegadores. Isso permite que a ferramenta seja executada em qualquer navegador, seja em computadores, \textit{tablets} ou celulares, sem instalação e sem servidor dedicado, o que a torna adequada à divulgação e ao uso público. Optou-se, ainda, por não empregar \textit{frameworks} nem bibliotecas numéricas. Na ausência do NumPy, a álgebra linear necessária à estimação dos coeficientes foi implementada diretamente, com a resolução das equações normais por eliminação de Gauss com pivoteamento parcial. A única dependência externa é a biblioteca jsPDF, que substitui o matplotlib na geração dos relatórios em PDF.
+Para a versão web, adotou-se a linguagem JavaScript~\cite{ecmascript}, nativa dos navegadores. Isso permite que a ferramenta seja executada em qualquer navegador, seja em computadores, \textit{tablets} ou celulares, sem instalação e sem servidor dedicado, o que a torna adequada à divulgação e ao uso público. Optou-se, ainda, por não empregar \textit{frameworks} nem bibliotecas numéricas. Na ausência do NumPy, a álgebra linear necessária à estimação dos coeficientes foi implementada diretamente, com a resolução das equações normais por eliminação de Gauss com pivoteamento parcial (ver Golub e Van Loan (2013)~\cite[cap.~3]{golub}). A única dependência externa é a biblioteca jsPDF~\cite{jspdf}, que substitui o matplotlib na geração dos relatórios em PDF.
 
 \section{Dados de entrada}\label{sec:dados}
 

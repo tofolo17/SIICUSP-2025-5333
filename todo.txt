@@ -1,12 +1,9 @@
 Monografia
-- Revisão Pessoal
 - Revisão Francisco
+    - Aplicação
 
-- Dedicatória
 - Agradecimentos
 - Epígrafe
-- Uso de IA
-- Apêndice
 
 - Envio
 

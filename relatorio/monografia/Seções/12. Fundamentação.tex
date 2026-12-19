@@ -1,6 +1,6 @@
-\chapter{Modelos de Regressão Semiparamétricos}
+\chapter{Modelos de Regressão Semiparamétricos}\label{cap:fundamentacao}
 
-Neste capítulo, será feita uma revisão bibliográfica de modelos de regressão fundamentais. A Seção~\ref{sec:rls} inicia esse estudo com a regressão linear simples, conforme Bussab e Morettin (2009)~\cite[cap.~15 e 16]{bussab}, que servirá de referência para a introdução de modelos mais complexos. Nessa seção, abordam-se também, brevemente, conceitos de diagnóstico, com base em Paula (2025)~\cite[cap.~1]{gilberto}. Nas Seções~\ref{sec:splines} e~\ref{sec:psplines}, confere-se mais flexibilidade ao modelo por meio de regressões não paramétricas baseadas em splines. Por fim, na Seção~\ref{sec:maest}, apresentam-se os modelos aditivos estruturados, que generalizam os modelos estudados anteriormente. As Seções~\ref{sec:splines} a~\ref{sec:maest} seguem Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}.
+Neste capítulo, será feita uma revisão bibliográfica de modelos de regressão fundamentais. A Seção~\ref{sec:rls} inicia esse estudo com a regressão linear simples, conforme Bussab e Morettin (2009)~\cite[cap.~15 e 16]{bussab}, que servirá de referência para a introdução de modelos mais complexos. Nas Seções~\ref{sec:splines} e~\ref{sec:psplines}, confere-se mais flexibilidade ao modelo por meio de regressões não paramétricas baseadas em splines. Por fim, na Seção~\ref{sec:maest}, apresentam-se os modelos aditivos estruturados, que generalizam os modelos estudados anteriormente. As Seções~\ref{sec:splines} e~\ref{sec:psplines} seguem Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}, e a Seção~\ref{sec:psplines} apoia-se também no trabalho de Eilers e Marx (1996)~\cite{eilers}, que propuseram os splines penalizados. A Seção~\ref{sec:maest} baseia-se em Fahrmeir, Kneib e Lang (2004)~\cite{fahrmeir2004}, que introduziram os modelos aditivos estruturados. Nas Seções~\ref{sec:splines} e~\ref{sec:maest}, Wood (2017)~\cite{wood} é utilizado como referência complementar. A Seção~\ref{sec:avaliacao} apresenta o critério de informação de Akaike, utilizado na comparação dos modelos, com base em Paula (2025)~\cite[cap.~12]{gilberto} e Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}.
 
 \section{Regressão Linear Simples}\label{sec:rls}
 
@@ -11,7 +11,7 @@ A escolha mais simples consiste em assumir que a curva de regressão pertence à
     s(x) = \alpha + \beta x.
 \]
 
-As observações individuais podem não coincidir exatamente com o comportamento médio descrito por $s(x)$, havendo um componente aleatório associado ao fenômeno em estudo. De forma geral, conforme Bussab e Morettin (2009)~\cite[cap.~15]{bussab}, pode-se decompor uma observação como
+As observações individuais podem não coincidir exatamente com o comportamento médio descrito por $s(x)$, havendo um componente aleatório associado ao fenômeno em estudo. De forma geral, pode-se decompor uma observação como
 \[
     \text{observação} = \text{parte sistemática} + \text{parte aleatória}.
 \]
@@ -30,21 +30,22 @@ Define-se então o modelo de regressão linear simples.
 
 Vê-se, portanto, que o componente sistemático é descrito por uma reta, e a variabilidade remanescente é incorporada ao termo de erro.
 
-\subsection{Suposições do modelo}
+\subsection{Suposições do modelo}\label{sec:suposicoes}
 
 % TODO: saber responder quais propriedades e porque.
 Para que os estimadores de $\alpha$ e $\beta$ tenham boas propriedades estatísticas, torna-se necessário estabelecer hipóteses adicionais sobre o comportamento do termo de erro $\varepsilon_i$ e sobre a variável explicativa $X$. Assume-se, inicialmente, que a variável explicativa é tratada como dada no processo de estimação. No que se refere ao termo de erro, seguindo Bussab e Morettin (2009)~\cite[cap.~16]{bussab}, supõe-se que:
 \begin{enumerate}
     \item[(S1)] \emph{Média nula}: $\mathbb{E}[\varepsilon_i \mid X_i] = 0$, $i = 1, \dots, n$;
     \item[(S2)] \emph{Homocedasticidade}: $\mathrm{Var}(\varepsilon_i \mid X_i) = \sigma^2$, $i = 1, \dots, n$, em que $\sigma^2 > 0$ é desconhecido;
-    \item[(S3)] \emph{Independência}: os erros $\varepsilon_1, \dots, \varepsilon_n$ são independentes entre si.
+    \item[(S3)] \emph{Independência}: os erros $\varepsilon_1, \dots, \varepsilon_n$ são independentes entre si;
+    \item[(S4)] \emph{Normalidade}: $\varepsilon_i \sim N(0, \sigma^2)$, $i = 1, \dots, n$.
 \end{enumerate}
 
 A suposição (S1) implica que
 \[
     \mathbb{E}[Y_i \mid X_i] = s(X_i),
 \]
-isto é, que a função $s(x)$ coincide com a média condicional da variável resposta. Já (S2) estabelece que a variância do termo de erro não depende de $X_i$.
+isto é, que a função $s(x)$ coincide com a média condicional da variável resposta. Já (S2) estabelece que a variância do termo de erro não depende de $X_i$. A suposição (S4) não é necessária para a estimação por mínimos quadrados nem para os resultados desta seção, mas é utilizada na Seção~\ref{sec:avaliacao}, para a especificação da verossimilhança.
 
 Tais hipóteses caracterizam o modelo linear clássico e serão adotadas ao longo desta seção. Extensões que relaxam essas condições, embora relevantes em diversos contextos, não serão consideradas no presente desenvolvimento.
 
@@ -165,15 +166,6 @@ Define-se o coeficiente de determinação por
 \end{equation}
 o qual mede a proporção da variabilidade total de $Y$ explicada pelo modelo ajustado. Por~\eqref{eq:decomposicao}, tem-se $0 \le R^2 \le 1$. O valor $R^2 = 1$ ocorre quando a reta ajustada passa por todos os pontos, isto é, quando todos os resíduos são nulos. Já $R^2 = 0$ ocorre quando $\hat{\beta} = 0$, caso em que a reta ajustada se reduz à média $\bar{y}$ e não explica nenhuma parcela da variação de $Y$.
 
-\subsection{Diagnóstico}\label{sec:diagnostico}
-
-% TODO: escrever a subseção de diagnóstico, com base em Paula (2025), cap. 1
-% (promessa feita na introdução do capítulo).
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-
-Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.
-
 %----------------------------------------------------------------------
 %----------------------------------------------------------------------
 %----------------------------------------------------------------------
@@ -197,7 +189,7 @@ Entre as diversas abordagens propostas na literatura, adotam-se neste trabalho o
 
 \subsection{Do polinômio global aos splines}
 
-Seguindo a construção de Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}, considera-se inicialmente o modelo de regressão polinomial.
+Considera-se inicialmente o modelo de regressão polinomial.
 
 \begin{definicao}\label{def:polinomial}
     Seja $(X_i, Y_i)$, $i = 1, \dots, n$, uma amostra de pares de variáveis aleatórias. O modelo de regressão é dito polinomial de grau $l \ge 1$ se a relação entre a variável resposta $Y$ e a variável explicativa $X$ é dada por
@@ -232,7 +224,7 @@ Outro aspecto relevante é a quantidade de nós utilizada. Em geral, mais nós a
 
 \subsection{B-splines}\label{sec:bsplines}
 
-Segundo Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}, uma forma conveniente de representar splines polinomiais, dado o grau e a configuração dos nós, é por meio de B-splines. Para isso, introduz-se inicialmente o conceito de base de funções.
+Uma forma conveniente de representar splines polinomiais, dado o grau e a configuração dos nós, é por meio de B-splines. Para isso, introduz-se inicialmente o conceito de base de funções (ver Wood (2017)~\cite[cap.~4]{wood}).
 
 \begin{definicao}\label{def:base}
     Um conjunto de funções $\phi_1(x), \dots, \phi_d(x)$ linearmente independentes, previamente especificadas, constitui uma \emph{base de funções} para a curva de regressão se esta puder ser escrita como a combinação linear
@@ -258,7 +250,7 @@ Define-se um B-spline de grau zero como
 
 A partir dessas funções base, B-splines de graus superiores são construídos de forma recursiva, combinando funções do grau imediatamente inferior para obter polinômios de maior grau enquanto se preserva a estrutura local da base.
 
-Formalmente, para $l \geq 1$, define-se
+Formalmente, pela recursão de Cox--de Boor (ver de Boor (1978)~\cite{deboor}), define-se, para $l \geq 1$,
 \begin{equation}
     B_j^{l}(x) =
     \frac{x - k_{j-l}}{k_j - k_{j-l}} B_{j-1}^{\,l-1}(x)
@@ -325,11 +317,11 @@ A Figura~\ref{fig:decomposicao} ilustra essa decomposição. No painel à esquer
 
 \section{Splines Penalizados (P-splines)}\label{sec:psplines}
 
-Como discutido anteriormente, o número de nós é um fator determinante para a qualidade do ajuste. Para reduzir a dependência dessa escolha, seguindo Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}, introduz-se um termo de penalização durante a estimação, que atua controlando oscilações excessivas que podem surgir quando se utiliza um número relativamente elevado de nós.
+Como discutido anteriormente, o número de nós é um fator determinante para a qualidade do ajuste. Para reduzir a dependência dessa escolha, Eilers e Marx (1996)~\cite{eilers} propuseram os splines penalizados, nos quais se introduz um termo de penalização durante a estimação, que atua controlando oscilações excessivas que podem surgir quando se utiliza um número relativamente elevado de nós. A apresentação a seguir segue Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}.
 
 \subsection{Penalização por diferenças}
 
-Uma forma bastante utilizada de penalização é baseada em diferenças finitas de ordem $r$ entre coeficientes consecutivos $\gamma_j$.
+A penalização proposta por esses autores é baseada em diferenças finitas de ordem $r$ entre coeficientes consecutivos $\gamma_j$.
 
 \begin{definicao}\label{def:diferencas}
     Seja $\gamma_1, \dots, \gamma_d$ uma sequência de coeficientes. O operador de diferenças de primeira ordem é definido por
@@ -410,7 +402,7 @@ em que a segunda igualdade decorre de~\eqref{eq:penalidade}. O primeiro termo me
 
 % TODO: avaliar no app o comportamento para lambda grande (ajuste tendendo a
 % um polinômio de grau r-1, ex.: reta para r = 2) antes de fechar este parágrafo.
-Quando $\lambda$ assume valores suficientemente grandes, a penalização domina o processo de estimação e as diferenças de ordem $r$ tendem a zero. Nessa situação, os coeficientes passam a se comportar aproximadamente como um polinômio de grau $r-1$, e a função ajustada se aproxima de um polinômio desse mesmo grau. No caso de diferenças de segunda ordem, por exemplo, o ajuste tende a uma função aproximadamente linear.
+Quando $\lambda$ assume valores suficientemente grandes, a penalização domina o processo de estimação e as diferenças de ordem $r$ tendem a zero (ver Eilers e Marx (1996)~\cite{eilers}). Nessa situação, os coeficientes passam a se comportar aproximadamente como um polinômio de grau $r-1$, e a função ajustada se aproxima de um polinômio desse mesmo grau. No caso de diferenças de segunda ordem, por exemplo, o ajuste tende a uma função aproximadamente linear.
 
 Expandindo o primeiro termo de~\eqref{eq:sqp}, obtém-se
 \[
@@ -464,7 +456,7 @@ Os modelos apresentados até aqui podem ser interpretados como casos particulare
 
 \section{Modelos Aditivos Estruturados}\label{sec:maest}
 
-Os modelos discutidos nas seções anteriores podem ser formalizados como casos particulares dos chamados modelos aditivos estruturados, conforme Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}.
+Os modelos discutidos nas seções anteriores podem ser formalizados como casos particulares dos chamados modelos aditivos estruturados, introduzidos por Fahrmeir, Kneib e Lang (2004)~\cite{fahrmeir2004}. Uma apresentação complementar dessa abordagem, sob a perspectiva dos modelos aditivos generalizados, encontra-se em Wood (2017)~\cite{wood}.
 
 \begin{definicao}\label{def:mae}
     Seja $(\boldsymbol{X}_i, Y_i)$, $i = 1, \dots, n$, uma amostra, em que $\boldsymbol{X}_i$ reúne as variáveis explicativas. O modelo aditivo estruturado é dado por
@@ -507,3 +499,56 @@ Todos os modelos estudados neste capítulo são casos particulares de~\eqref{eq:
 \end{itemize}
 
 Quando $\mathbf{K} = \mathbf{0}$, recupera-se o estimador clássico de mínimos quadrados~\eqref{eq:gamma_hat}. É essa formulação unificada que se adota na implementação da ferramenta, descrita no Capítulo~\ref{sec:desenvolvimento}.
+
+\section{Avaliação e comparação de modelos}\label{sec:avaliacao}
+
+Há diferentes formas de avaliar um modelo de regressão ajustado, desde a análise de resíduos até a identificação de observações influentes. Neste trabalho, adota-se uma abordagem comparativa consolidada na literatura, que se beneficia do ferramental apresentado no Capítulo~\ref{sec:desenvolvimento}, no qual diferentes modelos são ajustados simultaneamente aos mesmos dados. Essa abordagem é o critério de informação de Akaike (AIC), introduzido por Akaike (1974)~\cite{akaike}, que reúne em uma única medida a qualidade do ajuste, avaliada pela máxima verossimilhança, e uma penalização pela complexidade do modelo, medida pelo seu número efetivo de graus de liberdade.
+
+\begin{definicao}\label{def:aic}
+    Seja $L(\hat{\boldsymbol{\theta}})$ o logaritmo da função de verossimilhança de um modelo, avaliado nas estimativas $\hat{\boldsymbol{\theta}}$ de seus parâmetros, e seja $\text{gl}$ o seu número de graus de liberdade. O critério de informação de Akaike é definido por
+    \begin{equation}
+        \text{AIC} = -2L(\hat{\boldsymbol{\theta}}) + 2\,\text{gl}.
+        \label{eq:aic_def}
+    \end{equation}
+\end{definicao}
+
+O primeiro termo de~\eqref{eq:aic_def} diminui à medida que o ajuste melhora, e o segundo cresce com a complexidade do modelo. Assim, entre modelos ajustados aos mesmos dados, quanto menor o valor do critério, melhor o modelo.
+
+Todos os modelos estudados neste capítulo são lineares nos parâmetros e podem ser escritos como $\mathbf{y} = \mathbf{B}\boldsymbol{\gamma} + \boldsymbol{\varepsilon}$, conforme a Seção~\ref{sec:maest}. Para que a verossimilhança seja especificada, recupera-se a suposição de normalidade dos erros (S4), introduzida na Seção~\ref{sec:suposicoes}. Sob essa suposição, no modelo de regressão linear, o AIC reduz-se a uma função da soma de quadrados dos resíduos (ver Paula (2025)~\cite[cap.~12]{gilberto}). Como os modelos deste capítulo diferem apenas pela matriz $\mathbf{B}$ e pela penalização, a mesma dedução se aplica a todos eles, conforme apresentado a seguir.
+
+Como as observações $Y_i \sim N(\mathbf{b}_i^\top\boldsymbol{\gamma}, \sigma^2)$ são independentes, em que $\mathbf{b}_i^\top$ denota a $i$-ésima linha de $\mathbf{B}$, a log-verossimilhança é dada por
+\begin{equation}
+    L(\boldsymbol{\gamma}, \sigma^2)
+    = -\frac{n}{2}\log(2\pi\sigma^2)
+    - \frac{1}{2\sigma^2}\sum_{i=1}^n \left(y_i - \mathbf{b}_i^\top\boldsymbol{\gamma}\right)^2.
+    \label{eq:loglik}
+\end{equation}
+Avaliando~\eqref{eq:loglik} no estimador $\hat{\boldsymbol{\gamma}}$ de cada modelo, o somatório torna-se a soma de quadrados dos resíduos $\text{SQRes} = \sum_{i=1}^n (y_i - \hat{y}_i)^2$, e a maximização em $\sigma^2$ fornece o estimador de máxima verossimilhança
+\begin{equation}
+    \hat{\sigma}^2 = \frac{\text{SQRes}}{n}.
+    \label{eq:sigma_mv}
+\end{equation}
+Diferentemente de $S_e^2$ em~\eqref{eq:se2}, esse estimador não desconta os parâmetros estimados e é, portanto, viesado. É ele, entretanto, que maximiza a verossimilhança, e por isso é o adotado na construção do critério. Substituindo~\eqref{eq:sigma_mv} em~\eqref{eq:loglik}, obtém-se
+\[
+    L(\hat{\boldsymbol{\gamma}}, \hat{\sigma}^2)
+    = -\frac{n}{2}\left[\log(2\pi) + \log\frac{\text{SQRes}}{n} + 1\right].
+\]
+
+Substituindo esse resultado em~\eqref{eq:aic_def}, tem-se
+\[
+    \text{AIC} = n\log\frac{\text{SQRes}}{n} + 2\,\text{gl} + n\left[\log(2\pi) + 1\right].
+\]
+Como a última parcela é constante para modelos ajustados aos mesmos dados, ela pode ser omitida na comparação, o que leva à forma
+\begin{equation}
+    \text{AIC} = n\log\frac{\text{SQRes}}{n} + 2\,\text{gl}.
+    \label{eq:aic}
+\end{equation}
+
+Ressalta-se que $\text{gl}$ não corresponde, em geral, ao número de parâmetros do modelo. Nos modelos sem penalização, os dois coincidem com o número de colunas de $\mathbf{B}$, isto é, $2$ na regressão linear simples, $l+1$ na regressão polinomial e $d$ nos B-splines. Nos P-splines, entretanto, a penalização restringe os coeficientes, e contar todos os $d$ coeficientes superestimaria a complexidade do ajuste. Para tratar todos os casos de forma unificada, observa-se que, por~\eqref{eq:gamma_hat_geral}, os valores ajustados podem ser escritos como $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$, em que
+\begin{equation}
+    \mathbf{H} = \mathbf{B}(\mathbf{B}^\top\mathbf{B}+\lambda\mathbf{K})^{-1}\mathbf{B}^\top
+    \label{eq:hat}
+\end{equation}
+é a chamada matriz chapéu. O número efetivo de graus de liberdade é definido como o traço dessa matriz, $\text{gl} = \text{tr}(\mathbf{H})$, que substitui o número de parâmetros no critério~\eqref{eq:aic} (ver Fahrmeir et al. (2013)~\cite[cap.~8]{fahrmeir}). Quando $\lambda = 0$, tem-se $\text{tr}(\mathbf{H}) = \text{tr}\big((\mathbf{B}^\top\mathbf{B})^{-1}\mathbf{B}^\top\mathbf{B}\big) = \text{tr}(\mathbf{I}_d) = d$, e o traço coincide com o número de parâmetros. Com penalização, $\text{tr}(\mathbf{H})$ assume valores reais entre $r$, quando $\lambda \to \infty$, e $d$, quando $\lambda = 0$, refletindo a flexibilidade efetivamente utilizada pelo ajuste.
+
+O critério~\eqref{eq:aic}, com $\text{gl} = \text{tr}(\mathbf{H})$, é utilizado no Capítulo~\ref{cap:aplicacao} para comparar os modelos ajustados a um conjunto de dados reais.

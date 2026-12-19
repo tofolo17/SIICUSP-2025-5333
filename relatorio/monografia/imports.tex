@@ -11,8 +11,14 @@
 \usepackage[table]{xcolor}
 
 \usepackage{csquotes}
-\usepackage[backend=biber,sorting=none,style=numeric-comp,bibstyle=chem-acs,articletitle=true,biblabel=brackets,doi=false]{biblatex}
+\usepackage[backend=biber,sorting=none,style=numeric-comp,bibstyle=chem-acs,articletitle=true,biblabel=brackets,doi=false,url=true]{biblatex}
 \addbibresource{ref.bib}
+\DeclareFieldFormat[article]{date}{#1}     % ano dos artigos sem negrito
+\DeclareFieldFormat[article]{volume}{#1}   % volume dos artigos sem itálico
+\renewcommand*{\labelnamepunct}{\addperiod\space}       % ponto entre autor e título
+\setcounter{biburlnumpenalty}{9000}                    % permite quebrar URLs longas
+\setcounter{biburllcpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
 
 % -------------------------------------------------------------------
 % -------------------------------------------------------------------
