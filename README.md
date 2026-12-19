@@ -6,8 +6,8 @@ puro, sem dependências de runtime e sem servidor). Pensada para rodar no
 na tela interativa, sem login, e funciona em celular, tablet e computador.
 
 Este é o passo **na nuvem**, separado do escopo local do projeto (o app em
-PyGame fica em `../app`, o pôster em `../poster`, a apresentação em
-`../presentation`, etc.).
+PyGame fica em `../app`. O pôster e a apresentação ficam fora deste
+repositório.)
 
 ## O que tem
 
@@ -18,14 +18,18 @@ PyGame fica em `../app`, o pôster em `../poster`, a apresentação em
 - Modelos: **Line (RLS)**, **Polynomial**, **B-spline** e **P-spline**, com os
   mesmos parâmetros do app local (grau, nós, penalização λ, ordem r) e a
   visualização de **bases** e **contribuições**. Importação de **CSV** (x, y).
+- **AIC** e graus de liberdade efetivos ($\mathrm{tr}(H)$) de cada modelo na
+  legenda, ligados por um marcador no topo do painel, com estrela no menor AIC.
+  Os mesmos valores saem no PDF.
 - Mais: **R²** com farol, **exportação de PDF**, **ajuda** embutida, **seletor
   de idioma PT/EN** e uma **caixa de sugestões** (enviada por e-mail via
   Web3Forms).
 - O diagnóstico de **pontos influentes** (distância de Cook) está implementado,
   mas escondido temporariamente: para reexibir, troque `SHOW_COOK` para `true`
   em `js/app.js`.
-- Mesma matemática do relatório (seção 3.5): estimador único
-  `γ̂ = (BᵀB + λK)⁻¹Bᵀy`, implementado em JS (`js/linalg.js`, `js/models.js`).
+- Mesma matemática da monografia (Seções 2.4 e 2.5): estimador único
+  `γ̂ = (BᵀB + λK)⁻¹Bᵀy` e `AIC = n log(SQRes/n) + 2 tr(H)`, implementados em
+  JS (`js/linalg.js`, `js/models.js`).
 
 ## Rodar localmente
 
@@ -69,7 +73,7 @@ webapp/
   index.html          estrutura da página e carga dos scripts
   css/style.css       estilo (Newsreader + IBM Plex, azul IME), responsivo
   js/linalg.js        álgebra linear (solve das equações normais)
-  js/models.js        Line / Polynomial / B-spline / P-spline (Cox–de Boor, penalização)
+  js/models.js        Line / Polynomial / B-spline / P-spline (Cox–de Boor, penalização, gl e AIC)
   js/diagnostics.js   diagnósticos da RLS: reta de MQ, R² e distância de Cook
   js/i18n.js          dicionário e idioma (PT/EN); todo texto de interface passa por aqui
   js/plot.js          plano cartesiano: transform, grid, pan, zoom, fit
