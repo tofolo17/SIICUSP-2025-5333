@@ -21,6 +21,7 @@
     showGrid: true,
     selected: -1,
     showR2: true,          // badge de R² (RLS)
+    showAIC: false,        // AIC de cada modelo na legenda (menor destacado)
     cookOn: false,         // detectar influentes (Cook) e pintar de vermelho
     cookExclude: false,    // desenhar RLS sem os influentes (tracejada)
     hintActive: true,      // anel de dica no estado inicial
@@ -327,6 +328,7 @@
   }
   function buildPanel() {
     panel.innerHTML = `<div class="panel-head"><h2>${tr("panelTitle")}</h2><button id="panel-close" aria-label="${tr("close")}">✕</button></div>`;
+    panel.appendChild(diagToggle(tr("showAIC"), state.showAIC, (v) => { state.showAIC = v; requestRender(); }));
     for (const m of models) {
       const card = document.createElement("div"); card.className = "model-card";
       card.innerHTML = `<label class="model-head"><span class="sw" style="background:${m.color}"></span>
@@ -359,10 +361,24 @@
 
   // ---------------- legenda ----------------
   const legend = document.getElementById("legend");
+  function fmtAIC(v) {
+    const s = Math.abs(v) >= 1000 ? v.toFixed(0) : v.toFixed(1);
+    return s.replace("-", "−");
+  }
   function updateLegend() {
     const act = models.filter((m) => m.enabled);
-    legend.innerHTML = act.map((m) =>
-      `<span class="lg"><i style="background:${m.color}"></i>${mname(m)}${m.enabled && !m.fitted ? tr("needN") : ""}</span>`).join("");
+    // AIC só tem sentido comparativo: com o botão ligado, mostra o de todos
+    // os modelos visíveis e destaca o menor (empates contam como menor).
+    const aics = act.filter((m) => m.fitted && m.aic != null).map((m) => m.aic);
+    const best = aics.length > 1 ? Math.min.apply(null, aics) : null;
+    legend.innerHTML = act.map((m) => {
+      let extra = "";
+      if (state.showAIC && m.fitted) {
+        const isBest = best != null && m.aic != null && m.aic - best < 1e-9;
+        extra = `<span class="aic${isBest ? " best" : ""}">AIC ${m.aic != null ? fmtAIC(m.aic) : "—"}<small>gl ${isFinite(m.gl) ? m.gl.toFixed(1) : "—"}</small></span>`;
+      }
+      return `<span class="lg"><i style="background:${m.color}"></i>${mname(m)}${m.enabled && !m.fitted ? tr("needN") : ""}${extra}</span>`;
+    }).join("");
     legend.hidden = act.length === 0;
   }
 
@@ -399,11 +415,18 @@
     doc.setTextColor(19, 26, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(12);
     doc.text(tr("pdfActive"), 40, y); y += 16;
     doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+    // AIC (eq. 2.23) e gl de cada modelo ativo; o menor AIC é indicado.
+    const aics = models.filter((m) => m.enabled && m.fitted && m.aic != null).map((m) => m.aic);
+    const bestAIC = aics.length > 1 ? Math.min.apply(null, aics) : null;
     for (const m of models) {
       if (!m.enabled) continue;
       const ps = Object.entries(m.params).filter(([, v]) => typeof v !== "boolean").map(([k, v]) => `${k}=${v}`);
       let line = "• " + mname(m) + (ps.length ? ` (${ps.join(", ")})` : "");
       if (m.id === "rls" && state.r2 != null) line += `   R² = ${Math.max(0, state.r2).toFixed(3)}`;
+      if (m.fitted) {
+        line += `   gl = ${isFinite(m.gl) ? m.gl.toFixed(2) : "-"}   AIC = ${m.aic != null ? m.aic.toFixed(2) : "-"}`;
+        if (bestAIC != null && m.aic != null && m.aic - bestAIC < 1e-9) line += `  (${tr("pdfBest")})`;
+      }
       doc.text(line, 48, y); y += 14;
     }
     if (models[0].enabled && state.cook) {
@@ -473,6 +496,18 @@
            <li><b>Difference order r</b>: which differences of the coefficients are
            penalized (r = 2 penalizes curvature).</li>
          </ul>` },
+      { id: "aic", label: "AIC", html:
+        `<h3>AIC — comparing models</h3>
+         <p>Akaike's information criterion weighs fit quality against complexity:
+         <i>AIC = n log(SSR/n) + 2 df</i>, assuming normal errors. <b>Lower is better.</b></p>
+         <ul>
+           <li><b>Show AIC</b> (top of the Models panel): adds each visible model's AIC to
+           the legend; the lowest is starred.</li>
+           <li><b>df</b> (shown as <i>gl</i>): effective degrees of freedom, the trace of the
+           hat matrix. It equals the number of coefficients without penalty (2 for the line)
+           and shrinks as the P-spline penalty λ grows.</li>
+           <li>The value only makes sense when comparing models fitted to the same points.</li>
+         </ul>` },
     ],
     pt: [
       { id: "general", label: "Sobre", html:
@@ -530,6 +565,20 @@
            mais suave, tendendo a uma reta.</li>
            <li><b>Ordem da diferença r</b>: quais diferenças dos coeficientes são
            penalizadas (r = 2 penaliza a curvatura).</li>
+         </ul>` },
+      { id: "aic", label: "AIC", html:
+        `<h3>AIC — comparação de modelos</h3>
+         <p>O critério de informação de Akaike pondera a qualidade do ajuste e a
+         complexidade: <i>AIC = n log(SQRes/n) + 2 gl</i>, supondo erros normais.
+         <b>Quanto menor, melhor.</b></p>
+         <ul>
+           <li><b>Mostrar AIC</b> (no topo do painel de modelos): acrescenta o AIC de cada
+           modelo visível à legenda, e o menor ganha uma estrela.</li>
+           <li><b>gl</b>: graus de liberdade efetivos, o traço da matriz chapéu. Sem
+           penalização, é o número de coeficientes (2 na reta), e diminui conforme a
+           penalização λ do P-spline cresce.</li>
+           <li>O valor só tem sentido na comparação entre modelos ajustados aos mesmos
+           pontos.</li>
          </ul>` },
     ],
   };
