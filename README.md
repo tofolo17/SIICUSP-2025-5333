@@ -1,4 +1,4 @@
-# Regression Explorer — web app (escopo nuvem)
+# Intera — web app (escopo nuvem)
 
 Versão web da ferramenta de regressão, **estática** (HTML + Canvas + JavaScript
 puro, sem dependências de runtime e sem servidor). Pensada para rodar no
