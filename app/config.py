@@ -4,7 +4,7 @@
 SCREEN_WIDTH = 640
 SCREEN_HEIGHT = 480
 SCREEN_SIZE = (SCREEN_WIDTH, SCREEN_HEIGHT)
-TITLE = "Regressão — Visualização Interativa"
+TITLE = "Intera — Visualização Interativa de Regressão"
 FPS = 60
 
 # --- Cores ---

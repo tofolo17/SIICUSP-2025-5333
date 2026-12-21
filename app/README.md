@@ -1,4 +1,4 @@
-# app — ferramenta visual de regressão
+# Intera (app) — ferramenta visual de regressão
 
 Aplicação em PyGame para inserir/manipular pontos e visualizar, em tempo real,
 o ajuste de modelos de regressão. Materializa a fundamentação da monografia
