@@ -64,8 +64,8 @@
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
             access_key: WEB3FORMS_KEY,
-            subject: "Intera — nova sugestão",
-            from_name: "Intera",
+            subject: "SplineLab — nova sugestão",
+            from_name: "SplineLab",
             message: msg,
             reply_to: email || "",
           }),
@@ -403,7 +403,7 @@
     const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
     const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
     doc.setTextColor(19, 26, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(18);
-    doc.text("Intera", 40, 46);
+    doc.text("SplineLab", 40, 46);
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(90, 99, 114);
     doc.text("Gustavo Valencio Tofolo · IME-USP · PUB scholarship (grant 2025-5333)", 40, 62);
     doc.text(new Date().toLocaleString(), pw - 40, 62, { align: "right" });
@@ -434,7 +434,7 @@
       doc.text(tr("pdfInfl") + k, 48, y); y += 14;
     }
     doc.text(tr("pdfPoints") + state.points.length, 48, y);
-    doc.save("intera.pdf");
+    doc.save("splinelab.pdf");
   }
 
   // ---------------- ajuda ----------------
@@ -443,7 +443,7 @@
     en: [
       { id: "general", label: "About", html:
         `<h3>What this is</h3>
-         <p>Intera is an interactive tool to explore regression models in
+         <p>SplineLab is an interactive tool to explore regression models in
          real time. You place points and the fitted curves react at once, so the effect
          of each choice becomes visible. The focus is pedagogical: to make visible what
          usually stays only on paper.</p>
@@ -512,7 +512,7 @@
     pt: [
       { id: "general", label: "Sobre", html:
         `<h3>O que é isto</h3>
-         <p>A Intera é uma ferramenta interativa para explorar modelos de
+         <p>A SplineLab é uma ferramenta interativa para explorar modelos de
          regressão em tempo real. Você coloca pontos e as curvas ajustadas reagem na hora,
          tornando visível o efeito de cada escolha. O foco é pedagógico, mostrar o que
          costuma ficar só no papel.</p>
@@ -588,7 +588,7 @@
     const tabsHtml = tabs.map((tab, i) => `<button class="help-tab${i === 0 ? " active" : ""}" data-id="${tab.id}">${tab.label}</button>`).join("");
     helpModal = document.createElement("div"); helpModal.id = "help-modal"; helpModal.hidden = true;
     helpModal.innerHTML = `<div class="help-card">
-        <div class="help-head"><h2>Intera</h2><button id="help-close" aria-label="${tr('close')}">✕</button></div>
+        <div class="help-head"><h2>SplineLab</h2><button id="help-close" aria-label="${tr('close')}">✕</button></div>
         <div class="help-tabs">${tabsHtml}</div>
         <div class="help-body">${tabs[0].html}</div></div>`;
     document.body.appendChild(helpModal);
