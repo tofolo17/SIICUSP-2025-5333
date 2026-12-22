@@ -415,7 +415,7 @@
     doc.setTextColor(19, 26, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(12);
     doc.text(tr("pdfActive"), 40, y); y += 16;
     doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-    // AIC (eq. 2.23) e gl de cada modelo ativo; o menor AIC é indicado.
+    // AIC (Seção 2.5 da monografia) e gl de cada modelo ativo; o menor AIC é indicado.
     const aics = models.filter((m) => m.enabled && m.fitted && m.aic != null).map((m) => m.aic);
     const bestAIC = aics.length > 1 ? Math.min.apply(null, aics) : null;
     for (const m of models) {
