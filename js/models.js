@@ -83,7 +83,7 @@
   }
 
   // Graus de liberdade efetivos gl = tr(H), com H = B(BᵀB + λK)⁻¹Bᵀ, e AIC
-  // (eq. 2.23 da monografia): AIC = n log(SQRes/n) + 2 gl, sob erros normais.
+  // (Seção 2.5 da monografia): AIC = n log(SQRes/n) + 2 gl, sob erros normais.
   // Pela invariância cíclica do traço, tr(H) = tr((BᵀB + λK)⁻¹ BᵀB): basta
   // resolver A x = (coluna j de BᵀB) e somar a j-ésima entrada de cada solução.
   // Sem penalização, gl = d (número de colunas de B).
