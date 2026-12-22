@@ -1,4 +1,4 @@
-# Intera: ferramenta visual para exploração de estruturas semiparamétricas em regressão
+# SplineLab: ferramenta visual para exploração de estruturas semiparamétricas em regressão
 
 > 🇧🇷 [Português](#o-que-você-encontrará-neste-repositório) · 🇺🇸 [English](#what-will-you-find-in-this-repository)
 

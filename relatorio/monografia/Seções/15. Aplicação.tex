@@ -1,18 +1,32 @@
-\chapter{Aplicação}\label{cap:aplicacao}
+\chapter{Aplicação em dados de desnutrição infantil}\label{cap:aplicacao}
 
 Neste capítulo, a ferramenta é aplicada a um conjunto de dados reais, com o objetivo de ilustrar o seu uso na comparação de modelos por meio do critério de informação de Akaike, apresentado na Seção~\ref{sec:avaliacao}.
 
 \section{Dados}\label{sec:aplicacao_dados}
 
-Os dados referem-se à desnutrição infantil na Zâmbia e são disponibilizados por Fahrmeir et al. (2013)~\cite{fahrmeir}. Como variável resposta, considera-se um escore padronizado (Z-score) de desnutrição crônica, que compara a altura de cada criança com a de uma população de referência, de modo que valores mais baixos indicam maior desnutrição. Como variável explicativa, considera-se a idade da criança, em meses, entre 0 e 59. A análise restringe-se a um único distrito, identificado pelo código 89, com $n = 121$ crianças, o que torna a apresentação gráfica mais clara.
+Os dados referem-se à desnutrição infantil na Zâmbia e são disponibilizados por Fahrmeir et al. (2013)~\cite{fahrmeir}. Como variável resposta, considera-se um escore padronizado (Z-score) de desnutrição crônica, que compara a altura de cada criança com a de uma população de referência, de modo que valores mais baixos indicam maior desnutrição. Como variável explicativa, considera-se a idade da criança, em meses, entre 1 e 59. A análise restringe-se a um único distrito, identificado pelo código 89, com $n = 121$ crianças, o que torna a apresentação gráfica mais clara.
 
-\section{Procedimento}\label{sec:aplicacao_procedimento}
+\section{Modelagem e Resultados}\label{sec:aplicacao_procedimento}
 
-Os dados foram organizados em um arquivo CSV com duas colunas, a idade e o Z-score, e importados na versão web da ferramenta (Seção~\ref{sec:versao_web}). Os quatro modelos foram ativados simultaneamente, assim como o marcador de AIC, e os parâmetros de cada modelo foram então explorados nos painéis de controle, em busca da configuração de menor AIC. Nos modelos baseados em splines, fixou-se o grau 3, correspondente aos splines cúbicos. No modelo polinomial, consideraram-se os graus de 1 a 4. No B-spline, variou-se o número de nós de 2 a 20. No P-spline, fixaram-se 20 nós e variaram-se a penalização $\lambda$ e a ordem $r$ da diferença. Para garantir que nenhuma configuração fosse omitida, os mesmos cálculos foram repetidos, com os próprios módulos da versão web, para todas essas combinações de parâmetros.
+Os dados foram organizados em um arquivo CSV com duas colunas e, sobre eles, foi feita uma breve análise descritiva. A Figura~\ref{fig:histbox}(a) mostra o histograma da variável resposta, no qual se vê que a maioria das crianças apresenta Z-score negativo, abaixo da população de referência, com um pico entre $-2$ e $-1{,}5$. A Figura~\ref{fig:histbox}(b) complementa essa mensagem com um boxplot, no qual se observam uma mediana de $-1{,}37$ e duas observações atípicas, de $3{,}77$ e $2{,}42$, de crianças de 6 e 7 meses, respectivamente. Finalmente, a Figura~\ref{fig:dispersao} mostra um gráfico de dispersão do Z-score em função da idade, no qual se percebe uma queda acentuada aproximadamente entre os 5 e os 20 meses, seguida de estabilização.
 
-\section{Resultados}\label{sec:aplicacao_resultados}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Imagens/fig16.png}
+    \caption[Histograma e boxplot do Z-score]{Distribuição do Z-score das crianças do distrito 89.}
+    \label{fig:histbox}
+\end{figure}
 
-A Tabela~\ref{tab:aplicacao} reúne, para cada modelo, a configuração de menor AIC, com o respectivo número efetivo de graus de liberdade. A Figura~\ref{fig:aplicacao} mostra os quatro ajustes na ferramenta, com os valores do critério exibidos na legenda.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Imagens/fig17.png}
+    \caption[Dispersão do Z-score em função da idade]{Z-score em função da idade das crianças do distrito 89.}
+    \label{fig:dispersao}
+\end{figure}
+
+Os dados foram então importados para a versão web da ferramenta (Seção~\ref{sec:versao_web}). Os quatro modelos foram ativados simultaneamente, assim como o marcador de AIC, e os parâmetros de cada modelo foram então explorados nos painéis de controle, em busca da configuração de menor AIC.
+
+A Tabela~\ref{tab:aplicacao} reúne, para cada modelo, essa configuração, com o respectivo número efetivo de graus de liberdade. A Figura~\ref{fig:aplicacao} mostra os quatro ajustes na ferramenta, com os valores do critério exibidos na legenda.
 
 \begin{table}[h!]
     \centering
@@ -35,9 +49,7 @@ A Tabela~\ref{tab:aplicacao} reúne, para cada modelo, a configuração de menor
     \label{fig:aplicacao}
 \end{figure}
 
-\section{Discussão}\label{sec:aplicacao_discussao}
-
-Os dois modelos paramétricos apresentam os maiores valores de AIC. A reta descreve apenas uma tendência geral de queda do escore com a idade, e o polinômio de grau 2, embora a melhore, também não acompanha o padrão sugerido pelos dados, que consiste em uma queda acentuada aproximadamente entre os 5 e os 20 meses, seguida de estabilização. O aumento do grau não resolve essa limitação.
+Os dois modelos paramétricos apresentam os maiores valores de AIC. A reta descreve apenas uma tendência geral de queda do escore com a idade, e o polinômio de grau 2, embora a melhore, também não acompanha o padrão de queda e estabilização observado na Figura~\ref{fig:dispersao}. O aumento do grau não resolve essa limitação.
 
 Os modelos baseados em splines capturam esse padrão e apresentam valores de AIC bem inferiores aos dos modelos paramétricos. Entre eles, os resultados praticamente coincidem: os valores de AIC diferem em apenas $0{,}2$, os números efetivos de graus de liberdade são próximos e as curvas se sobrepõem em quase todo o domínio. A diferença está no modo como cada modelo chega a esse ajuste. No B-spline, a suavidade depende da escolha do número de nós, e o critério é sensível a ela, passando de $30{,}1$ com 5 nós para $31{,}1$ com 4 nós e $32{,}6$ com 8 nós. No P-spline, emprega-se um número elevado de nós, e é a penalização que controla a suavidade, de modo que um ajuste equivalente é obtido sem a necessidade de escolher cuidadosamente os nós, conforme discutido na Seção~\ref{sec:psplines}.
 

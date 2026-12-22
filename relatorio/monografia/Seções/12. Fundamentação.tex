@@ -43,7 +43,7 @@ A suposição (S1) implica que
 \[
     \mathbb{E}[Y_i \mid X_i] = s(X_i),
 \]
-isto é, que a função $s(x)$ coincide com a média condicional da variável resposta. Já (S2) estabelece que a variância do termo de erro não depende de $X_i$. A suposição (S4) não é necessária para a estimação por mínimos quadrados nem para os resultados desta seção, mas é utilizada na Seção~\ref{sec:avaliacao}, para a especificação da verossimilhança.
+isto é, que a função $s(x)$ coincide com a média condicional da variável resposta. Já (S2) estabelece que a variância do termo de erro não depende de $X_i$. As suposições (S3) e (S4) não são necessárias para a estimação por mínimos quadrados nem para os resultados desta seção, mas são utilizadas na Seção~\ref{sec:avaliacao}, para a especificação da verossimilhança.
 
 Tais hipóteses caracterizam o modelo linear clássico e serão adotadas ao longo desta seção. Extensões que relaxam essas condições, embora relevantes em diversos contextos, não serão consideradas no presente desenvolvimento.
 
@@ -505,6 +505,8 @@ Há diferentes formas de avaliar um modelo de regressão ajustado, desde a anál
 
 O primeiro termo de~\eqref{eq:aic_def} diminui à medida que o ajuste melhora, e o segundo cresce com a complexidade do modelo. Assim, entre modelos ajustados aos mesmos dados, quanto menor o valor do critério, melhor o modelo.
 
+% TODO: estudar a relação com MLGs. Com (S4), Y_i | X_i ~ N(s(X_i), sigma^2), isto é, um MLG normal com ligação identidade.
+% Saber responder: por que a normalidade é dos erros (e não do histograma de Y) e o que mudaria com outra distribuição (GAM, ver Wood).
 Todos os modelos estudados neste capítulo são lineares nos parâmetros e podem ser escritos como $\mathbf{Y} = \mathbf{B}\boldsymbol{\gamma} + \boldsymbol{\varepsilon}$, conforme a Seção~\ref{sec:maest}. Para que a verossimilhança seja especificada, recupera-se a suposição de normalidade dos erros (S4), introduzida na Seção~\ref{sec:rls}. Sob essa suposição, no modelo de regressão linear, o AIC reduz-se a uma função da soma de quadrados dos resíduos (ver Paula (2025)~\cite[cap.~12]{gilberto}). Como os modelos deste capítulo diferem apenas pela matriz $\mathbf{B}$ e pela penalização, a mesma dedução se aplica a todos eles, conforme apresentado a seguir.
 
 Como as observações $Y_i \sim N(\mathbf{b}_i^\top\boldsymbol{\gamma}, \sigma^2)$ são independentes, em que $\mathbf{b}_i^\top$ denota a $i$-ésima linha de $\mathbf{B}$, a log-verossimilhança é dada por
