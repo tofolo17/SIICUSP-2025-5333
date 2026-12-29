@@ -11,7 +11,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "app"))
 from models import (  # noqa: E402
-    BSplineRegression, PolynomialRegression, SimpleLinearRegression)
+    BSplineRegression, PolynomialRegression, PSplineRegression,
+    SimpleLinearRegression)
 
 VERDE, CINZA, TINTA = "#17633F", "#8A93A3", "#141B2B"
 L, A, MX, TOPO, BASE = 460, 290, 14, 12, 272
@@ -130,7 +131,7 @@ def painel_base(grau, m=6):
     grade = "".join(f"M{u:.1f} 6V{fim}"
                     for u in tela(np.arange(m), np.zeros(m))[0])
     pontas = "".join(f'<text x="{u:.1f}" y="{fim + 15}">{t}</text>'
-                     for u, t in zip(tela([0, m - 1], [0, 0])[0], "ab"))
+                     for u, t in zip(tela([0, m - 1], [0, 0])[0], "𝑎𝑏"))
     return (f'<svg viewBox="0 0 {L} {A_BAIXO}" role="img" aria-label="Base '
             f'de B-splines de grau {grau} com {m} nós">'
             f'<path d="{grade}" stroke="#B9D3C5" stroke-width="1.6"/>'
@@ -144,6 +145,82 @@ def painel_base(grau, m=6):
             'stroke-width="1.4" stroke-dasharray="4 3"/>'
             f'<path d="{destaque}" fill="none" stroke="{VERDE}" '
             'stroke-width="3.4" stroke-linejoin="round"/></svg>')
+
+
+def paineis_soma(x, y, m=12, foco=4):
+    """Desenha os dados com a base, as contribuições e a soma."""
+    alto, fim = 400, 392
+    modelo = BSplineRegression(3, m)
+    modelo.fit(x, y)
+    g = np.linspace(x[0], x[-1] - 1e-9, 700)
+    base = modelo._basis(g)
+    contrib = base * modelo.gamma
+    print("Coeficientes", np.round(modelo.gamma, 2))
+
+    def tela(a, b):
+        return (MX + 6 + np.asarray(a) * (L - 2 * MX - 12),
+                fim - (np.asarray(b) + 0.75) / 2.9 * (fim - 6))
+
+    def linha(a, b):
+        return "M" + "L".join(f"{u:.1f} {v:.1f}" for u, v in zip(*tela(a, b)))
+
+    def funcoes(valores):
+        fundo = destaque = ""
+        for j, v in enumerate(valores.T):
+            vis = base[:, j] > 0
+            if j == foco:
+                destaque = linha(g[vis], v[vis])
+            else:
+                fundo += linha(g[vis], v[vis])
+        return (f'<path d="{fundo}" fill="none" stroke="#6FA98B" '
+                'stroke-width="2.2"/>'
+                f'<path d="{destaque}" fill="none" stroke="{VERDE}" '
+                'stroke-width="4.6"/>')
+
+    pts = "".join(f'<circle cx="{u:.1f}" cy="{v:.1f}" r="3.6"/>'
+                  for u, v in zip(*tela(x, y)))
+    zero = tela(0, 0)[1]
+    soma = (f'<path d="{linha(g, curva(g))}" fill="none" stroke="{TINTA}" '
+            'stroke-width="2.4" stroke-dasharray="8 6"/>'
+            f'<path d="{linha(g, contrib.sum(axis=1))}" fill="none" '
+            f'stroke="{VERDE}" stroke-width="4.6"/>')
+    quadros = (("Dados e base", funcoes(base)),
+               ("Contribuições", funcoes(contrib)), ("Soma", soma))
+    return [
+        f'<svg viewBox="0 0 {L} {alto}" role="img" aria-label="{nome}, '
+        f'dados simulados"><path d="M{MX} {zero:.1f}H{L - MX}" '
+        'stroke="#C9CFDA" stroke-width="1.5"/>'
+        f'<path d="M{MX} 2V{fim}H{L - MX}" fill="none" stroke="#98A0B0" '
+        f'stroke-width="2"/><g fill="{CINZA}" fill-opacity=".5">{pts}</g>'
+        f'{desenho}</svg>' for nome, desenho in quadros]
+
+
+def painel_penal(x, y, peso, m=50, r=2):
+    """Desenha o P-spline cúbico de m nós para um valor da penalização."""
+    alto, fim = A, BASE + 4
+    modelo = PSplineRegression(3, m, peso, r)
+    modelo.fit(x, y)
+    g = np.linspace(x[0], x[-1] - 1e-9, 900)
+
+    def tela(a, b):
+        return (MX + 6 + np.asarray(a) * (L - 2 * MX - 12),
+                fim - (np.asarray(b) + 0.75) / 2.9 * (fim - 6))
+
+    def linha(b):
+        return "M" + "L".join(f"{u:.1f} {v:.1f}" for u, v in zip(*tela(g, b)))
+
+    pts = "".join(f'<circle cx="{u:.1f}" cy="{v:.1f}" r="3"/>'
+                  for u, v in zip(*tela(x, y)))
+    return (f'<svg viewBox="0 0 {L} {alto}" role="img" aria-label="P-spline '
+            f'com {m} nós e penalização {peso:g}, dados simulados">'
+            f'<path d="M{MX} 2V{fim}H{L - MX}" fill="none" stroke="#98A0B0" '
+            f'stroke-width="1.5"/><g fill="{CINZA}" '
+            f'fill-opacity=".6">{pts}</g>'
+            f'<path d="{linha(curva(g))}" fill="none" stroke="{TINTA}" '
+            'stroke-width="1.8" stroke-dasharray="6 5"/>'
+            f'<path d="{linha(modelo.predict(g))}" fill="none" '
+            f'stroke="{VERDE}" stroke-width="3.2" '
+            'stroke-linejoin="round"/></svg>')
 
 
 def main():
@@ -170,6 +247,11 @@ def main():
     for grau in range(4):
         (destino / f"base{grau}.svg").write_text(
             painel_base(grau), encoding="utf-8")
+    for i, svg in enumerate(paineis_soma(x, y), 1):
+        (destino / f"soma{i}.svg").write_text(svg, encoding="utf-8")
+    for i, peso in enumerate((0, 1), 1):
+        (destino / f"penal{i}.svg").write_text(
+            painel_penal(x, y, peso), encoding="utf-8")
 
 
 if __name__ == "__main__":
