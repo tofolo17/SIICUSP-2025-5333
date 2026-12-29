@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplineLab: defesa do Trabalho de Formatura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Slides de apoio (16:9). Tipografia escala por container-query (cqw/cqh), entao o
+   mesmo CSS serve pra tela e pra impressao em PDF. Tema claro unico. */
+:root{
+  color-scheme:light;
+  --paper:#FFFFFF; --ground:#EEF1F6; --ink:#141B2B; --muted:#5B6373;
+  --accent:#1B3A8C; --accent2:#2E6FD6; --accent-soft:#EDF1FA; --line:#D9DEE8;
+  --amber:#E0A52E; --green:#2E9E5B;
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px;counter-reset:slide}
+.slide{position:relative;width:min(96vw,1180px);aspect-ratio:16/9;container-type:size;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 18px 50px -28px rgba(20,27,43,.45);overflow:hidden;counter-increment:slide}
+.slide::after{content:counter(slide);position:absolute;top:3.6cqh;right:4cqw;z-index:4;
+  font-family:var(--mono);font-size:1.2cqw;letter-spacing:.1em;color:var(--muted)}
+.pad{height:100%;padding:7cqh 6cqw;display:flex;flex-direction:column}
+
+.eyebrow{font-family:var(--mono);font-size:1.3cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.title{font-family:var(--serif);font-weight:600;font-size:4cqw;line-height:1.05;letter-spacing:-.01em;margin:2.2cqh 0 0;text-wrap:balance}
+.headline{font-family:var(--serif);font-weight:600;font-size:4cqw;line-height:1.05;letter-spacing:-.012em;margin:1.2cqh 0 0;text-wrap:balance}
+.sub{font-size:1.9cqw;line-height:1.35;color:var(--muted);margin:1.6cqh 0 0;max-width:46ch}
+.grow{flex:1;min-height:0}
+.kw{display:inline-block;font-family:var(--mono);font-size:1.5cqw;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--accent);color:#fff;border-radius:7px;padding:.5cqh 1.2cqw}
+.kw.soft{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- slide 1 ---------- */
+.s1{display:flex;gap:5cqw;align-items:center;height:100%}
+.s1 .left{flex:1;min-width:0;max-width:76cqw}
+.s1 .byline{font-size:1.75cqw;color:var(--muted);margin-top:2.4cqh;line-height:1.5}
+.s1 .byline b{color:var(--ink)}
+.s1 .logos{display:flex;align-items:center;gap:3cqw;margin-top:3.4cqh}
+.s1 .logos img{height:7.4cqh;width:auto}
+.s1 .logos img[src="usp.svg"]{height:5.8cqh}
+
+/* ---------- sumário (slide 2) ---------- */
+.toc{list-style:none;margin:3.4cqh 0 0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.toc li+li{border-top:1px solid var(--line)}
+.toc a{display:flex;align-items:baseline;gap:2.4cqw;padding:2.5cqh 0;color:var(--ink);text-decoration:none}
+.toc .n{font-family:var(--mono);font-weight:500;font-size:1.9cqw;color:var(--accent);width:2cqw}
+.toc .t{font-family:var(--serif);font-weight:500;font-size:2.7cqw;line-height:1.1}
+
+/* ---------- cabeçalho dos capítulos (montado pelo script no fim) ---------- */
+.nav{position:absolute;top:3.2cqh;left:6cqw;right:9cqw;display:flex;gap:3cqw;font-size:1.15cqw;line-height:1.3;color:#98A0B0}
+.nav .c{display:flex;flex-direction:column;gap:.7cqh}
+.nav .c.on{color:var(--accent);font-weight:600}
+.nav .d{display:flex;gap:.45cqw;height:.75cqw}
+.nav .d a{color:inherit;width:.75cqw;height:.75cqw;border-radius:50%;border:1.2px solid currentColor}
+.nav .d a.on{background:currentColor}
+.nav+.pad{padding-top:12.5cqh}
+
+/* ---------- bloco com título e tópicos ---------- */
+.box{border-radius:12px;overflow:hidden;background:var(--accent-soft);margin-top:3.4cqh}
+.box .bt{background:var(--accent);color:#fff;font-family:var(--serif);font-weight:600;font-size:2.1cqw;line-height:1.2;
+  padding:1.3cqh 2cqw;display:flex;justify-content:space-between;align-items:baseline}
+.box .bt span{font-family:var(--mono);font-weight:500;font-size:1.3cqw;letter-spacing:.2em}
+.box .bc{padding:2.6cqh 2cqw 2.2cqh}
+.box .lead{margin:0 0 2.2cqh;font-size:1.7cqw;line-height:1.4}
+.topics{margin:3.4cqh 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2cqh;font-size:1.85cqw;line-height:1.4}
+.box .topics{margin:0 0 .8cqh}
+.topics li{position:relative;padding-left:2.2cqw}
+.topics li::before{content:"";position:absolute;left:.3cqw;top:.95cqw;width:.75cqw;height:.75cqw;border-radius:50%;background:var(--accent)}
+.topics b{font-weight:600;color:var(--ink)}
+.topics b.az,.concl b.az{color:var(--accent);text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.18em}
+
+/* ---------- VARK (slide 3) ---------- */
+.vark{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}
+.vark div{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:1.6cqh 1.3cqw;display:flex;flex-direction:column;gap:.5cqh}
+.vark .on{border-color:var(--accent)}
+.vark svg{width:2.7cqw;height:2.7cqw;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vark .on svg{stroke:var(--accent)}
+.vark b{font-size:1.7cqw;line-height:1.2}
+.vark span{font-size:1.3cqw;color:var(--muted);line-height:1.3}
+.multi{border-top:.4cqh solid var(--accent);margin-top:2.2cqh;padding-top:1.3cqh;text-align:center;
+  font-family:var(--mono);font-weight:500;font-size:1.6cqw;line-height:1.2;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+
+/* ---------- passos numerados (slide 5) ---------- */
+.steps{margin:3.4cqh 0 0;padding:0;list-style:none;counter-reset:passo;display:flex;flex-direction:column;gap:2cqh;font-size:1.85cqw;line-height:1.4}
+.steps li{position:relative;padding-left:3.4cqw;counter-increment:passo}
+.steps li::before{content:counter(passo);position:absolute;left:0;top:.15cqw;width:2.3cqw;height:2.3cqw;border-radius:50%;
+  background:var(--accent);color:#fff;font-family:var(--mono);font-weight:500;font-size:1.3cqw;line-height:2.3cqw;text-align:center}
+.steps b{font-weight:600}
+
+/* ---------- círculos aninhados (slide 6), áreas proporcionais ---------- */
+.nested{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:6cqw;margin-top:1cqh}
+.nested svg{height:58cqh;width:auto;flex:none}
+.nested .rows{display:flex;flex-direction:column;gap:3.4cqh}
+.nested .r{display:grid;grid-template-columns:8.4cqw auto;align-items:center;column-gap:1.6cqw}
+.nested .big{font-family:var(--serif);font-weight:600;font-size:4.6cqw;line-height:1;text-align:right}
+.nested .lab{font-size:1.85cqw;line-height:1.3}
+.nested .lab span{display:block;color:var(--muted);font-size:1.5cqw}
+.nested .r.on .big,.nested .r.on .lab b{color:var(--accent)}
+.concl{margin:0;text-align:center;font-size:1.95cqw;line-height:1.4}
+.concl b{font-weight:600}
+
+/* ---------- referências ---------- */
+.refs{list-style:none;margin:4cqh 0 0;padding:0;display:flex;flex-direction:column;gap:2.4cqh;font-size:1.8cqw;line-height:1.45}
+.refs li{padding-left:2.4cqw;text-indent:-2.4cqw}
+.refs a{color:var(--accent);text-decoration:none}
+
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  body{background:#fff}
+  .deck{gap:0;padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto;border:none;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ===== SLIDE 1: título ===== -->
+  <section class="slide">
+    <div class="pad">
+      <div class="eyebrow">Trabalho de Formatura &ndash; MAP2419 &middot; IME-USP</div>
+      <div class="s1">
+        <div class="left">
+          <h1 class="title">SplineLab: uma ferramenta visual para exploração de estruturas semiparamétricas em regressão</h1>
+          <p class="byline">
+            <b>Gustavo Valencio Tofolo</b><br>
+            Orientador: Prof. Dr. Francisco Felipe de Queiroz &middot; IME-USP
+          </p>
+          <div class="logos"><img src="usp.svg" alt="USP"><img src="ime.png" alt="IME-USP"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 2: sumário =====
+       Por enquanto todos apontam para o slide 3. Quando cada
+       capítulo tiver o seu slide, trocar o href para #cap2, #cap3 etc. -->
+  <section class="slide">
+    <div class="pad">
+      <h2 class="headline">Sumário</h2>
+      <ol class="toc">
+        <li><a href="#cap1"><span class="n">1</span><span class="t">Introdução</span></a></li>
+        <li><a href="#cap1"><span class="n">2</span><span class="t">Modelos de Regressão Semiparamétricos</span></a></li>
+        <li><a href="#cap1"><span class="n">3</span><span class="t">SplineLab: A Ferramenta Visual</span></a></li>
+        <li><a href="#cap1"><span class="n">4</span><span class="t">Aplicação em Dados de Desnutrição Infantil</span></a></li>
+        <li><a href="#cap1"><span class="n">5</span><span class="t">Conclusões</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 3: VARK ===== -->
+  <section class="slide" id="cap1" data-cap="1">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 1</div>
+      <h2 class="headline">Introdução</h2>
+      <div class="box">
+        <div class="bt">Fleming e Mills (1992)<span>VARK</span></div>
+        <div class="bc">
+          <p class="lead">Estenderam uma classificação de preferências de aprendizado já existente, com um questionário que buscava orientar alunos da Universidade Lincoln, na Nova Zelândia.</p>
+          <div class="vark">
+            <div class="on"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Visual</b><span>gráficos, mapas, diagramas</span></div>
+            <div><svg viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg><b>Auditivo</b><span>ouvir, conversar</span></div>
+            <div><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><b>Leitura / Escrita</b><span>textos e anotações</span></div>
+            <div class="on"><svg viewBox="0 0 24 24"><path d="M6 11V5a1.5 1.5 0 0 1 3 0v5M9 10V4a1.5 1.5 0 0 1 3 0v6M12 10V5a1.5 1.5 0 0 1 3 0v6M15 7a1.5 1.5 0 0 1 3 0v6a6 6 0 0 1-6 6h-1a5 5 0 0 1-4-2l-3-4a1.6 1.6 0 0 1 2.4-2L6 11"/></svg><b>Cinestésico</b><span>fazer, pôr a mão na massa</span></div>
+          </div>
+          <div class="multi">Multimodal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 4: números do VARK (versão 9.2 do questionário) ===== -->
+  <section class="slide" data-cap="1">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 1</div>
+      <h2 class="headline">Introdução</h2>
+      <div class="box">
+        <div class="bt">VARK Learn (2026)<span>VARK</span></div>
+        <div class="bc">
+          <p class="lead">O questionário foi depois estendido oficialmente para fora do campus. Na versão atual, respondida pela internet, os dados coletados são:</p>
+          <ul class="topics">
+            <li><b>Período:</b> 31 de março a 22 de setembro de 2026;</li>
+            <li><b>Participantes:</b> 409.303 pessoas;</li>
+            <li><b>Visual</b> incluído no resultado: apenas <b>41,0%</b>;</li>
+            <li><b>Cinestésico</b> incluído no resultado: <b>89,7%</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="topics">
+        <li>O aprendizado <b>visual</b>, somado à <b class="az">interatividade</b>, resulta no aprendizado <b>cinestésico</b>.</li>
+        <li>No <b>GeoGebra</b>, uma reta é uma imagem estática, mas controles nos coeficientes geram experimentos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 5: levantamento no JúpiterWeb, a coleta ===== -->
+  <section class="slide" data-cap="1">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 1</div>
+      <h2 class="headline">Introdução</h2>
+      <div class="box">
+        <div class="bt">JúpiterWeb (2026)<span>USP</span></div>
+        <div class="bc">
+          <p class="lead" style="margin-bottom:.6cqh">Sistema de gestão acadêmica da Pró-Reitoria de Graduação da USP, com as grades curriculares e as ementas das disciplinas abertas para consulta.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li>Listar os <b>cursos de ingresso</b>, juntando turnos e habilitações de um mesmo curso em cada unidade.</li>
+        <li>Manter os que têm disciplinas obrigatórias publicadas: <b>133 cursos</b>.</li>
+        <li>Marcar os que têm <b>estatística básica</b> na grade obrigatória.</li>
+        <li>Marcar os que abordam <b>regressão</b> em suas ementas.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 6: levantamento no JúpiterWeb, o resultado =====
+       As áreas dos círculos são proporcionais a 133, 94 e 74. -->
+  <section class="slide" data-cap="1">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 1</div>
+      <h2 class="headline">Introdução</h2>
+      <div class="nested">
+        <svg viewBox="10 10 420 420" role="img" aria-label="Círculos aninhados: 133 cursos, 94 com estatística básica e 74 com regressão">
+          <circle cx="220" cy="220.0" r="205.0" fill="#EDF1FA" stroke="#2E6FD6" stroke-width="1.5"/>
+          <circle cx="220" cy="252.7" r="172.3" fill="#CFE0F6" stroke="#2E6FD6" stroke-width="1.5"/>
+          <circle cx="220" cy="272.1" r="152.9" fill="#1B3A8C"/>
+          <text x="220" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600" fill="#5B6373">Cursos da USP</text>
+          <text x="220" y="107" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600" fill="#1B3A8C">Estatística</text>
+          <text x="220" y="278" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="24" font-weight="600" fill="#FFFFFF">Regressão</text>
+        </svg>
+        <div class="rows">
+          <div class="r"><span class="big">133</span><span class="lab"><b>cursos analisados</b></span></div>
+          <div class="r"><span class="big">94</span><span class="lab"><b>com estatística básica</b><span>71% dos cursos</span></span></div>
+          <div class="r on"><span class="big">74</span><span class="lab"><b>com regressão</b><span>56% dos cursos</span></span></div>
+        </div>
+      </div>
+      <p class="concl"><b>Mais da metade</b> dos cursos analisados aborda <b class="az">regressão</b>.</p>
+    </div>
+  </section>
+
+  <!-- ===== ÚLTIMO SLIDE: referências (ordem alfabética, ver referencias.bib) ===== -->
+  <section class="slide" id="refs">
+    <div class="pad">
+      <h2 class="headline">Referências</h2>
+      <ul class="refs">
+        <li>Fleming, N. D.; Mills, C. Not Another Inventory, Rather a Catalyst for Reflection. <i>To Improve the Academy</i> 1992, 11, 137&ndash;155. <a href="https://doi.org/10.1002/j.2334-4822.1992.tb00213.x">doi.org/10.1002/j.2334-4822.1992.tb00213.x</a></li>
+        <li>Universidade de São Paulo. JúpiterWeb: Sistema de Gestão Acadêmica da Pró-Reitoria de Graduação. <a href="https://uspdigital.usp.br/jupiterweb/">uspdigital.usp.br/jupiterweb</a> (acesso em 24/11/2026).</li>
+        <li>VARK Learn. VARK Statistics: What Really Helps People Learn Better. <a href="https://vark-learn.com/research/research-statistics/">vark-learn.com/research/research-statistics</a> (acesso em 28/12/2026).</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* Cabeçalho: um ponto por slide do capítulo, com o atual preenchido.
+   Basta marcar cada slide com data-cap="n" que os pontos se atualizam. */
+const CAPS = ["Introdução", "Modelos de Regressão", "SplineLab", "Aplicação", "Conclusões"];
+const all = [...document.querySelectorAll("[data-cap]")];
+all.forEach((s, i) => { if (!s.id) s.id = "s" + i; });
+for (const s of all) {
+  const nav = document.createElement("nav");
+  nav.className = "nav";
+  nav.innerHTML = CAPS.map((name, k) => {
+    const dots = all.filter(x => +x.dataset.cap === k + 1)
+      .map(x => `<a href="#${x.id}"${x === s ? ' class="on"' : ""}></a>`).join("");
+    const on = +s.dataset.cap === k + 1 ? " on" : "";
+    return `<div class="c${on}"><span>${name}</span><div class="d">${dots}</div></div>`;
+  }).join("");
+  s.prepend(nav);
+}
+</script>
+</body>
+</html>
