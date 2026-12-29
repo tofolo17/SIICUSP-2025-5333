@@ -107,6 +107,20 @@ body{
 @media (min-width:820px){
   body.panel-open #toolbar, body.panel-open #zoom{transform:translateX(-356px)}
 }
+/* larguras intermediárias (tablet deitado): só os ícones, para a barra não
+   cobrir o nome. Com o painel aberto, o limite sobe pela largura dele. */
+@media (min-width:820px) and (max-width:1119px){
+  .tbtn span{display:none}
+  .tbtn{padding:10px}
+  body.panel-open #brand{display:none}
+}
+@media (min-width:1120px) and (max-width:1499px){
+  body.panel-open .tbtn span{display:none}
+  body.panel-open .tbtn{padding:10px}
+}
+@media (min-width:820px){
+  #btn-lang span, body.panel-open #btn-lang span{display:inline}
+}
 .zbtn{width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center;
   background:var(--paper); border:1px solid var(--line); border-radius:12px; cursor:pointer; box-shadow:var(--shadow); color:var(--ink)}
 .zbtn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
