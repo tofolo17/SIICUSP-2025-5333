@@ -33,6 +33,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
 .eyebrow{font-family:var(--mono);font-size:1.3cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
 .title{font-family:var(--serif);font-weight:600;font-size:4cqw;line-height:1.05;letter-spacing:-.01em;margin:2.2cqh 0 0;text-wrap:balance}
 .headline{font-family:var(--serif);font-weight:600;font-size:4cqw;line-height:1.05;letter-spacing:-.012em;margin:1.2cqh 0 0;text-wrap:balance}
+.headline small{font-family:var(--sans);font-weight:400;font-size:1.9cqw;letter-spacing:0;color:var(--muted);margin-left:1cqw}
 .sub{font-size:1.9cqw;line-height:1.35;color:var(--muted);margin:1.6cqh 0 0;max-width:46ch}
 .grow{flex:1;min-height:0}
 .kw{display:inline-block;font-family:var(--mono);font-size:1.5cqw;letter-spacing:.14em;text-transform:uppercase;
@@ -65,7 +66,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
 .nav+.pad{padding-top:12.5cqh}
 
 /* ---------- bloco com título e tópicos ---------- */
-.box{border-radius:12px;overflow:hidden;background:var(--accent-soft);margin-top:3.4cqh}
+.box{flex:none;border-radius:12px;overflow:hidden;background:var(--accent-soft);margin-top:3.4cqh}
 .box .bt{background:var(--accent);color:#fff;font-family:var(--serif);font-weight:600;font-size:2.1cqw;line-height:1.2;
   padding:1.3cqh 2cqw;display:flex;justify-content:space-between;align-items:baseline}
 .box .bt span{font-family:var(--mono);font-weight:500;font-size:1.3cqw;letter-spacing:.2em}
@@ -108,6 +109,24 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
 .concl{margin:0;text-align:center;font-size:1.95cqw;line-height:1.4}
 .concl b{font-weight:600}
 
+/* ---------- fechamento da introdução (slide 7) ---------- */
+.fecho{margin:3.4cqh 0 0;font-size:1.95cqw;line-height:1.5}
+.fecho b{font-weight:600}
+.adendo{margin:auto 0 0;font-family:var(--serif);font-style:italic;font-size:2.4cqw;line-height:1.2;color:var(--accent);text-align:right}
+
+/* ---------- cor do capítulo 2 ---------- */
+[data-cap="2"]{--accent:#17633F;--accent2:#2E9E5B;--accent-soft:#EAF5EF;--line:#D3E4DA}
+
+/* ---------- texto corrido e fórmulas (capítulo 2) ---------- */
+.prose{margin:2.6cqh 0 0;font-size:1.7cqw;line-height:1.42}
+.prose p{margin:0 0 1.5cqh}
+.fonte{margin:2cqh 0 0;font-size:1.7cqw;color:var(--muted)}
+math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
+.eq{text-align:center;margin:.4cqh 0 1.7cqh}
+.eq.pal{font-size:1.9cqw}
+.prose+.box{margin-top:1.6cqh}
+.box .def{margin:0;font-size:1.7cqw;line-height:1.42}
+
 /* ---------- referências ---------- */
 .refs{list-style:none;margin:4cqh 0 0;padding:0;display:flex;flex-direction:column;gap:2.4cqh;font-size:1.8cqw;line-height:1.45}
 .refs li{padding-left:2.4cqw;text-indent:-2.4cqw}
@@ -143,14 +162,14 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
   </section>
 
   <!-- ===== SLIDE 2: sumário =====
-       Por enquanto todos apontam para o slide 3. Quando cada
+       Por enquanto os capítulos 3 a 5 apontam para o slide 3. Quando cada
        capítulo tiver o seu slide, trocar o href para #cap2, #cap3 etc. -->
   <section class="slide">
     <div class="pad">
       <h2 class="headline">Sumário</h2>
       <ol class="toc">
         <li><a href="#cap1"><span class="n">1</span><span class="t">Introdução</span></a></li>
-        <li><a href="#cap1"><span class="n">2</span><span class="t">Modelos de Regressão Semiparamétricos</span></a></li>
+        <li><a href="#cap2"><span class="n">2</span><span class="t">Modelos de Regressão Semiparamétricos</span></a></li>
         <li><a href="#cap1"><span class="n">3</span><span class="t">SplineLab: A Ferramenta Visual</span></a></li>
         <li><a href="#cap1"><span class="n">4</span><span class="t">Aplicação em Dados de Desnutrição Infantil</span></a></li>
         <li><a href="#cap1"><span class="n">5</span><span class="t">Conclusões</span></a></li>
@@ -162,7 +181,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
   <section class="slide" id="cap1" data-cap="1">
     <div class="pad">
       <div class="eyebrow">Capítulo 1</div>
-      <h2 class="headline">Introdução</h2>
+      <h2 class="headline">Introdução <small>Preferências de aprendizado</small></h2>
       <div class="box">
         <div class="bt">Fleming e Mills (1992)<span>VARK</span></div>
         <div class="bc">
@@ -183,7 +202,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
   <section class="slide" data-cap="1">
     <div class="pad">
       <div class="eyebrow">Capítulo 1</div>
-      <h2 class="headline">Introdução</h2>
+      <h2 class="headline">Introdução <small>Preferências de aprendizado</small></h2>
       <div class="box">
         <div class="bt">VARK Learn (2026)<span>VARK</span></div>
         <div class="bc">
@@ -197,7 +216,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
         </div>
       </div>
       <ul class="topics">
-        <li>O aprendizado <b>visual</b>, somado à <b class="az">interatividade</b>, resulta no aprendizado <b>cinestésico</b>.</li>
+        <li>O aprendizado <b>visual</b>, somado à <b class="az">interatividade</b>, resulta no aprendizado <b>cinestésico</b>;</li>
         <li>No <b>GeoGebra</b>, uma reta é uma imagem estática, mas controles nos coeficientes geram experimentos.</li>
       </ul>
     </div>
@@ -207,7 +226,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
   <section class="slide" data-cap="1">
     <div class="pad">
       <div class="eyebrow">Capítulo 1</div>
-      <h2 class="headline">Introdução</h2>
+      <h2 class="headline">Introdução <small>Regressão nos cursos da USP</small></h2>
       <div class="box">
         <div class="bt">JúpiterWeb (2026)<span>USP</span></div>
         <div class="bc">
@@ -215,9 +234,9 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
         </div>
       </div>
       <ol class="steps">
-        <li>Listar os <b>cursos de ingresso</b>, juntando turnos e habilitações de um mesmo curso em cada unidade.</li>
-        <li>Manter os que têm disciplinas obrigatórias publicadas: <b>133 cursos</b>.</li>
-        <li>Marcar os que têm <b>estatística básica</b> na grade obrigatória.</li>
+        <li>Listar os <b>cursos de ingresso</b>, juntando turnos e habilitações de um mesmo curso em cada unidade;</li>
+        <li>Manter os que têm disciplinas obrigatórias publicadas: <b>133 cursos</b>;</li>
+        <li>Marcar os que têm <b>estatística básica</b> na grade obrigatória;</li>
         <li>Marcar os que abordam <b>regressão</b> em suas ementas.</li>
       </ol>
     </div>
@@ -228,7 +247,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
   <section class="slide" data-cap="1">
     <div class="pad">
       <div class="eyebrow">Capítulo 1</div>
-      <h2 class="headline">Introdução</h2>
+      <h2 class="headline">Introdução <small>Regressão nos cursos da USP</small></h2>
       <div class="nested">
         <svg viewBox="10 10 420 420" role="img" aria-label="Círculos aninhados: 133 cursos, 94 com estatística básica e 74 com regressão">
           <circle cx="220" cy="220.0" r="205.0" fill="#EDF1FA" stroke="#2E6FD6" stroke-width="1.5"/>
@@ -248,12 +267,74 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
     </div>
   </section>
 
+  <!-- ===== SLIDE 7: GAISE e a decisão de criar a SplineLab ===== -->
+  <section class="slide" data-cap="1">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 1</div>
+      <h2 class="headline">Introdução <small>GAISE Report</small></h2>
+      <div class="box">
+        <div class="bt">GAISE College Report (2016)<span>ASA</span></div>
+        <div class="bc">
+          <p class="lead" style="margin-bottom:.6cqh">Guia para o ensino de estatística em cursos de graduação. Dentre as suas seis diretrizes-base, é citado o uso de <b>tecnologia</b>, tendo como exemplo <b>applets interativos</b>, simples e acessíveis.</p>
+        </div>
+      </div>
+      <ul class="topics">
+        <li><b>O tópico:</b> a <b class="az">regressão</b>, presente em mais da metade dos cursos analisados;</li>
+        <li><b>A maneira de aprender:</b> a cinestésica, alcançada com a <b class="az">interatividade</b>;</li>
+        <li><b>O aval:</b> da principal associação americana de estatística, ao uso de tecnologia no ensino.</li>
+      </ul>
+      <p class="fecho">Diante dessa narrativa, decidiu-se, visando um impacto positivo, escalável e potencial na sociedade, pela criação da <b>SplineLab</b>.</p>
+      <p class="adendo">Mas, antes, aos seus fundamentos.</p>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 8: abertura do capítulo 2 ===== -->
+  <section class="slide" id="cap2" data-cap="2">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 2</div>
+      <h2 class="headline">Modelos de Regressão</h2>
+      <ol class="steps" style="margin-top:5cqh;gap:3cqh">
+        <li><b>Regressão Linear Simples (RLS):</b> servirá de referência ao introduzir curvas de regressão;</li>
+        <li><b>Regressão Polinomial:</b> resposta à reta, mas com limitações;</li>
+        <li><b>B-splines:</b> alternativa à abordagem paramétrica convencional;</li>
+        <li><b>P-splines:</b> alternativa aos B-splines superajustados;</li>
+        <li><b>Modelos Aditivos Estruturados (STAR):</b> contemplam os casos anteriores em um arcabouço único;</li>
+        <li><b>Critério de Akaike (AIC):</b> introduz a avaliação e a comparação dos modelos.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 9: RLS, da curva de regressão à definição ===== -->
+  <section class="slide" data-cap="2">
+    <div class="pad" style="padding-bottom:4cqh">
+      <div class="eyebrow">Capítulo 2</div>
+      <h2 class="headline">Modelos de Regressão <small>Regressão Linear Simples &ndash; Bussab e Morettin (2009)</small></h2>
+      <ul class="topics" style="margin-top:3.4cqh;gap:1.6cqh">
+        <li><b>Curva de regressão:</b> <math><mi>s</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mi mathvariant="normal">𝔼</mi><mo stretchy="false" lspace="0" rspace="0">[</mo><mi>Y</mi><mo stretchy="false" lspace=".2em" rspace=".2em">|</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">]</mo></math>, objeto populacional e desconhecido;</li>
+        <li><b>Na prática:</b> a partir de uma amostra, escolhe-se uma classe de funções para aproximá-la.</li>
+      </ul>
+      <div class="eq" style="margin:2.4cqh 0 0;font-size:2.1cqw">observação = <b>parte sistemática</b> + <b>parte aleatória</b></div>
+      <p style="margin:2.4cqh 0 0;font-size:1.85cqw">Se o pesquisador assumir que a parte sistemática é do tipo <math><mi>s</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mi>x</mi></math>, tem-se:</p>
+      <div class="box" style="margin-top:1.8cqh">
+        <div class="bt">Definição: Regressão Linear Simples<span>RLS</span></div>
+        <div class="bc" style="padding:1.8cqh 2cqw">
+          <p class="def">O modelo de regressão é dito linear simples se a relação entre a resposta <math><msub><mi>Y</mi><mi>i</mi></msub></math> e a variável explicativa <math><msub><mi>X</mi><mi>i</mi></msub></math> é</p>
+          <div class="eq" style="margin:1.2cqh 0;font-size:1.9cqw"><math><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><mi>s</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><msub><mi>X</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.2em"/><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>n</mi><mo>,</mo></math></div>
+          <p class="def">em que <math><mi>α</mi></math> e <math><mi>β</mi></math> são parâmetros desconhecidos e <math><msub><mi>ε</mi><mi>i</mi></msub></math> é o termo de erro aleatório.</p>
+        </div>
+      </div>
+      <p style="margin:2.6cqh 0 0;font-size:1.85cqw"><b>Suposições sobre os erros:</b> média nula, variância constante, independência e normalidade.</p>
+    </div>
+  </section>
+
   <!-- ===== ÚLTIMO SLIDE: referências (ordem alfabética, ver referencias.bib) ===== -->
   <section class="slide" id="refs">
     <div class="pad">
       <h2 class="headline">Referências</h2>
       <ul class="refs">
+        <li>Bussab, W. O.; Morettin, P. A. <i>Estatística Básica</i>, 6ª ed.; Saraiva: São Paulo, 2009.</li>
         <li>Fleming, N. D.; Mills, C. Not Another Inventory, Rather a Catalyst for Reflection. <i>To Improve the Academy</i> 1992, 11, 137&ndash;155. <a href="https://doi.org/10.1002/j.2334-4822.1992.tb00213.x">doi.org/10.1002/j.2334-4822.1992.tb00213.x</a></li>
+        <li>GAISE College Report ASA Revision Committee. <i>Guidelines for Assessment and Instruction in Statistics Education College Report 2016</i>. American Statistical Association: Alexandria, 2016. <a href="https://www.amstat.org/docs/default-source/amstat-documents/gaisecollege_full.pdf">amstat.org</a></li>
         <li>Universidade de São Paulo. JúpiterWeb: Sistema de Gestão Acadêmica da Pró-Reitoria de Graduação. <a href="https://uspdigital.usp.br/jupiterweb/">uspdigital.usp.br/jupiterweb</a> (acesso em 24/11/2026).</li>
         <li>VARK Learn. VARK Statistics: What Really Helps People Learn Better. <a href="https://vark-learn.com/research/research-statistics/">vark-learn.com/research/research-statistics</a> (acesso em 28/12/2026).</li>
       </ul>
