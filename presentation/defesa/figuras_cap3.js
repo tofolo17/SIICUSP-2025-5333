@@ -1,4 +1,4 @@
-// Captura as telas da versão web usadas no capítulo 3 dos slides.
+// Captura as telas da versão web usadas nos capítulos 3 e 4 dos slides.
 // Uso (com webapp/ servida em localhost:8123):
 //   node figuras_cap3.js <dados.csv> <pasta de saída>
 const fs = require("fs"), { spawn } = require("child_process");
@@ -128,5 +128,15 @@ setTimeout(() => { console.log("tempo esgotado"); edge.kill(); process.exit(1); 
     document.getElementById("btn-fit").click(); true`);
   await afasta(120); await afasta(120); await sleep(300); await arrasta(0, -35);
   await foto("app6.png");
+
+  // capítulo 4: distrito 89, com as configurações da Tabela 4.1
+  await send("DOM.setFileInputFiles", { nodeId: q.result.nodeId,
+    files: [path.join(__dirname, "../../dados/zambia_distrito89.csv")] });
+  await sleep(700);
+  await js(`par(1, 0, 2); par(2, 0, 3); par(2, 1, 5);
+    par(3, 0, 3); par(3, 1, 20); par(3, 2, 8); par(3, 3, 3);
+    document.getElementById("btn-fit").click(); true`);
+  await afasta(120); await sleep(300); await arrasta(0, -25);
+  await foto("app7.png");
   ws.close(); edge.kill(); process.exit(0);
 })().catch((e) => { console.error(e); edge.kill(); process.exit(1); });

@@ -123,7 +123,12 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
 /* ---------- cor do capítulo 3 ---------- */
 [data-cap="3"]{--accent:#5B2A86;--accent2:#8A56BC;--accent-soft:#F4EEFA;--line:#DDD0EA}
 
-/* ---------- capítulo 3: colunas e tablet ---------- */
+/* ---------- cor do capítulo 4 ---------- */
+[data-cap="4"]{--accent:#A8470F;--accent2:#D9742F;--accent-soft:#FCF2EA;--line:#EFD8C8}
+.dupla.descritiva{grid-template-columns:375fr 275fr 465fr;gap:2.2cqw;margin-top:3cqh}
+.descritiva text{font-family:var(--sans)}
+
+/* ---------- capítulos 3 e 4: colunas e tablet ---------- */
 .colunas{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin-top:3.4cqh}
 .colunas .box{margin-top:0}
 .app{display:grid;grid-template-columns:auto 1fr;gap:3.4cqw;align-items:center;margin-top:3cqh}
@@ -134,6 +139,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-f
 .tablet svg{position:absolute;inset:1.3cqh;width:calc(100% - 2.6cqh);height:calc(100% - 2.6cqh)}
 
 /* ---------- texto corrido e fórmulas (capítulo 2) ---------- */
+.txt,.topics li,.steps li,.refs li{text-wrap:pretty}   /* evita uma palavra só na última linha */
 .txt{margin:3.4cqh 0 0;font-size:1.85cqw;line-height:1.4}   /* após título ou bloco */
 .txt+.txt,.eq+.txt.novo,.txt+.box,.topics+.txt,.topics+.box{margin-top:2.4cqh}
 .eq+.txt{margin-top:0}                                       /* continua a frase */
@@ -161,6 +167,20 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
 .leg span{display:flex;align-items:center;gap:.7cqw}
 .leg svg{width:2.6cqw;height:1.2cqw}
 
+/* ---------- cor do capítulo 5: amarelo vivo nas formas, escuro nos textos ---------- */
+[data-cap="5"]{--accent:#8A6500;--accent2:#E8B400;--accent-soft:#FEF8E0;--line:#EFE0AE}
+[data-cap="5"] .topics li::before{background:var(--accent2)}
+[data-cap="5"] .contato .qr img{border:.5cqh solid var(--accent2)}
+[data-cap="5"] .topics b.az{color:#1B3A8C}   /* palavras-chave sempre em azul */
+
+/* ---------- contato e acesso ---------- */
+.contato{display:grid;grid-template-columns:1fr auto;gap:5cqw;align-items:center;margin-top:3.4cqh}
+.contato .topics{margin:0;gap:2.6cqh}
+.contato .qr{text-align:center}
+.contato .qr img{display:block;margin:0 auto;height:50cqh;padding:2cqh;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;image-rendering:pixelated}
+.contato .qr p{margin:1.6cqh 0 0;font-size:1.7cqw}
+.contato a{color:var(--accent);text-decoration:none}
+
 /* ---------- referências ---------- */
 /* tabela dos casos particulares */
 .casos{border-collapse:collapse;width:100%;margin-top:2.6cqh;font-size:1.85cqw}
@@ -168,7 +188,7 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
 .casos td{padding:1.35cqh 1.6cqw;border-bottom:1px solid var(--line)}
 .casos.fina{font-size:1.7cqw}
 .casos code{font-family:var(--mono);font-size:.92em}
-.refs{list-style:none;margin:4cqh 0 0;padding:0;display:flex;flex-direction:column;gap:2.4cqh;font-size:1.8cqw;line-height:1.45}
+.refs{list-style:none;margin:3.4cqh 0 0;padding:0;display:flex;flex-direction:column;gap:1.9cqh;font-size:1.7cqw;line-height:1.4}
 .refs li{padding-left:2.4cqw;text-indent:-2.4cqw}
 .refs a{color:var(--accent);text-decoration:none}
 
@@ -211,8 +231,8 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
         <li><a href="#cap1"><span class="n">1</span><span class="t">Introdução</span></a></li>
         <li><a href="#cap2"><span class="n">2</span><span class="t">Modelos de Regressão Semiparamétricos</span></a></li>
         <li><a href="#cap3"><span class="n">3</span><span class="t">SplineLab: A Ferramenta Visual</span></a></li>
-        <li><a href="#cap1"><span class="n">4</span><span class="t">Aplicação em Dados de Desnutrição Infantil</span></a></li>
-        <li><a href="#cap1"><span class="n">5</span><span class="t">Conclusões</span></a></li>
+        <li><a href="#cap4"><span class="n">4</span><span class="t">Aplicação em Dados de Desnutrição Infantil</span></a></li>
+        <li><a href="#cap5"><span class="n">5</span><span class="t">Conclusões</span></a></li>
       </ol>
     </div>
   </section>
@@ -315,7 +335,7 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
       <div class="box">
         <div class="bt">GAISE College Report (2016)<span>ASA</span></div>
         <div class="bc">
-          <p class="lead" style="margin-bottom:.6cqh">Guia para o ensino de estatística em cursos de graduação. Dentre as suas seis diretrizes-base, é citado o uso de tecnologia, tendo como exemplo applets interativos, simples e acessíveis.</p>
+          <p class="lead" style="margin-bottom:.6cqh">Guia para o ensino de estatística em cursos de graduação. Dentre as suas seis diretrizes-base, é citado o uso de tecnologia, tendo como exemplo <i>applets</i> interativos, simples e acessíveis.</p>
         </div>
       </div>
       <ul class="topics">
@@ -378,7 +398,7 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
         <div class="eq"><math displaystyle="true"><mi mathvariant="normal">SQ</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>α</mi><mo>,</mo><mi>β</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="false" lspace="0" rspace="0">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>α</mi><mo>+</mo><mi>β</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="false" lspace="0" rspace="0">]</mo></mrow><mn>2</mn></msup><mo lspace="0" rspace="0">.</mo></math></div>
         <p class="txt novo">A solução de <b>mínimos quadrados</b> é a que torna essa soma mínima. Derivando em relação aos coeficientes e igualando a zero, tem-se</p>
         <div class="eq"><math displaystyle="true"><mover class="hat"><mi>β</mi><mo stretchy="false">^</mo></mover><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="false">¯</mo></mover><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo stretchy="false">¯</mo></mover><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="false">¯</mo></mover><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow><mn>2</mn></msup></mrow></mfrac></math><span style="margin:0 2cqw">e</span><math displaystyle="true"><mover class="hat"><mi>α</mi><mo stretchy="false">^</mo></mover><mo>=</mo><mover accent="true"><mi>y</mi><mo stretchy="false">¯</mo></mover><mo>−</mo><mover class="hat"><mi>β</mi><mo stretchy="false">^</mo></mover><mover accent="true"><mi>x</mi><mo stretchy="false">¯</mo></mover><mo lspace="0" rspace="0">.</mo></math></div>
-        <p class="txt novo">Sob as suposições do modelo, esses estimadores são <b>não viesados</b>.</p>
+        <p class="txt novo">Sob as suposições do modelo, os <b>estimadores</b> correspondentes são <b>não viesados</b>.</p>
     </div>
   </section>
 
@@ -513,7 +533,7 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
       <div class="leg">
         <span><svg viewBox="0 0 26 12"><path d="M0 6H26" stroke="#17633F" stroke-width="3.4"/></svg>uma função da base</span>
         <span><svg viewBox="0 0 26 12"><path d="M0 6H26" stroke="#6FA98B" stroke-width="2"/></svg>demais funções</span>
-        <span><svg viewBox="0 0 26 12"><path d="M13 0V12" stroke="#B9D3C5" stroke-width="2.6"/></svg><math><mi>m</mi><mo>=</mo><mn>6</mn></math> nós em <math><mo stretchy="false" lspace="0" rspace="0">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" lspace="0" rspace="0">]</mo></math></span>
+        <span><svg viewBox="0 0 26 12"><path d="M13 0V12" stroke="#B9D3C5" stroke-width="2.6"/></svg><i style="font-style:normal"><math><mi>m</mi><mo>=</mo><mn>6</mn></math> nós em <math><mo stretchy="false" lspace="0" rspace="0">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" lspace="0" rspace="0">]</mo></math></i></span>
       </div>
     </div>
   </section>
@@ -669,6 +689,8 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
           </ul></div>
         </div>
       </div>
+      <p class="txt"><b>Por que do zero:</b> acesso direto às bases e aos coeficientes, e inclusão simples de novos modelos.</p>
+      <p class="txt"><b>Acesso:</b> a versão web funciona em computador, <i>tablet</i> ou celular, sem instalação nem cadastro.</p>
     </div>
   </section>
 
@@ -761,11 +783,11 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
         <div class="tablet"><img src="app6.png" alt="AIC de cada modelo na legenda"></div>
         <div>
           <table class="casos fina">
-            <tr><th>Modelo</th><th>AIC</th><th>gl</th></tr>
-            <tr><td><b>Reta</b></td><td>&minus;177,7</td><td>2,0</td></tr>
-            <tr><td><b>Polinomial</b></td><td>&minus;200,8</td><td>5,0</td></tr>
-            <tr><td><b>B-spline</b></td><td><b>&minus;473,5 &#9733;</b></td><td>14,0</td></tr>
-            <tr><td><b>P-spline</b></td><td>&minus;454,4</td><td>13,7</td></tr>
+            <tr><th>Modelo</th><th>gl</th><th>AIC</th></tr>
+            <tr><td><b>Reta</b></td><td>2,0</td><td>&minus;177,7</td></tr>
+            <tr><td><b>Polinomial</b></td><td>5,0</td><td>&minus;200,8</td></tr>
+            <tr><td><b>B-spline</b></td><td>14,0</td><td><b>&minus;473,5 &#9733;</b></td></tr>
+            <tr><td><b>P-spline</b></td><td>13,7</td><td>&minus;454,4</td></tr>
           </table>
           <ul class="topics">
             <li><b>Destaque:</b> estrela no menor AIC;</li>
@@ -794,8 +816,94 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
     </div>
   </section>
 
+  <!-- ===== SLIDE 33: dados e análise descritiva ===== -->
+  <section class="slide" id="cap4" data-cap="4">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 4</div>
+      <h2 class="headline">Aplicação <small>Desnutrição infantil &ndash; Fahrmeir et al. (2013)</small></h2>
+      <ul class="topics">
+        <li><b>Dados:</b> crianças de um distrito da Zâmbia, de código 89, com <math><mi>n</mi><mo>=</mo><mn>121</mn></math>;</li>
+        <li><b>Resposta:</b> Z-score da altura, em que valores mais baixos indicam maior desnutrição;</li>
+        <li><b>Explicativa:</b> idade da criança, entre 1 e 59 meses.</li>
+      </ul>
+      <div class="dupla descritiva">
+        <figure><figcaption><b>Histograma:</b> maioria negativa</figcaption><svg viewBox="0 0 375 270" role="img" aria-label="Histograma do Z-score"><path d="M44 218.0H363" stroke="#E6E8EC"/><text x="36.0" y="224.0" text-anchor="end" font-size="17" fill="#5C6675">0</text><path d="M44 134.8H363" stroke="#E6E8EC"/><text x="36.0" y="140.8" text-anchor="end" font-size="17" fill="#5C6675">10</text><path d="M44 51.6H363" stroke="#E6E8EC"/><text x="36.0" y="57.6" text-anchor="end" font-size="17" fill="#5C6675">20</text><text x="77.9" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">−4</text><text x="145.8" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">−2</text><text x="213.7" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">0</text><text x="281.6" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">2</text><text x="349.4" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">4</text><rect x="62.0" y="193.0" width="15.0" height="25.0" fill="#A8470F"/><rect x="78.9" y="201.4" width="15.0" height="16.6" fill="#A8470F"/><rect x="95.9" y="193.0" width="15.0" height="25.0" fill="#A8470F"/><rect x="112.9" y="168.1" width="15.0" height="49.9" fill="#A8470F"/><rect x="129.8" y="59.9" width="15.0" height="158.1" fill="#A8470F"/><rect x="146.8" y="26.6" width="15.0" height="191.4" fill="#A8470F"/><rect x="163.8" y="68.2" width="15.0" height="149.8" fill="#A8470F"/><rect x="180.7" y="93.2" width="15.0" height="124.8" fill="#A8470F"/><rect x="197.7" y="118.2" width="15.0" height="99.8" fill="#A8470F"/><rect x="214.7" y="109.8" width="15.0" height="108.2" fill="#A8470F"/><rect x="231.6" y="184.7" width="15.0" height="33.3" fill="#A8470F"/><rect x="265.6" y="209.7" width="15.0" height="8.3" fill="#A8470F"/><rect x="282.6" y="209.7" width="15.0" height="8.3" fill="#A8470F"/><rect x="333.5" y="209.7" width="15.0" height="8.3" fill="#A8470F"/><path d="M44 10V218H363" fill="none" stroke="#98A0B0" stroke-width="1.5"/><text x="203.5" y="262.0" text-anchor="middle" font-size="17" fill="#5C6675">Z-score</text></svg></figure>
+        <figure><figcaption><b>Boxplot:</b> mediana &minus;1,37</figcaption><svg viewBox="0 0 275 270" role="img" aria-label="Boxplot do Z-score"><path d="M44 195.9H263" stroke="#E6E8EC"/><text x="36.0" y="201.9" text-anchor="end" font-size="17" fill="#5C6675">−4</text><path d="M44 151.6H263" stroke="#E6E8EC"/><text x="36.0" y="157.6" text-anchor="end" font-size="17" fill="#5C6675">−2</text><path d="M44 107.4H263" stroke="#E6E8EC"/><text x="36.0" y="113.4" text-anchor="end" font-size="17" fill="#5C6675">0</text><path d="M44 63.1H263" stroke="#E6E8EC"/><text x="36.0" y="69.1" text-anchor="end" font-size="17" fill="#5C6675">2</text><path d="M44 18.9H263" stroke="#E6E8EC"/><text x="36.0" y="24.9" text-anchor="end" font-size="17" fill="#5C6675">4</text><g stroke="#A8470F" stroke-width="2.2" fill="none"><path d="M153.5 206.3V154.3M153.5 118.2V72.6M133.5 206.3h40M133.5 72.6h40"/><rect x="113.5" y="118.2" width="80" height="36.1" fill="#F3D9C8"/><path d="M113.5 137.7h80" stroke-width="4"/><circle cx="153.5" cy="23.9" r="5"/><circle cx="153.5" cy="53.8" r="5"/></g><path d="M44 10V218H263" fill="none" stroke="#98A0B0" stroke-width="1.5"/><text x="153.5" y="262.0" text-anchor="middle" font-size="17" fill="#5C6675">Z-score</text></svg></figure>
+        <figure><figcaption><b>Dispersão:</b> queda, seguida de estabilização</figcaption><svg viewBox="0 0 465 270" role="img" aria-label="Z-score em função da idade"><path d="M44 195.9H453" stroke="#E6E8EC"/><text x="36.0" y="201.9" text-anchor="end" font-size="17" fill="#5C6675">−4</text><path d="M44 151.6H453" stroke="#E6E8EC"/><text x="36.0" y="157.6" text-anchor="end" font-size="17" fill="#5C6675">−2</text><path d="M44 107.4H453" stroke="#E6E8EC"/><text x="36.0" y="113.4" text-anchor="end" font-size="17" fill="#5C6675">0</text><path d="M44 63.1H453" stroke="#E6E8EC"/><text x="36.0" y="69.1" text-anchor="end" font-size="17" fill="#5C6675">2</text><path d="M44 18.9H453" stroke="#E6E8EC"/><text x="36.0" y="24.9" text-anchor="end" font-size="17" fill="#5C6675">4</text><text x="44.0" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">0</text><text x="180.3" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">20</text><text x="316.7" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">40</text><text x="453.0" y="239.0" text-anchor="middle" font-size="17" fill="#5C6675">60</text><g fill="#A8470F" fill-opacity=".6"><circle cx="214.4" cy="122.2" r="4"/><circle cx="146.2" cy="159.6" r="4"/><circle cx="350.8" cy="150.7" r="4"/><circle cx="71.3" cy="122.0" r="4"/><circle cx="269.0" cy="122.0" r="4"/><circle cx="275.8" cy="180.8" r="4"/><circle cx="309.9" cy="139.9" r="4"/><circle cx="84.9" cy="23.9" r="4"/><circle cx="132.6" cy="123.7" r="4"/><circle cx="248.5" cy="143.9" r="4"/><circle cx="425.7" cy="161.8" r="4"/><circle cx="64.5" cy="146.1" r="4"/><circle cx="323.5" cy="161.4" r="4"/><circle cx="350.8" cy="155.4" r="4"/><circle cx="132.6" cy="85.9" r="4"/><circle cx="50.8" cy="134.6" r="4"/><circle cx="275.8" cy="118.2" r="4"/><circle cx="180.3" cy="151.0" r="4"/><circle cx="112.2" cy="99.2" r="4"/><circle cx="309.9" cy="141.9" r="4"/><circle cx="248.5" cy="100.1" r="4"/><circle cx="139.4" cy="106.9" r="4"/><circle cx="112.2" cy="106.9" r="4"/><circle cx="289.4" cy="159.6" r="4"/><circle cx="330.3" cy="137.0" r="4"/><circle cx="105.3" cy="98.5" r="4"/><circle cx="57.6" cy="101.6" r="4"/><circle cx="207.6" cy="146.1" r="4"/><circle cx="112.2" cy="110.7" r="4"/><circle cx="234.9" cy="140.1" r="4"/><circle cx="159.9" cy="164.2" r="4"/><circle cx="57.6" cy="114.4" r="4"/><circle cx="194.0" cy="155.2" r="4"/><circle cx="91.7" cy="53.8" r="4"/><circle cx="153.1" cy="130.2" r="4"/><circle cx="316.7" cy="126.8" r="4"/><circle cx="194.0" cy="104.0" r="4"/><circle cx="296.2" cy="154.3" r="4"/><circle cx="269.0" cy="133.5" r="4"/><circle cx="269.0" cy="148.5" r="4"/><circle cx="371.2" cy="147.4" r="4"/><circle cx="275.8" cy="151.6" r="4"/><circle cx="262.1" cy="148.1" r="4"/><circle cx="303.0" cy="143.0" r="4"/><circle cx="262.1" cy="203.8" r="4"/><circle cx="153.1" cy="137.2" r="4"/><circle cx="418.9" cy="135.7" r="4"/><circle cx="64.5" cy="127.5" r="4"/><circle cx="234.9" cy="109.4" r="4"/><circle cx="357.6" cy="132.4" r="4"/><circle cx="84.9" cy="116.2" r="4"/><circle cx="159.9" cy="141.9" r="4"/><circle cx="343.9" cy="162.9" r="4"/><circle cx="173.5" cy="145.6" r="4"/><circle cx="91.7" cy="104.3" r="4"/><circle cx="112.2" cy="145.4" r="4"/><circle cx="357.6" cy="118.0" r="4"/><circle cx="125.8" cy="137.7" r="4"/><circle cx="309.9" cy="162.2" r="4"/><circle cx="78.1" cy="72.6" r="4"/><circle cx="275.8" cy="156.3" r="4"/><circle cx="432.5" cy="148.7" r="4"/><circle cx="78.1" cy="100.1" r="4"/><circle cx="262.1" cy="110.2" r="4"/><circle cx="105.3" cy="112.0" r="4"/><circle cx="269.0" cy="149.6" r="4"/><circle cx="71.3" cy="97.6" r="4"/><circle cx="446.2" cy="187.7" r="4"/><circle cx="207.6" cy="154.9" r="4"/><circle cx="180.3" cy="155.4" r="4"/><circle cx="296.2" cy="142.8" r="4"/><circle cx="50.8" cy="135.0" r="4"/><circle cx="241.7" cy="129.5" r="4"/><circle cx="446.2" cy="159.4" r="4"/><circle cx="166.7" cy="143.4" r="4"/><circle cx="343.9" cy="137.7" r="4"/><circle cx="173.5" cy="120.9" r="4"/><circle cx="269.0" cy="164.9" r="4"/><circle cx="159.9" cy="177.7" r="4"/><circle cx="194.0" cy="151.8" r="4"/><circle cx="98.5" cy="94.5" r="4"/><circle cx="98.5" cy="105.8" r="4"/><circle cx="296.2" cy="91.7" r="4"/><circle cx="98.5" cy="119.8" r="4"/><circle cx="78.1" cy="93.0" r="4"/><circle cx="432.5" cy="132.4" r="4"/><circle cx="357.6" cy="172.4" r="4"/><circle cx="343.9" cy="125.7" r="4"/><circle cx="337.1" cy="164.9" r="4"/><circle cx="84.9" cy="134.1" r="4"/><circle cx="84.9" cy="122.9" r="4"/><circle cx="84.9" cy="146.3" r="4"/><circle cx="350.8" cy="145.0" r="4"/><circle cx="119.0" cy="145.2" r="4"/><circle cx="364.4" cy="159.8" r="4"/><circle cx="405.3" cy="154.1" r="4"/><circle cx="207.6" cy="111.3" r="4"/><circle cx="446.2" cy="101.4" r="4"/><circle cx="50.8" cy="107.1" r="4"/><circle cx="248.5" cy="124.6" r="4"/><circle cx="112.2" cy="118.4" r="4"/><circle cx="194.0" cy="199.0" r="4"/><circle cx="418.9" cy="155.2" r="4"/><circle cx="84.9" cy="134.4" r="4"/><circle cx="262.1" cy="181.0" r="4"/><circle cx="439.4" cy="128.2" r="4"/><circle cx="269.0" cy="122.9" r="4"/><circle cx="180.3" cy="162.0" r="4"/><circle cx="316.7" cy="114.7" r="4"/><circle cx="57.6" cy="116.0" r="4"/><circle cx="221.2" cy="132.1" r="4"/><circle cx="57.6" cy="125.5" r="4"/><circle cx="228.1" cy="206.3" r="4"/><circle cx="343.9" cy="139.9" r="4"/><circle cx="275.8" cy="185.9" r="4"/><circle cx="173.5" cy="158.9" r="4"/><circle cx="207.6" cy="145.2" r="4"/><circle cx="412.1" cy="158.0" r="4"/><circle cx="153.1" cy="169.8" r="4"/><circle cx="330.3" cy="139.0" r="4"/><circle cx="78.1" cy="151.4" r="4"/></g><path d="M44 10V218H453" fill="none" stroke="#98A0B0" stroke-width="1.5"/><text x="248.5" y="262.0" text-anchor="middle" font-size="17" fill="#5C6675">Idade (meses)</text></svg></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 34: ajustes ===== -->
+  <section class="slide" data-cap="4">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 4</div>
+      <h2 class="headline">Aplicação <small>Ajustes na SplineLab</small></h2>
+      <div class="app">
+        <div class="tablet"><img src="app7.png" alt="Os quatro modelos ajustados aos dados do distrito 89"></div>
+        <ul class="topics">
+          <li><b>Exploração:</b> parâmetros ajustados no painel, em busca do menor AIC de cada modelo;</li>
+          <li><b>Reta e polinômio:</b> não acompanham a queda seguida de estabilização;</li>
+          <li><b>Splines:</b> capturam o padrão, com curvas quase sobrepostas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 35: comparação pelo AIC ===== -->
+  <section class="slide" data-cap="4">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 4</div>
+      <h2 class="headline">Aplicação <small>Comparação pelo AIC</small></h2>
+      <p class="txt">Para cada modelo, a <b>configuração de menor AIC</b> encontrada foi:</p>
+      <table class="casos">
+        <tr><th>Modelo</th><th>Configuração</th><th>gl</th><th>AIC</th></tr>
+        <tr><td><b>Reta</b></td><td>&ndash;</td><td>2,0</td><td>40,4</td></tr>
+        <tr><td><b>Polinomial</b></td><td>grau 2</td><td>3,0</td><td>34,9</td></tr>
+        <tr><td><b>B-spline</b></td><td>grau 3, 5 nós</td><td>7,0</td><td><b>30,1 &#9733;</b></td></tr>
+        <tr><td><b>P-spline</b></td><td>grau 3, 20 nós, <math><mi>λ</mi><mo>=</mo><mn>10</mn></math>, <math><mi>r</mi><mo>=</mo><mn>3</mn></math></td><td>7,3</td><td>30,3</td></tr>
+      </table>
+      <ul class="topics">
+        <li><b>Splines:</b> AIC menor que o dos modelos paramétricos, com empate prático entre os dois;</li>
+        <li><b>B-spline:</b> sensível ao número de nós, com AIC de 32,6 ao usar 8 nós;</li>
+        <li><b>P-spline:</b> muitos nós, com a suavidade controlada pela penalização.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 36: conclusões ===== -->
+  <section class="slide" id="cap5" data-cap="5">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 5</div>
+      <h2 class="headline">Conclusões</h2>
+      <ul class="topics">
+        <li><b>Objetivo atingido:</b> uma ferramenta que une <b class="az">regressão</b> e <b class="az">interatividade</b>, com uso pedagógico;</li>
+        <li><b>Unificação:</b> os modelos compartilham o mesmo estimador e diferem apenas na base e na penalização;</li>
+        <li><b>Dados reais:</b> AIC menor nos splines que nos modelos paramétricos;</li>
+        <li><b>Limitações:</b> uma variável explicativa, nós igualmente espaçados e <math><mi>λ</mi></math> escolhido manualmente;</li>
+        <li><b>Próximos passos:</b> uso em disciplinas da USP, seleção automática de <math><mi>λ</mi></math> e uma segunda variável explicativa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 37: contato e acesso ===== -->
+  <section class="slide" data-cap="5">
+    <div class="pad">
+      <div class="eyebrow">Capítulo 5</div>
+      <h2 class="headline">Conclusões <small>Contato e acesso</small></h2>
+      <div class="contato">
+        <ul class="topics">
+          <li><b>SplineLab:</b> <a href="https://tofolo17.github.io/SIICUSP-2025-5333/">tofolo17.github.io/SIICUSP-2025-5333</a>;</li>
+          <li><b>Código:</b> <a href="https://github.com/tofolo17/SIICUSP-2025-5333">github.com/tofolo17/SIICUSP-2025-5333</a>;</li>
+          <li><b>Contato:</b> <a href="mailto:valenciotofolo@usp.br">valenciotofolo@usp.br</a>.</li>
+        </ul>
+        <div class="qr"><img src="qr.png" alt="QR code que abre a SplineLab"><p>Aponte a câmera para abrir a SplineLab</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== ÚLTIMO SLIDE: referências (ordem alfabética, ver referencias.bib) ===== -->
-  <section class="slide" id="refs">
+  <section class="slide" id="refs" data-cap="6">
     <div class="pad">
       <h2 class="headline">Referências <small>1/2</small></h2>
       <ul class="refs">
@@ -803,7 +911,7 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
         <li>Bussab, W. O.; Morettin, P. A. <i>Estatística Básica</i>, 6ª ed.; Saraiva: São Paulo, 2009.</li>
         <li>Curry, H. B.; Schoenberg, I. J. On Pólya frequency functions IV: the fundamental spline functions and their limits. <i>Journal d&rsquo;Analyse Mathématique</i> 1966, 17, 71&ndash;107.</li>
         <li>de Boor, C. <i>A Practical Guide to Splines</i>; Applied Mathematical Sciences, Vol. 27; Springer: New York, 1978.</li>
-        <li>Eilers, P. H. C.; Marx, B. D. Flexible smoothing with B-splines and penalties. <i>Statistical Science</i> 1996, 11(2), 89&ndash;121.</li>
+        <li>Eilers, P. H. C.; Marx, B. D. Flexible smoothing with B-splines and penalties. <i>Statistical Science</i> 1996, 11(2), <span style="white-space:nowrap">89&ndash;121</span>.</li>
         <li>Fahrmeir, L.; Kneib, T.; Lang, S. Penalized structured additive regression for space-time data: a Bayesian perspective. <i>Statistica Sinica</i> 2004, 14(3), 731&ndash;761.</li>
         <li>Fahrmeir, L.; Kneib, T.; Lang, S.; Marx, B. <i>Regression: Models, Methods and Applications</i>; Springer: Berlin, 2013.</li>
       </ul>
@@ -811,7 +919,7 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
   </section>
 
   <!-- ===== REFERÊNCIAS, página 2 (ordem alfabética, ver referencias.bib) ===== -->
-  <section class="slide">
+  <section class="slide" data-cap="6">
     <div class="pad">
       <h2 class="headline">Referências <small>2/2</small></h2>
       <ul class="refs">
@@ -830,7 +938,7 @@ math{font-family:"Cambria Math","Latin Modern Math",math;font-size:1.08em}
 <script>
 /* Cabeçalho: um ponto por slide do capítulo, com o atual preenchido.
    Basta marcar cada slide com data-cap="n" que os pontos se atualizam. */
-const CAPS = ["Introdução", "Modelos de Regressão", "SplineLab", "Aplicação", "Conclusões"];
+const CAPS = ["Introdução", "Modelos de Regressão", "SplineLab", "Aplicação", "Conclusões", "Referências"];
 const all = [...document.querySelectorAll("[data-cap]")];
 all.forEach((s, i) => { if (!s.id) s.id = "s" + i; });
 for (const s of all) {
