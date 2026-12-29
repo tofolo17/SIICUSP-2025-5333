@@ -36,7 +36,7 @@ poster/
 presentation/*
 !presentation/defesa/
 presentation/defesa/template_*.pdf
-presentation/defesa/guia_leitura_VARK.pdf
+presentation/defesa/guia_leitura_*.pdf
 presentation/defesa/levantamento_jupiter/
 relatorio/parciais
 source/
