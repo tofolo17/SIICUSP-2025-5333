@@ -34,7 +34,6 @@ Thumbs.db
 .claude/
 poster/
 presentation/*
-presentation/README.md
 !presentation/defesa/
 presentation/defesa/template_*.pdf
 presentation/defesa/guia_leitura_VARK.pdf
@@ -48,3 +47,4 @@ tests/
 MEMORY.md
 memory/
 !README.md
+presentation/README.md
